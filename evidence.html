@@ -7,7 +7,7 @@
 <meta name="description" content="Your completion record for Jira Planning Analytics and Connected Work: the learner outputs from all eight labs, checkpoint status and the completion criteria, ready to print, save as PDF or download as Markdown.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .who { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
@@ -76,6 +76,10 @@
       <button class="btn btn-sm" type="button" id="btn-copy" style="color:var(--blue-600);border-color:var(--line)">Copy as text</button>
     </div>
 
+    <h2 style="margin-top:34px">Quick checks</h2>
+    <p>Your quick-check results from each module, saved in this browser. Low “right first time” counts show which lessons to revisit.</p>
+    <div data-qc-summary></div>
+
     <h2>Completion criteria</h2>
     <p>Tick each criterion when your record shows it. Your instructor checks the same list.</p>
     <ul class="checklist" data-id="completion">
@@ -93,8 +97,8 @@
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=1"></script>
-<script src="assets/js/widgets.js?v=1"></script>
+<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/widgets.js?v=2"></script>
 <script>
 (function () {
   "use strict";

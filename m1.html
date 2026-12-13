@@ -7,7 +7,7 @@
 <meta name="description" content="Module 1 of Jira Planning Analytics and Connected Work: explain the decision and evidence needed at each Initiative or Epic stage, and decide whether a delivered Epic has earned Done.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .m1-stages td:first-child { font-weight: 700; white-space: nowrap; }
@@ -68,6 +68,7 @@
         <li><a href="#roam">ROAM sorter</a></li>
         <li><a href="#demo">Instructor demo</a></li>
         <li><a href="#m1-lab">Lab: Close the work or keep monitoring</a></li>
+        <li><a href="#recap">Module recap</a></li>
         <li><a href="#check">Checkpoint</a></li>
       </ol>
     </aside>
@@ -116,6 +117,31 @@
 
         <div class="callout standard"><strong>Golden Template diagnosis: the vanishing Epic</strong>When this board was first built, CRW-5 didn't appear at all. Kanban boards get a default sub-filter, <code>fixVersion in unreleasedVersions() OR fixVersion is EMPTY</code>, which hides anything in a released version. CRW-5 shipped in Crew App 4.1, so the board hid exactly the Epic that most needed watching. The sub-filter was cleared. When a portfolio item is "missing", check the board filter <em>and</em> the sub-filter before you assume the data is wrong.</div>
         <pre data-jql data-label="The portfolio board's filter">project = CRW AND issuetype in (Initiative, Epic) ORDER BY Rank ASC</pre>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>A portfolio status records a <b>decision</b>, and each move needs <b>evidence</b> that the decision was sound.</li>
+            <li>A delivery workflow asks “is it done?”. The portfolio workflow asks “<b>was it worth doing, and did it pay off?</b>”</li>
+            <li><b>Done needs Outcome Evidence</b> that answers the Expected Business Impact with a number, a source and a date.</li>
+            <li><b>Canceled is a decision too.</b> Record the reason where the next person will look, as CRW-9 does.</li>
+            <li>Portfolio item missing from a Kanban board? Check the <b>filter and the sub-filter</b>. The default sub-filter hides released work.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m1-l1">
+          <div class="q"><p class="prompt">A sponsor wants <code>CRW-10</code> Swap Chat Assistant (XL, no parent, no business impact stated) moved into Discovery. What must exist before it moves?</p><div class="opts">
+            <button class="opt" type="button" data-right>A problem statement and a draft Expected Business Impact. XL alone doesn't earn discovery time.</button>
+            <button class="opt" type="button" data-hint="Those are what Discovery has to produce before it exits, not what gets an idea in.">A Lean Canvas link and user evidence, because Discovery can't start without either of them in place.</button>
+            <button class="opt" type="button" data-hint="Funding, dates and a release are the Prioritized gate, three stages later.">A PPM reference and target dates, so the portfolio can fund the discovery work properly.</button>
+            <button class="opt" type="button" data-hint="A label shows who asked. It isn't evidence that the problem is worth exploring.">The LeadershipRequest label, so everyone can see the request is backed by leadership.</button>
+          </div><div class="why">New Idea asks whether the idea is worth discovery time. With no problem statement and no draft impact, there's nothing to discover. A Lean Canvas and user evidence are what Discovery itself produces.</div></div>
+          <div class="q"><p class="prompt">An Epic released last month is missing from a new portfolio Kanban board, though the board's filter matches it. What's the right next step?</p><div class="opts">
+            <button class="opt" type="button" data-right>Check the board's sub-filter. By default it hides released work.</button>
+            <button class="opt" type="button" data-hint="That edits a true release record to suit a view. The data isn't wrong.">Clear the Epic's fix version so the board picks it up again.</button>
+            <button class="opt" type="button" data-hint="Changing the stage to fix a view falsifies the portfolio record.">Move the Epic back to Developing until the board shows it again.</button>
+            <button class="opt" type="button" data-hint="The filter already matches the Epic. Something else on the board removes it.">Rewrite the board filter to select by status instead of work type.</button>
+          </div><div class="why">Kanban boards add the sub-filter <code>fixVersion in unreleasedVersions() OR fixVersion is EMPTY</code>. That's how CRW-5 vanished. Fix the view, never the data.</div></div>
+        </div>
       </article>
 
       <!-- Lesson 2 -->
@@ -142,7 +168,8 @@
           <div class="vs"><h4>Portfolio Size</h4><p style="margin:0">Made early, by the people who fund and sequence work, before anyone has split it into stories. It compares one Epic with another: is CRW-10 (XL) a bigger bet than CRW-11 (S)? It supports <b>funding, sequencing and intake</b> decisions.</p></div>
           <div class="vs"><h4>Story Points</h4><p style="margin:0">Made late, by the team that will build the work, on refined stories. Summed and compared with velocity, they support <b>sprint commitment and delivery forecasts</b>, such as the Plans capacity bars in Module 2.</p></div>
         </div>
-        <p>CRW-5 is a useful calibration point. It was sized <b>S</b>, and its four Stories (CRW-12 to CRW-15) carried 5 + 3 + 5 + 8 = <b>21 points</b>, delivered in one sprint, SWP-2026.q4.1. That doesn't mean "S = 21 points". Another team, another quarter, another S would differ. It means you can look back and ask whether the S size was a sensible bet. Keep the two scales separate, and don't publish a conversion table. Once a conversion exists, people start treating T-shirt sizes as commitments.</p>
+        <p>CRW-5 is a useful calibration point. It was sized <b>S</b>, and its four Stories (CRW-12 to CRW-15) carried 5 + 3 + 5 + 8 = <b>21 points</b>, delivered in one sprint, SWP-2026.q4.1.</p>
+        <p>That doesn't mean "S = 21 points". Another team, another quarter, another S would differ. It means you can look back and ask whether the S size was a sensible bet. Keep the two scales separate, and don't publish a conversion table. Once a conversion exists, people start treating T-shirt sizes as commitments.</p>
         <div class="callout warn"><strong>Initiative permissions</strong>Who may create Initiatives, edit their portfolio fields or move them between stages is a governance decision. The template owner and the portfolio owner make it, not each team. In this course CRW is read-only for everyone except the instructor, so you'll inspect the portfolio but not change it. In your own space, check who holds that permission before a stage review. "Anyone can move it to Done" is how CRW-5 could have closed with no evidence at all.</div>
 
         <div class="sort-game" data-id="m1-size" data-miles="100">
@@ -154,6 +181,30 @@
           <div class="sort-card" data-answer="Story Points"><p>The plan shows Crew App 4.2 at risk and leadership wants to know how much work is left on CRW-3.</p><div class="choices"><button>Portfolio Size</button><button>Story Points</button><button>Both, compared over time</button></div><div class="why">"How much is left" is a delivery forecast: remaining estimated stories against capacity. Also say what isn't estimated yet. Unestimated work (CRW-34 is a High Bug with no estimate) makes any point total an underestimate.</div></div>
           <div class="game-score" aria-live="polite"></div>
           <button class="btn btn-sm btn-ghost reset" type="button" style="color:var(--blue-600);border-color:var(--line)">Reset</button>
+        </div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li><code>parent = CRW-1</code> returns <b>direct children only</b>. <code>portfolioChildIssuesOf()</code> (Premium) <b>walks the whole tree</b>; filter it by work type.</li>
+            <li><b>Portfolio Size</b> supports funding, sequencing and intake. <b>Story Points</b> support sprint commitment and delivery forecasts.</li>
+            <li>Compare the two scales afterwards to <b>calibrate</b>. Never publish a <b>conversion table</b>: it turns funding guesses into commitments.</li>
+            <li>Who may create, edit or move Initiatives is a <b>governance decision</b> for the template and portfolio owners, not each team.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m1-l2">
+          <div class="q"><p class="prompt">Leadership asks how many Epics under CRW-1 are still to deliver. <code>issue in portfolioChildIssuesOf("CRW-1") AND issuetype = Epic</code> returns 6. What's wrong with answering “6”?</p><div class="opts">
+            <button class="opt" type="button" data-right>It counts all stages, including Canceled CRW-9. “Left to deliver” needs a status clause.</button>
+            <button class="opt" type="button" data-hint="The issuetype = Epic clause already limits the results to Epics.">The function also returns the Stories under each Epic, so 6 is inflated by child work.</button>
+            <button class="opt" type="button" data-hint="That's how parent = behaves. The function walks the whole tree below the Initiative.">The function returns direct children only, so Epics deeper in the tree are missing from 6.</button>
+            <button class="opt" type="button" data-hint="An Epic with no parent isn't under CRW-1, whatever its theme.">CRW-10 Swap Chat Assistant has no parent, so add it and answer 7 instead.</button>
+          </div><div class="why">The six include CRW-9 (Canceled) and CRW-5 (delivered, now in Monitored). Add a status clause before the count means “left to deliver”.</div></div>
+          <div class="q"><p class="prompt">In your space, every team member can move Initiatives between portfolio stages. A stage review is next week. What's the risk, and who should fix it?</p><div class="opts">
+            <button class="opt" type="button" data-right>Done without evidence gets easy. Template and portfolio owners decide who may move them.</button>
+            <button class="opt" type="button" data-hint="Portfolio stages record funding and outcome decisions. Those belong to portfolio governance.">Low risk. Teams know their own work best, so open permissions make stage reviews faster.</button>
+            <button class="opt" type="button" data-hint="Per-team rules split one governance decision into many inconsistent ones.">Each team should agree its own rule for moving Initiatives and write it on its team board.</button>
+            <button class="opt" type="button" data-hint="That blocks delivery work too. The question is who holds the Initiative permission.">Make the whole space read-only for all teams until the review is finished, then reopen it.</button>
+          </div><div class="why">Who may create, edit or move Initiatives is a governance decision for the template owner and the portfolio owner. “Anyone can move it to Done” is how CRW-5 could have closed with no evidence at all.</div></div>
         </div>
       </article>
 
@@ -196,6 +247,31 @@
         <div class="callout tip"><strong>Done doesn't mean "target hit"</strong>An Epic can close as Done when the outcome is <em>measured and recorded</em>, even if it missed the 30% target. The Outcome Evidence then says so, and the follow-up decision (new Epic, accept the result, or stop) is recorded. Closing an Epic without measuring is the failure. Missing a target and saying so is learning.</div>
         <pre data-jql data-label="Monitored Epics with no outcome evidence · expect CRW-5">project = CRW AND issuetype = Epic AND status = Monitored AND "Outcome Evidence" is EMPTY</pre>
         <pre data-jql data-label="Delivered children of CRW-5 · expect 4">parent = CRW-5 AND statusCategory = Done</pre>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li><b>Monitored</b> holds released work until its outcome is <b>measured</b>. Skip it and nobody learns whether the work paid off.</li>
+            <li>Read the <b>measurement window</b> in the Expected Business Impact. CRW-5's runs from 30 Oct to <b>11 Dec 2026</b>.</li>
+            <li>Outcome evidence has a <b>baseline, a measured value and a source</b>, plus who measured it and when. “All children Done” is a delivery fact.</li>
+            <li>An Epic can close as Done <b>after missing its target</b> if the result is recorded. <b>Closing without measuring</b> is the failure.</li>
+            <li>An empty Assignee means <b>nobody owns the measurement</b>. Name someone before the window closes.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m1-l3">
+          <div class="q"><p class="prompt">Imagine CRW-5's window has closed. Which Outcome Evidence entry justifies moving it to Done?</p><div class="opts">
+            <button class="opt" type="button" data-right>Calls down 22% vs the six weeks before 30 Oct; contact-log extract linked; measured by the PO, 14 Dec.</button>
+            <button class="opt" type="button" data-hint="That's delivery evidence. It says nothing about calls to scheduling.">All four child Stories Done, Crew App 4.1 shipped on time on 30 October, and no open Bugs remain.</button>
+            <button class="opt" type="button" data-hint="An anecdote is a starting point, not a measurement against a baseline.">Three schedulers say the phones have felt much quieter in the weeks since Crew App 4.1 went out.</button>
+            <button class="opt" type="button" data-hint="Hitting the target doesn't help if nobody can check the source, period or baseline.">Swap-status calls down 35% since release, comfortably beating the 30% target; signed off by the sponsor.</button>
+          </div><div class="why">It has a baseline, a measured value, a source, who measured it and when. It missed the 30% target, and that's fine: Done means measured and recorded, not target hit.</div></div>
+          <div class="q"><p class="prompt">It's 20 December. CRW-5's window closed on 11 December, Outcome Evidence is still empty and nobody is assigned. What do you do?</p><div class="opts">
+            <button class="opt" type="button" data-right>Escalate to the portfolio owner with a date, and name an evidence owner.</button>
+            <button class="opt" type="button" data-hint="Closing without measuring is the failure the Monitored stage exists to prevent.">Move it to Done. The window has closed and every delivery fact is green.</button>
+            <button class="opt" type="button" data-hint="Canceled means the outcome is no longer wanted. Late data isn't that.">Cancel it with resolution Won't Do, since the outcome wasn't measured in time.</button>
+            <button class="opt" type="button" data-hint="An open-ended wait is how an Epic is still in Monitored in February.">Leave it in Monitored. The data will turn up once the team has some time.</button>
+          </div><div class="why">An overdue window with no evidence is now a portfolio problem. Escalate with a date, name an owner, and raise a Risk if the data source itself is in doubt.</div></div>
+        </div>
       </article>
 
       <!-- Interactive: stage-gate inspector -->
@@ -244,7 +320,7 @@
         <h2><span class="lesson-code">M1.4</span> Risks, impediments and the leadership view</h2>
         <p>A <b>Risk</b> is something that <em>might</em> hurt the outcome. An <b>Impediment</b> is something that <em>is</em> blocking work right now. They need different handling, and mixing them up is how a real blocker hides in a risk register for three weeks.</p>
         <h3>Risk treatment: ROAM</h3>
-        <p>Every Crew Risk carries a <b>Risk Treatment</b> value. Each value is a claim, and each claim needs its own evidence:</p>
+        <p>Every Crew Risk carries a <b>Risk Treatment</b> value from <b>ROAM</b>: Resolved, Owned, Accepted or Mitigated. Each value is a claim, and each claim needs its own evidence:</p>
         <div class="table-wrap">
           <table class="data m1-roam">
             <thead><tr><th>Key</th><th>Risk</th><th>Treatment</th><th>Evidence that treatment needs</th></tr></thead>
@@ -257,6 +333,11 @@
           </table>
         </div>
         <pre data-jql data-label="All Crew risks · expect 4 (CRW-69 to CRW-72)">project = CRW AND issuetype = Risk ORDER BY key ASC</pre>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/browse/CRW-69</span></div>
+          <img src="assets/img/crw-69-risk.jpg" alt="Risk CRW-69 Rules vendor API rate limits during holiday peak: description with owner Swap Squad tech lead and an action due 1 Dec, relates to Spike CRW-44, label LeadershipRequest, Risk Treatment Owned, priority High" loading="lazy"></div>
+          <figcaption>A Risk with a usable treatment: <b>Risk Treatment = Owned</b>, a named owner and a dated action in the description, and a <em>relates to</em> link to the Spike CRW-44 that will retire the uncertainty.</figcaption>
+        </figure>
 
         <h3>An impediment, escalated properly</h3>
         <p><a data-jira="/browse/CRW-46">CRW-46</a> <b>Rules vendor sandbox credentials not issued</b> is an Impediment, not a Risk. It's Highest priority, flagged, labelled <code>escalated</code>, was escalated to Vendor Management on 18 November, and the credentials are needed by 25 November. It <b>blocks CRW-25</b>, the trip-board swap Story in the active sprint. That's a complete escalation record: what's blocked, who it went to, when, and the date after which the plan breaks. Use it as your template whenever you escalate.</p>
@@ -266,6 +347,30 @@
         <p>The approved leadership view in the Crew example is a filter on the practice label <code>LeadershipRequest</code>. Four items carry it today: the Initiative CRW-1, the Epics CRW-3 and CRW-11, and the Risk CRW-69. A Risk appears in that view only if someone deliberately labels it, which is a decision about what leadership needs to see.</p>
         <pre data-jql data-label="Leadership view · expect CRW-1, CRW-3, CRW-11, CRW-69">project = CRW AND labels = LeadershipRequest ORDER BY issuetype DESC, key ASC</pre>
         <div class="callout warn"><strong>Labels are fragile by design</strong>A label is free text. <code>LeadershipRequests</code> or <code>Leadership-Request</code> creates a new label that this filter won't match, so the item silently disappears from leadership's view. Two habits help. Choose the label from the suggestion list rather than typing it. And keep the <code>project = CRW</code> clause, so practice labels added in other spaces don't leak into the view.</div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>A <b>Risk</b> might hurt the outcome. An <b>Impediment</b> is blocking work now. Don't park a blocker in the risk register.</li>
+            <li>Each ROAM value is a <b>claim that needs evidence</b>. Mitigated needs proof that the mitigation works, not just a plan.</li>
+            <li>A complete escalation names <b>what's blocked, who it went to, when</b>, and the <b>needed-by date</b>, as CRW-46 does.</li>
+            <li>The leadership view is a <b>label filter</b>. A misspelled label silently drops an item; keep the <code>project = CRW</code> clause.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m1-l4">
+          <div class="q"><p class="prompt">Your team is blocked by a vendor. Which Impediment record lets the person receiving the escalation act without asking you anything?</p><div class="opts">
+            <button class="opt" type="button" data-right>Blocks CRW-25; escalated to Vendor Management 18 Nov; credentials needed by 25 Nov.</button>
+            <button class="opt" type="button" data-hint="It doesn't say what's blocked, who received it, or when the plan breaks.">Highest priority; flagged; labelled escalated; assigned to the Scrum Master to chase.</button>
+            <button class="opt" type="button" data-hint="It's already blocking work, so treating it as a future risk delays the response.">Logged as a Risk with treatment Owned, to be reviewed at the next retrospective.</button>
+            <button class="opt" type="button" data-hint="“ASAP” isn't a date, and nobody is named as the receiver.">A comment on the Story: “Vendor still slow on the credentials, please chase ASAP.”</button>
+          </div><div class="why">It answers what's blocked, who it went to, when, and the date after which the plan breaks. That's CRW-46's record, the model for any escalation. Priority and a flag help, but they don't tell the receiver what to do by when.</div></div>
+          <div class="q"><p class="prompt">An instructor adds <code>LeadershipRequest</code> to a practice Epic in CRP. Which query still shows exactly the four CRW leadership items?</p><div class="opts">
+            <button class="opt" type="button" data-right><code>project = CRW AND labels = LeadershipRequest</code></button>
+            <button class="opt" type="button" data-hint="No project clause, so the label leaks in from any space."><code>labels = LeadershipRequest ORDER BY issuetype DESC, key ASC</code></button>
+            <button class="opt" type="button" data-hint="Still no project clause, and now the misspelling is in the view too."><code>labels in (LeadershipRequest, LeadershipRequests)</code></button>
+            <button class="opt" type="button" data-hint="It drops Risk CRW-69 and still picks up the CRP Epic."><code>labels = LeadershipRequest AND issuetype in (Initiative, Epic)</code></button>
+          </div><div class="why">The <code>project = CRW</code> clause limits the view to the reference space, so a practice label elsewhere can't leak in. It still returns CRW-1, CRW-3, CRW-11 and CRW-69.</div></div>
+        </div>
       </article>
 
       <div class="sort-game" id="roam" data-id="m1-roam" data-miles="150">
@@ -331,37 +436,42 @@
         <div class="mission-foot"><span class="miles-tag">+400 mi</span><button class="complete-btn" type="button">Mark lab complete</button></div>
       </article>
 
+      <section class="recap" id="recap" data-recap>
+        <h2>Module recap</h2>
+        <p class="muted">Every lesson's key takeaways in one place. Read them before the checkpoint.</p>
+      </section>
+
       <section class="quiz" id="check" data-id="m1" data-pass="75" data-miles="200" style="padding:24px">
         <h2 style="margin-top:0">Checkpoint</h2>
         <div class="q"><p class="prompt">1. CRW-5's children are all Done and Crew App 4.1 shipped on 30 October. Outcome Evidence is empty and the impact is measured "within 6 weeks of release". On 22 November, what's the right call?</p><div class="opts">
-          <button class="opt" type="button" data-right>Keep it in Monitored, name a measurement owner and set a review date after the window closes on 11 December.</button>
-          <button class="opt" type="button">Move it to Done. Every child item is finished and the release shipped.</button>
-          <button class="opt" type="button">Move it back to Developing until the outcome is reached.</button>
-          <button class="opt" type="button">Cancel it, because the outcome can't be proven yet.</button></div>
+          <button class="opt" type="button" data-right>Keep it in Monitored, name a measurement owner, and review it after the window closes on 11 December.</button>
+          <button class="opt" type="button">Move it to Done now, and add a comment saying the call-volume data will be attached later.</button>
+          <button class="opt" type="button">Move it back to Developing until the 30% reduction is reached, then move it straight to Done.</button>
+          <button class="opt" type="button">Cancel it with resolution Won't Do, because the outcome can't be proven before the release review starts.</button></div>
           <div class="why">Delivery is complete, so it doesn't belong in Developing. Done needs measured outcome evidence, and the window is still open. Canceled means you stopped the work deliberately, which isn't the case. The gap to fix today is ownership: nobody is assigned to produce the evidence.</div></div>
         <div class="q"><p class="prompt">2. You need every Epic under Initiative CRW-1, whatever its stage. Which statement is accurate?</p><div class="opts">
-          <button class="opt" type="button" data-right><code>issue in portfolioChildIssuesOf("CRW-1") AND issuetype = Epic</code> returns the six Epics. Without the work-type clause, the function also returns the work below them.</button>
-          <button class="opt" type="button"><code>parent = CRW-1</code> returns the Epics and all their Stories, because parent links are inherited.</button>
-          <button class="opt" type="button"><code>portfolioChildIssuesOf()</code> works in any Jira plan and only returns direct children.</button>
-          <button class="opt" type="button">You can't query the Initiative level with JQL. Use the board instead.</button></div>
+          <button class="opt" type="button" data-right>With <code>issuetype = Epic</code>, <code>portfolioChildIssuesOf("CRW-1")</code> returns the six Epics; without it, their work too.</button>
+          <button class="opt" type="button"><code>parent = CRW-1</code> returns the Epics and all of their Stories, because parent links are inherited down the tree.</button>
+          <button class="opt" type="button"><code>portfolioChildIssuesOf()</code> works on any Jira plan and, just like <code>parent =</code>, returns only the direct children.</button>
+          <button class="opt" type="button">JQL can't reach the Initiative level, so count the Epics on the Crew Portfolio board instead.</button></div>
           <div class="why"><code>parent =</code> stops at direct children. <code>portfolioChildIssuesOf()</code> needs Premium (Plans) and walks the whole tree, so you filter it by work type to get the level you want. Here that's CRW-3, 4, 5, 6, 9 and 11.</div></div>
         <div class="q"><p class="prompt">3. Risk CRW-70 (union review) is marked Accepted. What should the record contain for that treatment to be credible?</p><div class="opts">
           <button class="opt" type="button" data-right>Who accepted the impact, the reasoning, and the trigger that would reopen it.</button>
-          <button class="opt" type="button">A linked Story that removes the risk.</button>
-          <button class="opt" type="button">Status Done and resolution Won't Do.</button>
-          <button class="opt" type="button">The LeadershipRequest label, so leadership sees it.</button></div>
+          <button class="opt" type="button">A linked Story or Task that will remove the risk before the release.</button>
+          <button class="opt" type="button">Status Done with resolution Won't Do, so it drops out of the open-risk reports.</button>
+          <button class="opt" type="button">The LeadershipRequest label, so leadership can see the risk it's carrying.</button></div>
           <div class="why">Accepted means someone with authority has chosen to carry the impact. Without a named decision maker and a revisit trigger, "Accepted" is just "ignored". A Story that removes the risk would make it Mitigated or Resolved.</div></div>
         <div class="q"><p class="prompt">4. A sponsor asks you to publish "S = 20 points, M = 40 points" so the portfolio can be forecast in points. What's the best response?</p><div class="opts">
-          <button class="opt" type="button" data-right>Decline the conversion. Use T-shirt sizes for funding and sequencing and team points for sprint forecasts, and compare them afterwards to calibrate.</button>
-          <button class="opt" type="button">Agree. CRW-5 was S and delivered 21 points, so S = 21 is evidence-based.</button>
-          <button class="opt" type="button">Replace Portfolio Size with Story Points on all Epics.</button>
-          <button class="opt" type="button">Agree, but only for Swap Squad's Epics.</button></div>
+          <button class="opt" type="button" data-right>Decline. Sizes fund and sequence; points forecast sprints. Compare the two afterwards to calibrate.</button>
+          <button class="opt" type="button">Agree. CRW-5 was sized S and delivered 21 points in one sprint, so S = 21 is evidence-based.</button>
+          <button class="opt" type="button">Replace Portfolio Size with summed Story Points on every Epic, so the whole portfolio has only one scale.</button>
+          <button class="opt" type="button">Agree for Swap Squad's Epics only, since its velocity is stable at 18.33 and other teams' isn't.</button></div>
           <div class="why">One data point isn't a scale, and points depend on the team that estimated them. A conversion table turns an early funding guess into a delivery commitment. Calibration (was S a good bet?) is the useful comparison.</div></div>
         <div class="q"><p class="prompt">5. An Epic is labelled <code>LeadershipRequests</code> and doesn't appear in the leadership view. Why?</p><div class="opts">
-          <button class="opt" type="button" data-right>The leadership filter matches the exact label <code>LeadershipRequest</code>. The extra "s" is a different label.</button>
-          <button class="opt" type="button">Only Initiatives can appear in the leadership view.</button>
-          <button class="opt" type="button">Labels on Epics are hidden from JQL.</button>
-          <button class="opt" type="button">The Epic must also be flagged.</button></div>
+          <button class="opt" type="button" data-right>The filter matches the exact label <code>LeadershipRequest</code>; the extra "s" is a different label.</button>
+          <button class="opt" type="button">Only Initiatives and Risks appear in the leadership view, so an Epic needs a parent link first.</button>
+          <button class="opt" type="button">JQL label searches skip Epics; the view finds them through their parent Initiative.</button>
+          <button class="opt" type="button">The Epic must also be flagged before the leadership filter will show it to sponsors.</button></div>
           <div class="why">Labels are free text. A near-miss spelling creates a new label, and the filter silently misses the item. Pick labels from the suggestion list, and check the leadership query's count when it matters.</div></div>
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
@@ -377,8 +487,8 @@
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=1"></script>
-<script src="assets/js/widgets.js?v=1"></script>
+<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/widgets.js?v=2"></script>
 <script>
 (function () {
   "use strict";

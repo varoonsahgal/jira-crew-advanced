@@ -7,7 +7,7 @@
 <meta name="description" content="Module 3 of Jira Planning Analytics and Connected Work: find the reason a Jira report and an eazyBI measure disagree before you use either number in a delivery decision.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .m3-vs { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 14px; align-items: stretch; margin: 18px 0 22px; }
@@ -92,6 +92,7 @@
         <li><a href="#replica">eazyBI practice replica</a></li>
         <li><a href="#demo">Instructor demo</a></li>
         <li><a href="#m3-lab">Lab: Reconcile two totals</a></li>
+        <li><a href="#recap">Module recap</a></li>
         <li><a href="#check">Checkpoint</a></li>
       </ol>
     </aside>
@@ -106,19 +107,44 @@
       <!-- L1 -->
       <article class="lesson" id="l1">
         <h2><span class="lesson-code">M3.1</span> Two totals, one sprint</h2>
-        <p>The release review is a week away. Your delivery lead pastes two numbers into the review notes for Alerts Squad's last closed sprint, <b>ALR-2026.q4.3</b>. One comes from the native Jira Sprint Report on the <a data-jira="/jira/software/c/projects/CRW/boards/62">ALR - Sprint Execution board ↗</a>. The other comes from a sample eazyBI report that leadership reads.</p>
+        <p>The release review is a week away. Your delivery lead pastes two numbers into the review notes for Alerts Squad's last closed sprint, <b>ALR-2026.q4.3</b>. One comes from the native Jira Sprint Report on the <a data-jira="/jira/software/c/projects/CRW/boards/62">ALR - Sprint Execution board ↗</a>. The other comes from a sample report in eazyBI (a reporting app from the Atlassian Marketplace) that leadership reads.</p>
         <div class="m3-vs" role="group" aria-label="The two conflicting totals">
           <div class="side"><small>Jira Sprint Report and Velocity · board 62</small><b class="big">19</b>story points completed (5 work items)</div>
           <div class="neq" aria-hidden="true">≠</div>
           <div class="side ez"><small>Sample eazyBI measure · "Sprint story points completed"</small><b class="big">11</b>story points completed (3 work items)</div>
         </div>
-        <p>Nobody typed a wrong number. Both tools counted correctly against their own rules. The trouble is that a release decision will quote one of them as "what Alerts Squad delivered", and the two numbers answer different questions. Your job in this module is to name each question, prove the gap with Jira keys, and write down the definition so the next reader doesn't have to repeat your investigation.</p>
+        <p>Nobody typed a wrong number. Both tools counted correctly against their own rules. The trouble is that a release decision will quote one of them as "what Alerts Squad delivered", and the two numbers answer different questions.</p>
+        <p>Your job in this module is to name each question, prove the gap with Jira keys, and write down the definition so the next reader doesn't have to repeat your investigation.</p>
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/jira/software/c/projects/CRW/boards/62/reports/sprint-retrospective?sprint=50</span></div>
           <img src="assets/img/crw-sprint-report-alr-q4-3.jpg" alt="Sprint Report for ALR-2026.q4.3: Completed Issues CRW-53 Done 3, CRW-54 Ready for Release 5, CRW-55 Ready for Release 3, CRW-56 Done 3, CRW-57 Done 5, Story Points total 19" loading="lazy"></div>
           <figcaption>The ALR-2026.q4.3 Sprint Report lists five items under <b>Completed Issues</b> with Story Points (19). Look at the Status column: CRW-54 and CRW-55 show <b>READY FOR RELEASE</b>, not Done. The report shows each item's status at sprint close.</figcaption>
         </figure>
         <div class="callout warn"><strong>Don't average, don't pick the bigger one</strong>A number you can't define is an opinion. If you can't say which statuses count as "completed", at which moment, for which team and from which data load, don't put the number in a decision yet. Record it as unverified and keep investigating.</div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Two tools can both count correctly and still disagree. <b>Each number answers a different question.</b></li>
+            <li>Before a number enters a decision, know <b>which statuses count, at which moment, for which team, from which data load</b>.</li>
+            <li><b>Don't average, don't pick the bigger one.</b> Record an undefined number as unverified and keep investigating.</li>
+            <li>The Sprint Report shows each item's <b>status at sprint close</b>, which can differ from its status today.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m3-l1">
+          <div class="q"><p class="prompt">A colleague says: “Jira is the source system, so 19 is the real number and eazyBI's 11 is wrong.” What's the flaw?</p><div class="opts">
+            <button class="opt" type="button" data-right>Both counted correctly by their own rules; the numbers answer different questions.</button>
+            <button class="opt" type="button" data-hint="Swapping which tool wins repeats the mistake. Neither number wins until it's defined.">eazyBI is the leadership system of record, so its 11 should win instead of Jira's.</button>
+            <button class="opt" type="button" data-hint="No rounding is involved. Both totals are exact sums under their own rules.">Jira rounds story points per item, so its 19 overstates what the team really delivered.</button>
+            <button class="opt" type="button" data-hint="Scope change isn't the cause here. Look at the Status column at close.">The 19 includes work added to the sprint after it started, so it's inflated.</button>
+          </div><div class="why">Nobody typed a wrong number. The board counts its rightmost column; the sample measure counts the Done category. Define both before quoting either.</div></div>
+          <div class="q"><p class="prompt">The ALR-2026.q4.3 Sprint Report shows CRW-55 as Ready for Release. Open CRW-55 today and it's Done. Which view is wrong?</p><div class="opts">
+            <button class="opt" type="button" data-right>Neither. The report shows status at sprint close; CRW-55 reached Done later.</button>
+            <button class="opt" type="button" data-hint="Sprint Reports keep each item's status at close by design. A refresh won't change it.">The report. It's stale, and a refresh will show CRW-55 as Done.</button>
+            <button class="opt" type="button" data-hint="The two views read different moments, so there's no data error to raise.">The work item. Its status must have been changed by mistake after the sprint closed.</button>
+            <button class="opt" type="button" data-hint="Jira reads live data, with no import involved. The views read different moments.">Both. The data needs a re-import before either view can be trusted.</button>
+          </div><div class="why">The Sprint Report freezes each item's status at sprint close. CRW-55 was released after ALR-2026.q4.3 closed, so both views are accurate for their own moment.</div></div>
+        </div>
       </article>
 
       <!-- L2 -->
@@ -136,7 +162,7 @@
         <h3>Three completion definitions you will meet</h3>
         <div class="grid g3">
           <div class="card"><h4>A · Board completion</h4><p>What Jira's Sprint Report and Velocity chart use: the item sat in the board's <b>rightmost column</b> when the sprint closed. The board's column mapping decides which statuses that includes.</p></div>
-          <div class="card"><h4>B · Done category at close</h4><p>The course's <b>sample eazyBI definition</b>: the item's status was in the <b>Done status category</b> at sprint close. Ready for Release is not in that category, so it doesn't count.</p></div>
+          <div class="card"><h4>B · Done category at close</h4><p>The course's <b>sample eazyBI definition</b>: the item's status was in the <b>Done status category</b> (Jira's group of statuses that mean finished) at sprint close. Ready for Release is not in that category, so it doesn't count.</p></div>
           <div class="card"><h4>C · Done category now</h4><p>A current-state count: is the item Done <b>at the last data import</b>? It drifts every time work moves after the sprint, and it depends on when the data was loaded.</p></div>
         </div>
         <p>The ALR board is the reason definition A and definition B disagree. Alerts Squad maps <b>Ready for Release into its Done column</b>. Swap Squad doesn't. Same workflow, same project, different board configuration.</p>
@@ -155,6 +181,30 @@
           <img src="assets/img/crw-velocity-swp.jpg" alt="Velocity report for Swap Squad: SWP-2026.q4.1 commitment 21 completed 21, q4.2 18 and 18, q4.3 21 and 16, Average 18.33" loading="lazy"></div>
           <figcaption>Swap Squad's Velocity report: 21/21, 18/18, 21/16, average 18.33. The legend says Completed is "the amount of work done during the sprint", but "done" means "in the board's last column", and that column differs between the two squads.</figcaption>
         </figure>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>A sprint measure needs three answers: <b>which items belong</b>, <b>what counts as completed</b>, and <b>when status is read</b>.</li>
+            <li>Jira's Sprint Report and Velocity count the board's <b>rightmost column at sprint close</b>. The column mapping decides which statuses count.</li>
+            <li>ALR maps <b>Ready for Release into Done</b>; SWP doesn't. Their board velocities use <b>two different definitions</b>.</li>
+            <li>A team-to-team mapping difference can be fine, but it must be a <b>decision someone owns</b>.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m3-l2">
+          <div class="q"><p class="prompt">Leadership sees Alerts Squad's q4.3 velocity (19) beside Swap Squad's (16) and asks why Alerts delivered more. What do you point out first?</p><div class="opts">
+            <button class="opt" type="button" data-right>The boards define completed differently: ALR's Done column also holds Ready for Release.</button>
+            <button class="opt" type="button" data-hint="Possible, but these charts can't prove it. The board configuration you can prove.">Alerts Squad estimates its stories larger, so its points naturally run higher.</button>
+            <button class="opt" type="button" data-hint="A Swap Squad carry-over can't change Alerts Squad's total.">CRW-22 carried over from Swap Squad's q4.3, which drags both teams' totals down.</button>
+            <button class="opt" type="button" data-hint="Each sprint has its own bars. The issue is what “completed” means on each board.">Velocity only makes sense as a three-sprint average, so single sprints can't be compared.</button>
+          </div><div class="why">Swap Squad's 16 counts only Done. Alerts Squad's 19 includes 8 points that were in Ready for Release at close. Compare like with like before ranking teams.</div></div>
+          <div class="q"><p class="prompt">Suppose the ALR board had kept Ready for Release in its own column, as SWP's does, when ALR-2026.q4.3 closed. What would the Sprint Report show as completed?</p><div class="opts">
+            <button class="opt" type="button" data-right>11 points, because CRW-54 and CRW-55 weren't in the rightmost column.</button>
+            <button class="opt" type="button" data-hint="Board completion depends on the column mapping. Change it and the count changes.">19 points. The Sprint Report counts workflow statuses, not board columns.</button>
+            <button class="opt" type="button" data-hint="The Sprint Report reads status at close, when CRW-55 was still Ready for Release.">14 points, because CRW-55 is Done today and now counts for the sprint.</button>
+            <button class="opt" type="button" data-hint="Same workflow doesn't mean same work. The items and points differ by team.">16 points, the same as Swap Squad, since both teams use one workflow.</button>
+          </div><div class="why">With only Done in the rightmost column, CRW-53, CRW-56 and CRW-57 count: 3 + 3 + 5 = 11. That's the same as definition B, because the mapping was the only difference.</div></div>
+        </div>
       </article>
 
       <!-- L3 -->
@@ -179,6 +229,30 @@
         <pre data-jql data-label="Alerts Squad by team id (what board 62 filters on)">project = CRW AND Team = b5cf2b12-d7a8-49e4-bf33-0da3acadf620 AND sprint = "ALR-2026.q4.3"</pre>
         <div class="callout tip"><strong>Import time is part of the number</strong>Every eazyBI account shows when its data was last imported. Write that time next to any number you quote. A close-time measure (definition B) stops changing once the sprint is closed and imported. A current-state measure (definition C) changes whenever someone moves an item after the sprint. If two people quote different numbers from "the same report", ask for both import times first.</div>
         <div class="callout captain"><strong>Report copies, not report edits</strong>Don't change a shared report to make it match your view. Save a <b>copy</b>, put the definition in the copy's description (measure, completion rule, moment, team, sprint, source board, import time), and share the copy. If the shared report's definition is wrong, that is a change request for its owner, not a silent edit.</div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Before blaming a definition, align <b>team, sprint, estimate field and import time</b> in both views.</li>
+            <li>If <b>Team or Story Points</b> weren't imported, a Team-filtered report goes empty or falls back to issue counts.</li>
+            <li><code>Team = "Swap Squad"</code> is valid JQL that <b>matches nothing</b>. Filter by the <b>team id</b>.</li>
+            <li>Write the <b>import time</b> next to every eazyBI number. Current-state measures change with each import.</li>
+            <li>Don't edit a shared report to match your view. <b>Save a copy</b> with the definition in its description.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m3-l3">
+          <div class="q"><p class="prompt">You want a saved filter of Alerts Squad's ALR-2026.q4.3 work to share with leadership. Which JQL is reliable?</p><div class="opts">
+            <button class="opt" type="button" data-right><code>project = CRW AND Team = b5cf2b12-d7a8-49e4-bf33-0da3acadf620 AND sprint = "ALR-2026.q4.3"</code></button>
+            <button class="opt" type="button" data-hint="Valid JQL, no error, and it matches nothing. Team names don't work here."><code>project = CRW AND Team = "Alerts Squad" AND sprint = "ALR-2026.q4.3" ORDER BY status ASC, key ASC</code></button>
+            <button class="opt" type="button" data-hint="It drops CRW-54, which isn't Done today. Status doesn't belong in a scope filter."><code>project = CRW AND sprint = "ALR-2026.q4.3" AND statusCategory = Done ORDER BY status ASC, key ASC</code></button>
+          </div><div class="why">Filter by the team id, as board 62 does. The team-name version returns nothing and shows no error, which is how the CRW boards once had empty Sprint Reports.</div></div>
+          <div class="q"><p class="prompt">The shared leadership report uses definition B. You believe the release review also needs board completion. What do you do?</p><div class="opts">
+            <button class="opt" type="button" data-right>Save a copy with your definition in its description; raise any change with the owner.</button>
+            <button class="opt" type="button" data-hint="A silent edit changes what everyone reads. The shared report belongs to its owner.">Edit the shared report's measure to board completion so it finally matches Jira's number.</button>
+            <button class="opt" type="button" data-hint="An import refreshes data. It can't change what the measure counts.">Ask the admin for a fresh import so the shared report picks up the board's numbers.</button>
+            <button class="opt" type="button" data-hint="A side spreadsheet loses the definition and the drill-through. Keep them with the report.">Copy both totals into a spreadsheet for the review and stop using the report.</button>
+          </div><div class="why">A copy keeps the shared report intact and carries your definition with it. If the shared definition is wrong, that's a change request for its owner, not a silent edit.</div></div>
+        </div>
       </article>
 
       <!-- L4 -->
@@ -206,6 +280,30 @@
         </table></div>
         <p>The difference is 8 points: CRW-54 (5) plus CRW-55 (3). You now have the reason (ALR's board maps Ready for Release into Done; the sample measure needs the Done category), the keys, and the status evidence. What you don't have yet is a decision about which definition the release review should use. That belongs to an owner, and you should say who.</p>
         <div class="callout tip"><strong>A third number is waiting</strong>A current-state measure for ALR-2026.q4.3 would show <b>14</b> today (CRW-53, 55, 56 and 57). Loaded before CRW-55 reached Done, it would have shown 11. Same report, same sprint, different import time. Try it in the replica below.</div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>A gap is explained only when you can <b>name the keys</b> behind it and show <b>status evidence</b> for each.</li>
+            <li>Trace in three steps: <b>drill through</b>, <b>compare the key lists</b>, then <b>prove status</b> with the Sprint Report, History tab and <code>WAS</code>.</li>
+            <li><b>Current-state JQL can't show what was true at sprint close.</b> History operators and the Sprint Report can.</li>
+            <li>Explaining the gap isn't choosing a definition. <b>A named owner decides</b> which number the review uses.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m3-l4">
+          <div class="q"><p class="prompt">What does <code>project = CRW AND sprint = "ALR-2026.q4.3" AND statusCategory = Done</code> return today?</p><div class="opts">
+            <button class="opt" type="button" data-right>Four items, 14 points. It reads today's status, not status at close.</button>
+            <button class="opt" type="button" data-hint="It reads current status, and CRW-55 reached Done after the sprint closed.">Three items, 11 points. It applies the same rule as the sample eazyBI measure.</button>
+            <button class="opt" type="button" data-hint="CRW-54 is still in Ready for Release, which isn't in the Done category.">Five items, 19 points. It matches what sat in the board's Done column.</button>
+            <button class="opt" type="button" data-hint="The query is valid. The question is which moment it reads.">An error. Status category can't be combined with a closed sprint in JQL.</button>
+          </div><div class="why">CRW-53, CRW-55, CRW-56 and CRW-57 are Done today: 3 + 3 + 3 + 5 = 14. That's a third number, which is why current-state JQL can't settle 19 against 11.</div></div>
+          <div class="q"><p class="prompt">You've proven the 8-point gap is CRW-54 and CRW-55. The delivery lead asks which number is “right” for the release review. What do you answer?</p><div class="opts">
+            <button class="opt" type="button" data-right>Quote both with their definitions, and name the owner who decides which one counts.</button>
+            <button class="opt" type="button" data-hint="It may be the right rule, but choosing it is the owner's decision, not yours.">11. Only work in the Done category is really complete, so the review should use that.</button>
+            <button class="opt" type="button" data-hint="Matching the team's board is one valid definition. Someone still has to own the choice.">19. It matches the team's own board and Velocity chart, so the review should use that.</button>
+            <button class="opt" type="button" data-hint="Both numbers are explained now. Withholding them hides evidence the review needs.">Neither. Leave both numbers out of the review until eazyBI is installed.</button>
+          </div><div class="why">Until the owner decides, quote both: 19 points reached ALR's Done column, and 11 of them were in the Done category at close. Then name who decides.</div></div>
+        </div>
       </article>
 
       <!-- Replica -->
@@ -254,6 +352,24 @@
           <div class="sort-card" data-answer="C · Done now"><p>Someone runs <code>sprint = "SWP-2026.q4.2" AND statusCategory = Done</code> and sums the points.</p><div class="choices"><button>A · Board completion</button><button>B · Done at close</button><button>C · Done now</button></div><div class="why">That's current state. It includes CRW-19, which was carried over and finished in q4.3, so it overstates q4.2. You'll meet this again in Module 7.</div></div>
           <div class="game-score"></div>
           <button class="btn btn-sm btn-line reset" type="button" style="margin-top:8px">Reset</button>
+        </div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li><b>Drill through</b> a completed cell to see the keys behind it, then compare definitions <b>on the same sprint</b>.</li>
+            <li>Pick the definition by the question: <b>A</b> for a team's own planning, <b>B</b> for cross-team comparison, <b>C</b> for “Done by today”.</li>
+            <li>A current-state number (C) needs its <b>import time</b>: the same sprint reads 11 or 14 depending on the load.</li>
+            <li>A report copy's description should let <b>a stranger reproduce the number</b>: measure, rule, moment, team, sprint, board, import.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m3-replica">
+          <div class="q"><p class="prompt">A teammate saves a report copy described only as “Sprint points completed, Alerts Squad”. What must they add so a stranger can reproduce the 11?</p><div class="opts">
+            <button class="opt" type="button" data-right>The completion rule, when it's read, the sprint, source board and import.</button>
+            <button class="opt" type="button" data-hint="Reviewers don't change the number. The definition and scope do.">The names of everyone who reviewed and approved the report before it was saved.</button>
+            <button class="opt" type="button" data-hint="That's the other definition's number. It doesn't define this one.">A screenshot of the Jira Sprint Report showing the 19 completed points.</button>
+            <button class="opt" type="button" data-hint="The drill-through already shows those. The copy needs the rule that selects them.">The Story Points of each item in the sprint, typed into the description.</button>
+          </div><div class="why">“Completed” means nothing without its rule and moment, and the number shifts with sprint, board and import. The description the replica generates covers all of them.</div></div>
         </div>
       </article>
 
@@ -334,39 +450,44 @@
         <div class="mission-foot"><span class="miles-tag">+500 mi</span><button class="complete-btn" type="button">Mark lab complete</button></div>
       </article>
 
+      <section class="recap" id="recap" data-recap>
+        <h2>Module recap</h2>
+        <p class="muted">Every lesson's key takeaways in one place. Read them before the checkpoint.</p>
+      </section>
+
       <!-- Quiz -->
       <section class="quiz" id="check" data-id="m3" data-pass="75" data-miles="200" style="padding:24px">
         <h2 style="margin-top:0">Checkpoint</h2>
         <div class="q"><p class="prompt">1. Jira says 19 completed points, eazyBI says 11, for what looks like the same sprint. What do you do first?</p><div class="opts">
-          <button class="opt" type="button" data-right>Align team, sprint, estimate field and import time in both views, then compare the two completion definitions.</button>
+          <button class="opt" type="button" data-right>Align team, sprint, estimate field and import time, then compare the two definitions.</button>
           <button class="opt" type="button">Use the eazyBI number, because the reporting tool is the system of record for leadership.</button>
-          <button class="opt" type="button">Re-run the eazyBI import until the numbers match.</button>
-          <button class="opt" type="button">Report the average, 15, and note that the tools differ.</button></div>
+          <button class="opt" type="button">Re-run the eazyBI import until the numbers match, then use the refreshed total.</button>
+          <button class="opt" type="button">Report the average, 15, with a footnote saying the two tools count differently.</button></div>
           <div class="why">Most discrepancies are scope or timing mismatches. Once scope is aligned, the remaining gap comes from the definitions, and you explain it with keys. Re-importing can't fix a definition difference, and an average describes nothing.</div></div>
         <div class="q"><p class="prompt">2. Why does the ALR Velocity report count CRW-54 as completed while it's still in Ready for Release?</p><div class="opts">
-          <button class="opt" type="button" data-right>Velocity counts items in the board's rightmost column at sprint close, and the ALR board maps Ready for Release into its Done column.</button>
-          <button class="opt" type="button">Ready for Release is in the Done status category in the Crew Delivery Workflow.</button>
-          <button class="opt" type="button">CRW-54 has a resolution set, and Velocity counts resolved items.</button>
-          <button class="opt" type="button">Velocity uses the current status, and someone moved CRW-54 after the sprint.</button></div>
+          <button class="opt" type="button" data-right>The ALR board maps Ready for Release into its Done column, and Velocity counts that column at close.</button>
+          <button class="opt" type="button">Ready for Release belongs to the Done status category in the Crew Delivery Workflow, so Velocity counts it.</button>
+          <button class="opt" type="button">CRW-54 got a resolution when it entered Ready for Release, and Velocity counts resolved items.</button>
+          <button class="opt" type="button">Velocity reads the current status, and someone moved CRW-54 forward after the sprint had closed.</button></div>
           <div class="why">The board's column mapping decides. If Ready for Release were in the Done category, the sample eazyBI measure would count it too, and it doesn't. SWP's board keeps Ready for Release in its own column, so the same status doesn't count there.</div></div>
         <div class="q"><p class="prompt">3. A current-state measure for ALR-2026.q4.3 shows 11 in one person's report and 14 in another's. Same report definition. Most likely cause?</p><div class="opts">
           <button class="opt" type="button" data-right>They read different imports: one loaded before CRW-55 reached Done, one after.</button>
           <button class="opt" type="button">One of them filtered by team name instead of team id.</button>
-          <button class="opt" type="button">CRW-21 was added after the sprint started.</button>
-          <button class="opt" type="button">The sprint was replayed, so the numbers are random.</button></div>
+          <button class="opt" type="button">CRW-21 was added after the sprint started, so only one report counts it.</button>
+          <button class="opt" type="button">The closed sprints were replayed in minutes, so their numbers can't be trusted.</button></div>
           <div class="why">Current state moves with every import. CRW-55 was released after the sprint closed. That's why you write the import time next to the number. CRW-21 belongs to a SWP sprint, and a team-name filter would give 0, not 11.</div></div>
         <div class="q"><p class="prompt">4. Your eazyBI report filtered to Team = Alerts Squad shows no data at all. What's the best first check?</p><div class="opts">
-          <button class="opt" type="button" data-right>Whether the Team field was selected in the import options, so the Team dimension has members to filter on.</button>
-          <button class="opt" type="button">Whether Alerts Squad finished any work in the sprint.</button>
-          <button class="opt" type="button">Whether the sprint is still active.</button>
-          <button class="opt" type="button">Whether the report uses the Velocity definition.</button></div>
+          <button class="opt" type="button" data-right>Whether the Team field was imported, so the Team dimension has members to filter.</button>
+          <button class="opt" type="button">Whether Alerts Squad finished any work at all in the sprint you're looking at.</button>
+          <button class="opt" type="button">Whether the sprint is still active, since eazyBI only ever reports on closed sprints.</button>
+          <button class="opt" type="button">Whether the report uses the Velocity definition instead of the sample definition.</button></div>
           <div class="why">Custom fields such as Team and Story Points only appear in eazyBI when they're imported. It's the reporting cousin of <code>Team = "Swap Squad"</code> returning nothing in JQL: no error, just silence.</div></div>
         <div class="q"><p class="prompt">5. Which note is fit to sit next to the number in a release decision?</p><div class="opts">
-          <button class="opt" type="button" data-right>"11 pts: Sprint story points completed, Done status category at sprint close; Alerts Squad; ALR-2026.q4.3 (board 62); latest import. Excludes CRW-54 and CRW-55 (Ready for Release at close). Board completion is 19."</button>
-          <button class="opt" type="button">"Alerts Squad completed 11 points (eazyBI)."</button>
-          <button class="opt" type="button">"19 points per Jira, which is the official tool."</button>
-          <button class="opt" type="button">"Between 11 and 19 points depending on the tool."</button></div>
-          <div class="why">A reusable note names the measure, the rule, the moment, the scope, the import and the keys behind any difference. The others are claims nobody can check.</div></div>
+          <button class="opt" type="button" data-right>"11 pts: Done category at close; Alerts Squad; ALR-2026.q4.3 (board 62); latest import. Board completion: 19."</button>
+          <button class="opt" type="button">"11 pts completed by Alerts Squad in ALR-2026.q4.3, taken from the leadership eazyBI report and double-checked."</button>
+          <button class="opt" type="button">"19 pts: Jira Sprint Report, board 62, ALR-2026.q4.3. Jira is the official tool, so the eazyBI figure is wrong."</button>
+          <button class="opt" type="button">"Between 11 and 19 pts for Alerts Squad in ALR-2026.q4.3, depending on which tool and which view you open."</button></div>
+          <div class="why">A reusable note names the completion rule, the moment, the scope, the import and the other definition's number. The others give a sprint and a source but no rule, so nobody can check or reuse them.</div></div>
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
 
@@ -381,8 +502,8 @@
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=1"></script>
-<script src="assets/js/widgets.js?v=1"></script>
+<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/widgets.js?v=2"></script>
 <script>
 (function () {
   "use strict";

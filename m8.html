@@ -7,7 +7,7 @@
 <meta name="description" content="Module 8 of Jira Planning Analytics and Connected Work: produce a concise release recommendation that peers can check against the Jira, planning, test and code records.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .m8-decisions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin: 16px 0 22px; }
@@ -102,6 +102,7 @@
         <li><a href="#demo">Instructor demo</a></li>
         <li><a href="#m8-lab">Lab: Defend the release recommendation</a></li>
         <li><a href="#builder">Recommendation builder</a></li>
+        <li><a href="#recap">Module recap</a></li>
         <li><a href="#check">Checkpoint</a></li>
       </ol>
     </aside>
@@ -141,6 +142,30 @@
           </tbody>
         </table></div>
         <div class="callout tip"><strong>Roles, not names</strong>Write "Product Owner", "QA lead" or "Alerts Squad delivery lead", not a person's name. Roles survive holidays and reorganisations, and they tell the reader which decision right is involved.</div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li><b>Answer first:</b> proceed, hold or clarify. Every reason points to a record, and the next step has an owner.</li>
+            <li><b>Proceed</b> isn't “nobody objected”. <b>Hold</b> names what would lift it. <b>Clarify</b> names the missing evidence, who supplies it and by when.</li>
+            <li>The worksheet gives <b>each evidence source its own line</b>: forecast, measure, quality, trace and MCP result, plus assumptions and next action.</li>
+            <li>Write <b>roles, not names</b>. Roles outlast holidays and show which decision right is involved.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m8-l1">
+          <div class="q"><p class="prompt">You recommend Hold because CRW-25, the release's headline story, is blocked by Impediment CRW-46. What must the Hold line also say?</p><div class="opts">
+            <button class="opt" type="button" data-right>What would lift the hold, such as CRW-46 resolved.</button>
+            <button class="opt" type="button" data-hint="A hold with no exit condition leaves the release stuck.">Nothing more: an observed blocker makes a Hold self-explanatory.</button>
+            <button class="opt" type="button" data-hint="Scope and dates belong to the accountable role. You name what lifts the hold.">A new release date you've chosen for the full Crew App 4.2 scope.</button>
+            <button class="opt" type="button" data-hint="Decisions change on evidence, not on the absence of objections.">That it becomes Proceed if nobody objects by the next review.</button>
+          </div><div class="why">A Hold always names what would lift it. Here that's CRW-46 resolved, so the accountable role knows exactly what to chase.</div></div>
+          <div class="q"><p class="prompt">Your draft's next action names a colleague instead of a role. Why does a reviewer ask you to change it?</p><div class="opts">
+            <button class="opt" type="button" data-right>Roles outlast holidays and show which decision right applies.</button>
+            <button class="opt" type="button" data-hint="The builder isn't the reason. Think about who reads the line next month.">The recommendation builder only accepts roles from its dropdown list.</button>
+            <button class="opt" type="button" data-hint="Accountability isn't blame. The issue is what a name tells a later reader.">A named person makes the recommendation read as if it assigns blame.</button>
+            <button class="opt" type="button" data-hint="Length isn't the point. Durability and decision rights are.">Roles are shorter to say, which helps you stay inside three minutes.</button>
+          </div><div class="why">A role still makes sense when the person is away or has moved on, and it tells the reader which decision right the action needs.</div></div>
+        </div>
       </article>
 
       <!-- ===================== L2 ===================== -->
@@ -165,6 +190,30 @@
           <div class="sort-card" data-answer="Unverified claim"><p>"The eazyBI number must be right because it's the official reporting tool."</p><div class="choices"><button>Observed</button><button>Observed in replica</button><button>Assumption</button><button>Unverified claim</button></div><div class="why">A tool's authority is not a definition. Without the measure definition and import time, this is an opinion about a number.</div></div>
           <div class="game-score"></div>
           <button class="btn btn-sm btn-blue reset" type="button" style="margin-top:8px">Reset</button>
+        </div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Tag every sentence: <b>Observed</b>, <b>Observed in replica</b>, <b>Assumption</b> or <b>Unverified claim</b>.</li>
+            <li><b>Observed</b> means you saw it in the source of record and someone else can repeat it from your link.</li>
+            <li><b>An assistant's number is an unverified claim</b> until you re-run the query in Jira and compare the keys.</li>
+            <li>Unverified claims can be reported but <b>can't carry the decision</b>. Watch for claims repeated until they sound observed.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m8-l2">
+          <div class="q"><p class="prompt">Claude tells you 10 Crew App 4.2 items are unresolved. What turns that into a line you can tag Observed?</p><div class="opts">
+            <button class="opt" type="button" data-right>Running the query in Jira and linking the result.</button>
+            <button class="opt" type="button" data-hint="Asking again produces a second claim, not an observation.">Asking Claude to confirm the count a second time.</button>
+            <button class="opt" type="button" data-hint="Matching expectations isn't the same as seeing the source of record.">Checking that 10 matches what the team expected.</button>
+            <button class="opt" type="button" data-hint="Provenance helps, but you still haven't seen the source yourself.">Adding the tool Claude called and the time it answered.</button>
+          </div><div class="why">Observed means you saw it in the source of record and someone else can repeat it. A query you ran in Jira, with its link, does both.</div></div>
+          <div class="q"><p class="prompt">You quote the sample eazyBI figure of 11 for Alerts Squad's ALR-2026.q4.3, read in the course's practice replica. How do you tag it?</p><div class="opts">
+            <button class="opt" type="button" data-right>Observed in replica, with how it will be confirmed once eazyBI is installed.</button>
+            <button class="opt" type="button" data-hint="Real keys don't make a replica the source of record.">Observed, because the replica uses the real CRW keys and numbers.</button>
+            <button class="opt" type="button" data-hint="You did see it. Say where, and how it will be confirmed.">Unverified claim, because nothing you see in a practice replica can be trusted.</button>
+            <button class="opt" type="button" data-hint="An assumption is a condition you choose to rely on, not something you saw.">Assumption, because eazyBI isn't installed on the training site.</button>
+          </div><div class="why">You saw it, but not in the live app. “Observed in replica” says so and names the step that will confirm it.</div></div>
         </div>
       </article>
 
@@ -198,6 +247,31 @@
           </figure>
         </div>
         <div class="callout replica"><strong>Two lines of your evidence come from practice replicas</strong>Zephyr and the Git integration aren't installed on the training site, so your Module 4 and Module 5 findings were observed in replicas that use the same CRW records. Tag them "Observed in replica" and name how they will be confirmed when the apps are installed. Bug CRW-62 and work item CRW-25 are live, so link those.</div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Saved evidence is a snapshot. <b>Re-run the live checks</b> before you defend a decision.</li>
+            <li>Crew App 4.2 still has <b>10 unresolved items</b>, including <b>blocked</b> CRW-25 and <b>hidden</b> CRW-29, which has no Team.</li>
+            <li>Unestimated CRW-33 and CRW-34 mean SWP-2026.q4.5's 18 points <b>understate the real load</b>.</li>
+            <li>Making one team's sprint fit can <b>turn the release marker red or break a dependency</b>. Check both teams and the marker.</li>
+            <li>Tag Zephyr and Git findings <b>Observed in replica</b>, and link the live records such as CRW-62 and CRW-25.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m8-l3">
+          <div class="q"><p class="prompt">A forecast built from the SWP sprint board looks complete for Crew App 4.2. Which open release item does it miss entirely?</p><div class="opts">
+            <button class="opt" type="button" data-right>CRW-29, which is in the sprint and the release but has no Team.</button>
+            <button class="opt" type="button" data-hint="CRW-34 shows on the board. Missing points understate load; they don't hide the item.">CRW-34, because unestimated Bugs are left off the sprint board.</button>
+            <button class="opt" type="button" data-hint="CRW-25 is flagged and blocked, but it's in plain sight on the board.">CRW-25, because flagged items drop out of board-based forecasts.</button>
+            <button class="opt" type="button" data-hint="CRW-35 isn't in the release's open scope; it's an unestimated q4.6 item.">CRW-35, because it has no estimate and sits in SWP-2026.q4.6.</button>
+          </div><div class="why">CRW-29 is in SWP-2026.q4.4 and Crew App 4.2 but has no Team, so the SWP board and its reports never show it. The forecast undercounts the release by one item.</div></div>
+          <div class="q"><p class="prompt">You re-run the Crew App 4.2 query before the review, and today's count differs from the one in your saved evidence. What do you do?</p><div class="opts">
+            <button class="opt" type="button" data-right>Quote today's count and note what changed since you saved it.</button>
+            <button class="opt" type="button" data-hint="Saved evidence is a snapshot. The review needs today's state.">Keep the saved count, since your evidence card already records it.</button>
+            <button class="opt" type="button" data-hint="An average of two snapshots describes neither of them.">Quote the average of the two counts to smooth out the change.</button>
+            <button class="opt" type="button" data-hint="You ran it in Jira today. That's observed, as of now.">Tag the line Unverified claim, because the two runs disagree.</button>
+          </div><div class="why">Re-run the live checks before you defend a decision, then report today's state and note what changed. Both runs were observed; the newer one is current.</div></div>
+        </div>
       </article>
 
       <!-- ===================== Demo ===================== -->
@@ -343,39 +417,44 @@
 
       <div class="callout output"><strong>Your completion record</strong>This worksheet is the last piece of the course evidence. Open <a href="evidence.html">My completion record</a> to review every module's output, print it or download it as Markdown for your team follow-up.</div>
 
+      <section class="recap" id="recap" data-recap>
+        <h2>Module recap</h2>
+        <p class="muted">Every lesson's key takeaways in one place. Read them before the checkpoint.</p>
+      </section>
+
       <!-- ===================== Quiz ===================== -->
       <section class="quiz" id="check" data-id="m8" data-pass="75" data-miles="200" style="padding:24px">
         <h2 style="margin-top:0">Checkpoint</h2>
         <div class="q"><p class="prompt">1. Which statement can be tagged Observed in a release recommendation?</p><div class="opts">
-          <button class="opt" type="button" data-right>"<code>project = CRW AND fixVersion = "Crew App 4.2" AND statusCategory != Done</code> returned 10 items today", with the link.</button>
-          <button class="opt" type="button">"Claude confirmed the release has 8 open items."</button>
-          <button class="opt" type="button">"The team is confident they will finish on time."</button>
-          <button class="opt" type="button">"The sprint should be fine because velocity averages 18.33."</button></div>
+          <button class="opt" type="button" data-right>"The 4.2 unresolved-work query returned 10 items today", with its link.</button>
+          <button class="opt" type="button">"Claude confirmed the release has 8 open items", quoted from the chat session.</button>
+          <button class="opt" type="button">"The team is confident they will finish on time", from this morning's stand-up.</button>
+          <button class="opt" type="button">"The sprint should be fine, because the team's velocity averages 18.33."</button></div>
           <div class="why">An observation is something you saw in the source of record and someone else can repeat. An assistant's count, a team's confidence and an inference from an average are claims or assumptions.</div></div>
         <div class="q"><p class="prompt">2. When is "Clarify" the right decision?</p><div class="opts">
-          <button class="opt" type="button" data-right>When evidence is missing or conflicting, and you can name the missing evidence, who supplies it and by when.</button>
-          <button class="opt" type="button">Whenever you are not sure, because it avoids blame for a hold.</button>
-          <button class="opt" type="button">When every line is observed and every risk is owned.</button>
-          <button class="opt" type="button">Only when a tool is not installed on the site.</button></div>
-          <div class="why">Clarify is a decision with a specific ask. Without the missing evidence, owner and date, it's just a delay.</div></div>
+          <button class="opt" type="button" data-right>When you can name the missing evidence, who supplies it and by when.</button>
+          <button class="opt" type="button">Whenever you aren't sure, because it avoids the blame that comes with a hold.</button>
+          <button class="opt" type="button">When every line is observed and every remaining risk is known and owned.</button>
+          <button class="opt" type="button">Only when a tool the evidence depends on isn't installed on the site yet.</button></div>
+          <div class="why">Clarify fits when evidence is missing or conflicts. It's a decision with a specific ask: without the missing evidence, owner and date, it's just a delay.</div></div>
         <div class="q"><p class="prompt">3. Option A (move CRW-31 to SWP-2026.q4.6) makes Swap Squad's sprint fit. What must your forecast line also say?</p><div class="opts">
-          <button class="opt" type="button" data-right>That the Crew App 4.2 marker turns red and CRW-31 now blocks CRW-73 at −25d, so Alerts Squad's plan breaks.</button>
-          <button class="opt" type="button">Nothing else: a sprint that fits capacity is a green forecast.</button>
-          <button class="opt" type="button">That the change has been saved to Jira, so the teams can see it.</button>
-          <button class="opt" type="button">That Alerts Squad's capacity rises to 20 to absorb the change.</button></div>
-          <div class="why">A forecast checks both teams, dependency order and the release marker. In the course you never save scenario changes; you review and discard them.</div></div>
+          <button class="opt" type="button" data-right>That the Crew App 4.2 marker turns red and CRW-31 now blocks CRW-73 at −25d.</button>
+          <button class="opt" type="button">Nothing else: a sprint that fits its capacity is a green forecast for the release.</button>
+          <button class="opt" type="button">That the change has been saved to Jira, so that both teams can see the new plan.</button>
+          <button class="opt" type="button">That Alerts Squad's capacity rises to 20 points to absorb the moved work.</button></div>
+          <div class="why">A forecast checks both teams, dependency order and the release marker: here Alerts Squad's CRW-73 is scheduled before the rule it depends on. In the course you never save scenario changes; you review and discard them.</div></div>
         <div class="q"><p class="prompt">4. Alerts Squad's q4.3 shows 19 completed on the board and 11 in the sample eazyBI measure. How do you quote it?</p><div class="opts">
-          <button class="opt" type="button" data-right>Quote the number with its definition, name the other number, and give the reason: CRW-54 and CRW-55 were Ready for Release at close.</button>
-          <button class="opt" type="button">Quote 19, because the board is the source of truth.</button>
-          <button class="opt" type="button">Quote the average, 15, to split the difference.</button>
-          <button class="opt" type="button">Leave the measure out, since the tools disagree.</button></div>
-          <div class="why">Both numbers are correct under their own definitions. A reconciled measure states the definition, the alternative and the source keys.</div></div>
+          <button class="opt" type="button" data-right>With its definition, naming the other number and the reason for the gap.</button>
+          <button class="opt" type="button">Quote 19, because the board's Velocity report is the team's source of truth.</button>
+          <button class="opt" type="button">Quote the average, 15, so that neither tool's definition is favoured.</button>
+          <button class="opt" type="button">Leave the measure out of the recommendation, since the two tools disagree.</button></div>
+          <div class="why">Both numbers are correct under their own definitions: CRW-54 and CRW-55 were Ready for Release at close. A reconciled measure states the definition, the alternative and the source keys.</div></div>
         <div class="q"><p class="prompt">5. Which next-action line is complete?</p><div class="opts">
-          <button class="opt" type="button" data-right>"Product Owner decides 4.2 scope by 4 Dec; revisit when CRW-46 is resolved, CRW-34 is estimated and the retest passes."</button>
-          <button class="opt" type="button">"Someone should look at the scope soon."</button>
-          <button class="opt" type="button">"Team to fix CRW-62."</button>
-          <button class="opt" type="button">"Ask Claude to move the items so the release goes green."</button></div>
-          <div class="why">A next action needs an accountable role, a date and the evidence that would change the decision. The last option is also an unreviewed bulk write.</div></div>
+          <button class="opt" type="button" data-right>"Product Owner decides 4.2 scope by 4 Dec; revisit when CRW-46 is resolved."</button>
+          <button class="opt" type="button">"Someone should look at the 4.2 scope soon and report back to the release review."</button>
+          <button class="opt" type="button">"Team to fix CRW-62 and rerun the swap-approved tests before the release."</button>
+          <button class="opt" type="button">"Ask Claude to move the open items so that the release marker goes green."</button></div>
+          <div class="why">A next action needs an accountable role, a date and the evidence that would change the decision. Asking Claude to move the items is also an unreviewed bulk write.</div></div>
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
 
@@ -390,8 +469,8 @@
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=1"></script>
-<script src="assets/js/widgets.js?v=1"></script>
+<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/widgets.js?v=2"></script>
 <script>
 (function () {
   "use strict";

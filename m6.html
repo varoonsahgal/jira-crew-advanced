@@ -7,7 +7,7 @@
 <meta name="description" content="Module 6 of Jira Planning Analytics and Connected Work: verify an approved Claude connection to Jira through Atlassian MCP and explain how identity, site and tool permissions govern its use.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .m6-arch { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin: 16px 0 22px; box-shadow: var(--shadow-1); }
@@ -81,6 +81,7 @@
         <li><a href="#l4">Rovo or Claude?</a></li>
         <li><a href="#demo">Instructor demo</a></li>
         <li><a href="#m6-lab">Lab: Verify the client site and permissions</a></li>
+        <li><a href="#recap">Module recap</a></li>
         <li><a href="#check">Checkpoint</a></li>
       </ol>
     </aside>
@@ -129,6 +130,30 @@
           <div><b>Tools</b><span>The server exposes read, search and write tools. Which ones Claude has depends on the server version, your organization's settings and the scopes you granted.</span></div>
         </div>
         <div class="callout warn"><strong>Tool names change</strong>Names you may see include <code>searchJiraIssuesUsingJql</code>, <code>getJiraIssue</code> and <code>createJiraIssue</code>, but the set and the names vary by server version. Don't memorize them and don't trust a handout's list. Ask Claude: "List the Atlassian tools you have available right now."</div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Claude is the <b>MCP client</b>. The Atlassian Rovo MCP Server performs each call against the site you selected.</li>
+            <li><b>Identity:</b> with OAuth, every call runs <b>as you</b>, with your permissions and your name in the history.</li>
+            <li><b>Site:</b> a result is evidence only if it came from the training site, and <b>the browse URL proves it</b>.</li>
+            <li><b>Tools</b> vary by server version, organization settings and granted scopes. <b>Ask Claude for its current list</b>.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m6-l1">
+          <div class="q"><p class="prompt">Signed in with OAuth, you let Claude add a comment through the Atlassian MCP server. Whose name appears in the item's history?</p><div class="opts">
+            <button class="opt" type="button" data-right>Yours: every tool call runs as the account you signed in with.</button>
+            <button class="opt" type="button" data-hint="OAuth calls act as you. There's no separate assistant account.">Claude's, as a separate app user labelled as an AI assistant.</button>
+            <button class="opt" type="button" data-hint="An OAuth connection has no broader service account behind it.">The MCP server's service account, with your name added in a note.</button>
+            <button class="opt" type="button" data-hint="Jira records every change against an account. Which one did the server act as?">No one's: tool writes stay anonymous until an admin assigns them.</button>
+          </div><div class="why">With OAuth sign-in, the server acts as you. A write through Claude is your write, with your name and your accountability.</div></div>
+          <div class="q"><p class="prompt">Before asking Claude to tidy a sprint summary, you want to know whether this connection could change Jira. What do you do?</p><div class="opts">
+            <button class="opt" type="button" data-right>Ask Claude to list the Atlassian tools it has available right now.</button>
+            <button class="opt" type="button" data-hint="Tool sets and names vary by server version and scopes, so a handout goes stale.">Check the tool list in your team's setup handout from last quarter.</button>
+            <button class="opt" type="button" data-hint="Whether it can write depends on the tools exposed, not on what you intend.">Assume read-only, since Claude only writes when you ask it to.</button>
+            <button class="opt" type="button" data-hint="Your tools also depend on your organization's settings and the scopes you granted.">Look up which tools the server enables for everyone by default.</button>
+          </div><div class="why">The live inventory shows this connection today: server version, organization settings and granted scopes. If it lists write tools, the connection can change Jira as you.</div></div>
+        </div>
       </article>
 
       <!-- ============ M6.2 ============ -->
@@ -168,6 +193,30 @@
           <li><input type="checkbox" id="m6pf4"><label for="m6pf4">I authorized the <b>training site</b>, and I read the permissions screen before approving.</label></li>
           <li><input type="checkbox" id="m6pf5"><label for="m6pf5">I know where my guide says to route a connection or access problem.</label></li>
         </ul>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li><b>Your organization's approved guide wins</b> over any generic steps, including the ones on this page.</li>
+            <li>Use the <b>v2 endpoint</b>, <code>https://mcp.atlassian.com/v2/mcp</code>. Replace any old <code>/v1/sse</code> configuration.</li>
+            <li><b>Choose the training site at sign-in</b>, and read the permissions screen before you approve it.</li>
+            <li>No connector offered is <b>an approval question</b>. Missing tools on a token connection are usually <b>a scope problem</b>.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m6-l2">
+          <div class="q"><p class="prompt">A teammate's Claude Code configuration still points at <code>https://mcp.atlassian.com/v1/sse</code>, and the connection fails. What do you advise?</p><div class="opts">
+            <button class="opt" type="button" data-right>Remove it and add the <code>/v2/mcp</code> endpoint instead.</button>
+            <button class="opt" type="button" data-hint="/v1/mcp still works, but new setups should use v2.">Switch it to <code>/v1/mcp</code>, the current recommended endpoint.</button>
+            <button class="opt" type="button" data-hint="A token doesn't revive an endpoint that's no longer supported.">Ask an org admin to turn on API-token authentication.</button>
+            <button class="opt" type="button" data-hint="The endpoint is the problem: /v1/sse stopped being supported after 30 June 2026.">Keep the endpoint and run <code>/mcp</code> to authenticate again.</button>
+          </div><div class="why"><code>/v1/sse</code> stopped being supported after 30 June 2026. New setups use <code>/v2/mcp</code>; <code>/v1/mcp</code> still works, but it isn't the target.</div></div>
+          <div class="q"><p class="prompt">Claude Desktop offers no Atlassian connector at all. A colleague suggests a community MCP configuration from a blog post. What do you do?</p><div class="opts">
+            <button class="opt" type="button" data-right>Treat it as an approval question for the owner your guide names.</button>
+            <button class="opt" type="button" data-hint="Your organization must allow the server and client. A workaround skips that approval.">Use the blog configuration, since it points at the same Atlassian server.</button>
+            <button class="opt" type="button" data-hint="API-token authentication has to be turned on by an org admin first.">Create an API token yourself and connect with that instead.</button>
+            <button class="opt" type="button" data-hint="Approval covers the client you use, not only Claude Desktop.">Switch to Claude Code, where connectors don't need approval.</button>
+          </div><div class="why">If the connector isn't offered, your organization hasn't allowed it for that client. That's an approval question for the owner your guide names, not a setting to work around.</div></div>
+        </div>
       </article>
 
       <!-- ============ M6.3 ============ -->
@@ -220,6 +269,31 @@
           <div class="game-score"></div>
           <button class="btn btn-sm reset" type="button" style="border-color:var(--line);color:var(--blue-600);margin-top:8px">Reset</button>
         </div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>A call succeeds only if <b>all three gates</b> allow it: organization approval, authentication scopes and your Jira permissions.</li>
+            <li><b>“Claude can do it” is never a reason to grant more access.</b> The gates are what keep it safe.</li>
+            <li>A refused write to CRW is <b>the boundary working</b>, not a fault to escalate.</li>
+            <li>“Does not exist” can mean no permission. <b>Open the link yourself</b>: if you can see it, Claude is on another site or account.</li>
+            <li>Genuinely missing access goes <b>through an access request</b>, never through someone else's account or token.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m6-l3">
+          <div class="q"><p class="prompt">Claude says an item you need for your work “does not exist or you do not have permission”. You open its browse link yourself and get the same message. What next?</p><div class="opts">
+            <button class="opt" type="button" data-right>Raise an access request through the route your guide names.</button>
+            <button class="opt" type="button" data-hint="You can't see it either, so Claude's site choice isn't the cause.">Reconnect Claude and choose a different site at sign-in.</button>
+            <button class="opt" type="button" data-hint="Never use another person's account or token, however quick it seems.">Borrow the API token of a colleague who can see the item.</button>
+            <button class="opt" type="button" data-hint="The server passed on Jira's normal answer for an item you can't browse.">Report the Atlassian MCP server to your AI owner as faulty.</button>
+          </div><div class="why">If you can't see it either, the cause is your Jira access, not Claude. The route is an access request, never someone else's credentials.</div></div>
+          <div class="q"><p class="prompt">A lead asks the Jira admin to give the whole team Edit on CRW “so Claude can tidy the backlog for us”. What's wrong with the request?</p><div class="opts">
+            <button class="opt" type="button" data-right>It gives people more access just so an assistant can act.</button>
+            <button class="opt" type="button" data-hint="Claude has no access of its own. Who would actually hold that Edit permission?">Nothing: Claude needs Edit to change fields, so the request is reasonable.</button>
+            <button class="opt" type="button" data-hint="Writes run as the signed-in user, with that user's Jira permissions.">Claude needs an admin token for writes, not Edit for the team.</button>
+            <button class="opt" type="button" data-hint="Jira and space admins control Jira permissions, the third gate, not the MCP owner.">It should go to the MCP owner, who controls Jira permissions.</button>
+          </div><div class="why">Claude acts as each person, so granting Edit “for Claude” gives every person that power. “Claude can do it” is never a reason to give more access.</div></div>
+        </div>
       </article>
 
       <!-- ============ M6.4 ============ -->
@@ -265,6 +339,31 @@
             <div class="why">The work combines Jira with material outside Atlassian, in the client your organization approved. Your AI data policy still applies to what you paste.</div></div>
           <div class="game-score"></div>
           <button class="btn btn-sm reset" type="button" style="border-color:var(--line);color:var(--blue-600);margin-top:8px">Reset</button>
+        </div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Choose by <b>where the work happens</b> and <b>what else it needs</b>, not by habit.</li>
+            <li><b>Rovo</b> suits in-place Jira questions. <b>Claude with MCP</b> suits work that also lives outside Atlassian, such as coding in Claude Code.</li>
+            <li>Both act as you. <b>Verify either one</b> by running the JQL in Jira and opening the items.</li>
+            <li><b>Scope the question</b> to a space or a key. On a busy site, practice items crowd any AI answer.</li>
+            <li>Official history, such as completed points, comes from <b>the native Jira report</b>, not from an assistant.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m6-l4">
+          <div class="q"><p class="prompt">Rovo Search for “shift swap” lists KAN-4 and twenty practice epics before any CRW item. What's the right reading?</p><div class="opts">
+            <button class="opt" type="button" data-right>The results are real, but the scope is too broad for a CRW question.</button>
+            <button class="opt" type="button" data-hint="Claude would face the same crowd from the same site.">Rovo is unreliable on this site, so switch to Claude with MCP instead.</button>
+            <button class="opt" type="button" data-hint="You can browse CRW. The practice epics simply crowd the answer.">CRW items are hidden from you, so request Browse permission on CRW.</button>
+            <button class="opt" type="button" data-hint="The epics are lab seats by design, and CRP isn't yours to merge.">The practice epics duplicate CRW work and should be merged into it.</button>
+          </div><div class="why">The tool is right about what exists; the question was too broad for a CRW answer. Claude would see the same crowd, so scope the question.</div></div>
+          <div class="q"><p class="prompt">In an approved Claude client, you plan to paste an exported test log next to a Jira search. What must you check first?</p><div class="opts">
+            <button class="opt" type="button" data-right>That your organization's AI data policy allows that log in the client.</button>
+            <button class="opt" type="button" data-hint="That's a later verification step. The first question is whether you may share it.">That the log's keys match items Claude can browse on the training site.</button>
+            <button class="opt" type="button" data-hint="Acting as you governs Jira access, not where your data goes.">Nothing extra: Claude acts as you, so your own access covers it.</button>
+            <button class="opt" type="button" data-hint="Read-only limits Jira writes. It doesn't control data leaving Atlassian.">That the connector is limited to read tools before you paste it.</button>
+          </div><div class="why">Combining Jira with outside material is a good use of Claude with MCP, but whatever you paste is governed by your AI data policy.</div></div>
         </div>
       </article>
 
@@ -363,37 +462,42 @@
         <div class="mission-foot"><span class="miles-tag">+400 mi</span><button class="complete-btn" type="button">Mark lab complete</button></div>
       </article>
 
+      <section class="recap" id="recap" data-recap>
+        <h2>Module recap</h2>
+        <p class="muted">Every lesson's key takeaways in one place. Read them before the checkpoint.</p>
+      </section>
+
       <section class="quiz" id="check" data-id="m6" data-pass="75" data-miles="200" style="padding:24px">
         <h2 style="margin-top:0">Checkpoint</h2>
         <div class="q"><p class="prompt">1. Claude says CRW-25 "does not exist or you do not have permission". You open the CRW-25 link in your browser and see it. What's the most likely cause?</p><div class="opts">
-          <button class="opt" type="button" data-right>Claude is connected to a different Atlassian site (or account) than the one you're browsing.</button>
-          <button class="opt" type="button">Your Jira account lacks Browse permission on CRW.</button>
-          <button class="opt" type="button">The MCP server is down.</button>
-          <button class="opt" type="button">CRW-25 is flagged, and flagged items are hidden from tools.</button></div>
+          <button class="opt" type="button" data-right>Claude is connected to a different site or account than the one you're browsing.</button>
+          <button class="opt" type="button">Your Jira account lacks Browse permission on CRW, so the server hides it from Claude.</button>
+          <button class="opt" type="button">The MCP server is down and returns a generic not-found message instead.</button>
+          <button class="opt" type="button">CRW-25 is flagged, and the server hides flagged items from its tools.</button></div>
           <div class="why">You can see it, so your permission is fine. Claude acts as the account and site you authorized; check which sites it can reach and reconnect to the training site.</div></div>
         <div class="q"><p class="prompt">2. What decides what Claude can do in Jira through the Atlassian MCP server?</p><div class="opts">
-          <button class="opt" type="button" data-right>The overlap of organization approval, the scopes granted to the connection, and your own Jira permissions, because it acts as you.</button>
-          <button class="opt" type="button">Claude's own service account, which has read access to every site.</button>
-          <button class="opt" type="button">Only the tools listed in the setup handout.</button>
-          <button class="opt" type="button">Whatever the prompt asks for, as long as the request is polite and specific.</button></div>
-          <div class="why">Each call must pass all three gates. That's why Claude can never see or change more than you can.</div></div>
+          <button class="opt" type="button" data-right>Org approval, your granted scopes and your Jira permissions, all at once.</button>
+          <button class="opt" type="button">Claude's own service account, which has read access to every Atlassian site.</button>
+          <button class="opt" type="button">Only the tools listed in the setup handout, whatever your own permissions are.</button>
+          <button class="opt" type="button">Whatever the prompt asks for, as long as the request is specific and polite.</button></div>
+          <div class="why">Each call must pass all three gates, and it acts as you. That's why Claude can never see or change more than you can.</div></div>
         <div class="q"><p class="prompt">3. Claude reads CRW-25 fine, but a comment on CRW-25 fails with a permission error. What should you do?</p><div class="opts">
-          <button class="opt" type="button" data-right>Nothing to fix: learners are read-only in CRW. Note it as the permission boundary and keep writes in your seat.</button>
+          <button class="opt" type="button" data-right>Nothing to fix: learners are read-only in CRW. Keep writes in your seat.</button>
           <button class="opt" type="button">Ask the Jira admin to give learners Add comments on CRW so the tool works.</button>
-          <button class="opt" type="button">Create an API token with broader scopes and reconnect.</button>
-          <button class="opt" type="button">Ask Claude to try a different write tool that might not be checked.</button></div>
-          <div class="why">The refusal is the design. Expanding access to make an assistant's write succeed is exactly the wrong direction.</div></div>
+          <button class="opt" type="button">Create an API token with broader scopes and reconnect with that instead.</button>
+          <button class="opt" type="button">Ask Claude to retry with a different write tool that might not be checked.</button></div>
+          <div class="why">The refusal is the design: note it as the permission boundary. Expanding access to make an assistant's write succeed is exactly the wrong direction.</div></div>
         <div class="q"><p class="prompt">4. Which check best proves a Claude retrieval came from the training site?</p><div class="opts">
-          <button class="opt" type="button" data-right>Its browse URL points at the training site's host, and opening it shows the same status, points, sprint and links.</button>
-          <button class="opt" type="button">Claude says "I retrieved this from the training site".</button>
-          <button class="opt" type="button">The summary text sounds like the Crew Scheduling scenario.</button>
-          <button class="opt" type="button">The answer arrived quickly, so it must be cached from Jira.</button></div>
-          <div class="why">A claim about the source isn't evidence of the source. The link and a field-by-field comparison are.</div></div>
+          <button class="opt" type="button" data-right>Its browse URL is on the training site and shows the same facts.</button>
+          <button class="opt" type="button">Claude states "I retrieved this from the training site" in its answer.</button>
+          <button class="opt" type="button">The summary text matches the Crew Scheduling scenario you expected to see.</button>
+          <button class="opt" type="button">The answer arrived quickly, so it must be cached from your Jira session.</button></div>
+          <div class="why">A claim about the source isn't evidence of the source. The link and a field-by-field comparison (status, points, sprint, links) are.</div></div>
         <div class="q"><p class="prompt">5. A handout lists a tool named <code>getJiraIssue</code>; Claude's inventory today shows a differently named get tool. What do you trust?</p><div class="opts">
-          <button class="opt" type="button" data-right>What Claude lists now. Tool names and sets vary by server version and by your scopes.</button>
-          <button class="opt" type="button">The handout, and reinstall until the names match.</button>
-          <button class="opt" type="button">Neither: tool names don't matter, so skip the inventory.</button>
-          <button class="opt" type="button">The handout, because the server renames tools only for admins.</button></div>
+          <button class="opt" type="button" data-right>What Claude lists now: names vary by server version and scopes.</button>
+          <button class="opt" type="button">The handout, and reinstall the connector until the names match it.</button>
+          <button class="opt" type="button">Neither: tool names don't matter, so skip the inventory step entirely.</button>
+          <button class="opt" type="button">The handout, because the server renames tools only for admin accounts.</button></div>
           <div class="why">The inventory is how you learn what the connection can actually do, including whether it can write. Re-check it after any reconnect.</div></div>
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
@@ -409,8 +513,8 @@
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=1"></script>
-<script src="assets/js/widgets.js?v=1"></script>
+<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/widgets.js?v=2"></script>
 <script>
 (function () {
   "use strict";

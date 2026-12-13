@@ -7,7 +7,7 @@
 <meta name="description" content="Module 4 of Jira Planning Analytics and Connected Work: use coverage and execution history to explain a release risk and choose the next test action.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .m4-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 22px; }
@@ -89,6 +89,7 @@
         <li><a href="#replica">Zephyr practice replica</a></li>
         <li><a href="#demo">Instructor demo</a></li>
         <li><a href="#m4-lab">Lab: The risk behind the pass rate</a></li>
+        <li><a href="#recap">Module recap</a></li>
         <li><a href="#check">Checkpoint</a></li>
       </ol>
     </aside>
@@ -103,7 +104,7 @@
       <!-- L1 -->
       <article class="lesson" id="l1">
         <h2><span class="lesson-code">M4.1</span> Coverage is a mapping, not a percentage</h2>
-        <p>Zephyr organizes test evidence in four layers. You need all four to say anything about release quality:</p>
+        <p>Zephyr (a test-management app from the Atlassian Marketplace) organizes test evidence in four layers. You need all four to say anything about release quality:</p>
         <div class="m4-chain" aria-label="Traceability chain">
           <span class="node"><b>Requirement</b>a Jira Story and its acceptance criteria</span><span class="arr" aria-hidden="true">→</span>
           <span class="node"><b>Test case</b>steps and expected results, linked to the requirement</span><span class="arr" aria-hidden="true">→</span>
@@ -122,6 +123,31 @@
         </table></div>
         <p>A cycle built from the regression library can score 93% and still never touch the criteria that matter for this release. A smaller cycle built from the release's acceptance criteria will usually look worse, because it includes the hard cases. Judge the release on the second kind.</p>
         <div class="callout tip"><strong>Cycle scope is a decision</strong>Name each cycle after what it proves: the release or build it covers and the requirement set it was built from. "Regression · build 1.9.3" and "Release readiness · swap-approved path · build 1.9.4" tell a reviewer what each pass rate can and can't support.</div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Release quality needs the whole chain: <b>requirement → test case → test cycle → execution</b>.</li>
+            <li>A <b>pass rate</b> only describes the executions inside one cycle. It says nothing about criteria the cycle never tested.</li>
+            <li><b>Coverage</b> asks, per acceptance criterion: is there a linked case, is it in the release's cycle, and what's its <b>latest result</b>?</li>
+            <li>Judge a release on the cycle <b>built from its acceptance criteria</b>, even though it usually scores lower.</li>
+            <li><b>Name cycles</b> after the build and the requirement set they prove.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m4-l1">
+          <div class="q"><p class="prompt">The regression cycle passed 93%. The cycle built from the release's acceptance criteria passed 4 of 7. A director wants one number for the review. What do you give?</p><div class="opts">
+            <button class="opt" type="button" data-right>The criteria-based cycle's result, with gaps named: it tests what this release promises.</button>
+            <button class="opt" type="button" data-hint="More executions of unrelated cases don't prove this release's criteria.">93%. The regression cycle ran twice as many tests, so it's the stronger, steadier signal.</button>
+            <button class="opt" type="button" data-hint="An average mixes two different scopes and describes neither of them.">The average of both cycles, so neither the good nor the bad news dominates the review.</button>
+            <button class="opt" type="button" data-hint="A pass rate means something within its cycle's scope. Report it with that scope.">No pass rate at all. Report only the number of open Bugs, which can't mislead anyone.</button>
+          </div><div class="why">Judge the release on the cycle built from its acceptance criteria. It looks worse because it includes the hard cases, and that's the point.</div></div>
+          <div class="q"><p class="prompt">A reviewer is handed “QA cycle 3 · 96% pass”. What should they ask before relying on it?</p><div class="opts">
+            <button class="opt" type="button" data-right>Which build it ran on, and which requirement set it was built from.</button>
+            <button class="opt" type="button" data-hint="Effort tells you nothing about what the passes prove.">How many testers worked on the cycle, and for how many days in total.</button>
+            <button class="opt" type="button" data-hint="A trend between cycles of unknown scope compares two unknowns.">Whether 96% beats the pass rate of QA cycle 2 for the same release.</button>
+            <button class="opt" type="button" data-hint="Useful later. First you need to know what the cycle covered.">How many Bugs the cycle raised in total, and how many are now closed.</button>
+          </div><div class="why">A pass rate means something only within its scope. A name like “Release readiness · swap-approved path · build 1.9.4” answers both questions up front.</div></div>
+        </div>
       </article>
 
       <!-- L2 -->
@@ -140,6 +166,11 @@
         </table></div>
         <p>Zephyr keeps every execution, so a test case has a <b>history</b>: the build, the date, the result, the comment and any linked defects. The latest execution is the current state of that evidence. The history tells you whether a fix has been retested at all.</p>
         <p>The live training site has the Jira side of one such trail. <a data-jira="/browse/CRW-62">Bug CRW-62 ↗</a>, "Swap-approved email shows the wrong home base", is High priority, in Development, 2 points, in sprint ALR-2026.q4.4. Its description says it was found by test execution of the swap-approved email case. The Bug is still in Development, so no retest on a fixed build can exist yet.</p>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/browse/CRW-62</span></div>
+          <img src="assets/img/crw-62-bug.jpg" alt="Bug CRW-62 Swap-approved email shows the wrong home base: found by test execution of the swap-approved email case, status Development, 2 story points, component Notifications, sprint ALR-2026.q4.4" loading="lazy"></div>
+          <figcaption>The Jira end of the evidence trail: CRW-62 names the execution that found it, and it is still in <b>Development</b>. Any retest before a build with the fix only repeats the failure.</figcaption>
+        </figure>
         <p>The symptom isn't new. Story CRW-29 describes the same wrong-home-base behaviour on the swap request form:</p>
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/browse/CRW-29</span></div>
@@ -154,8 +185,33 @@
           <li>Any check for a sibling defect with the same symptom, even if it belongs to another team's work.</li>
           <li>Not the unrelated cases. Unsubscribe links and retry policies don't read the home base.</li>
         </ul>
-        <div class="callout warn"><strong>Blocked by a dependency, not by the tester</strong><a data-jira="/browse/CRW-58">CRW-58 ↗</a> "Test swap-approved notifications end to end" is blocked by <a data-jira="/browse/CRW-22">CRW-22 ↗</a>, the swap eligibility engine, which sits in eQE Testing. An end-to-end test that depends on it can't produce evidence until CRW-22 clears quality review. Say that in the decision instead of letting the Blocked count disappear into a percentage.</div>
+        <div class="callout warn"><strong>Blocked by a dependency, not by the tester</strong><a data-jira="/browse/CRW-58">CRW-58 ↗</a> "Test swap-approved notifications end to end" is blocked by <a data-jira="/browse/CRW-22">CRW-22 ↗</a>, the swap eligibility engine, which sits in eQE Testing (the quality-review stage). An end-to-end test that depends on it can't produce evidence until CRW-22 clears quality review. Say that in the decision instead of letting the Blocked count disappear into a percentage.</div>
         <pre data-jql data-label="What CRW-22 is holding up (expect CRW-58)">issue in linkedIssues(CRW-22, "blocks")</pre>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li><b>Blocked, Not Executed and In Progress are missing evidence</b>, never soft passes.</li>
+            <li>After a <b>Fail</b>, the criterion stays unproven until a retest <b>passes on a build that contains the fix</b>.</li>
+            <li>A Pass is evidence <b>for that build only</b>. A later change to the same code can invalidate it.</li>
+            <li>Choose retests by <b>what the change touches</b>: the failed test, the same code path or data, and sibling symptoms.</li>
+            <li>When a test is blocked by a <b>dependency</b>, such as CRW-58 by CRW-22, say so in the decision.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m4-l2">
+          <div class="q"><p class="prompt">The swap-approved email test failed on build 1.9.3, and its retest on 1.9.4 failed too. Bug CRW-62 is still in Development. What does the second failure tell you?</p><div class="opts">
+            <button class="opt" type="button" data-right>Little new. 1.9.4 can't contain a fix yet, so the bug is simply still there.</button>
+            <button class="opt" type="button" data-hint="A fix can't fail a test before it exists. Check the Bug's status.">The CRW-62 fix doesn't work, so the developer needs to try a new approach.</button>
+            <button class="opt" type="button" data-hint="Two consistent failures on unfixed builds are expected, not a sign of flakiness.">The test case is flaky and should come out of the cycle until it's stable.</button>
+            <button class="opt" type="button" data-hint="Repeated failures on an unfixed build don't change severity. They confirm the bug.">The defect should be raised to Highest, since it has now failed twice in a row.</button>
+          </div><div class="why">A meaningful retest needs a build that contains the fix. Until CRW-62 leaves Development, rerunning the test only confirms what you already know.</div></div>
+          <div class="q"><p class="prompt">The end-to-end notification test is Blocked because CRW-58 is blocked by CRW-22. A tester suggests marking it Pass, “since nothing failed”. What's your call?</p><div class="opts">
+            <button class="opt" type="button" data-right>Keep it Blocked, name CRW-22 as the blocker, and mark its criterion unproven.</button>
+            <button class="opt" type="button" data-hint="No result isn't a good result. Blocked means the evidence is missing.">Mark it Pass. A blocked test found no defect, so its result is neutral at worst.</button>
+            <button class="opt" type="button" data-hint="Fail means a wrong result was observed and a defect linked. Nothing was observed.">Mark it Fail, so the risk shows up clearly in the cycle's pass rate.</button>
+            <button class="opt" type="button" data-hint="Removing it hides the gap, and the pass rate rises for the wrong reason.">Take it out of the cycle until CRW-22 has left eQE Testing, then add it back.</button>
+          </div><div class="why">A blocked test is missing evidence with a known cause. Naming CRW-22 tells the release review exactly what has to clear before that criterion can be proven.</div></div>
+        </div>
       </article>
 
       <!-- L3 -->
@@ -166,7 +222,7 @@
         <div class="grid g3">
           <div class="card"><h4>Quality review (eQE)</h4><p>Embedded quality engineering runs the cycle and links defects. Evidence: executions and linked Bugs.</p></div>
           <div class="card"><h4>PO acceptance</h4><p>The Product Owner checks the result against the acceptance criteria. Evidence: the transition out of PO Review and a comment naming what was accepted.</p></div>
-          <div class="card"><h4>UAT evidence</h4><p>Business users confirm it works for them, where the release requires it. Evidence: a UAT cycle or signed record.</p></div>
+          <div class="card"><h4>UAT evidence</h4><p>Business users confirm it works for them (user acceptance testing), where the release requires it. Evidence: a UAT cycle or signed record.</p></div>
         </div>
         <p>The <b>approved completion point</b> is the status at which your organization says the work is complete for a given purpose. Module 3 showed why it matters: the ALR board counts Ready for Release as done. <a data-jira="/browse/CRW-54">CRW-54 ↗</a>, "SMS template for swap approved", was counted in ALR's 19 completed points and is still in Ready for Release. In the replica below you'll see whether its acceptance criteria are actually proven.</p>
         <h3>Proceed, hold or clarify</h3>
@@ -179,6 +235,30 @@
           </tbody>
         </table></div>
         <div class="callout captain"><strong>Precise missing evidence</strong>"More testing needed" isn't a hold condition. "A Pass for CRW-T16 on a build containing the CRW-62 fix" is. A reviewer should be able to tell, from your sentence alone, when the hold is over.</div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Three approvals leave three kinds of evidence: <b>eQE executions</b>, <b>PO acceptance</b>, and <b>UAT records</b> where required.</li>
+            <li>The <b>approved completion point</b> is the status your organization treats as complete for a purpose. Agree it explicitly.</li>
+            <li><b>Proceed</b> needs current passes or recorded exceptions. <b>Hold</b> for a known failure. <b>Clarify</b> when the gap is a question.</li>
+            <li>A hold names the <b>precise evidence that ends it</b> and who produces it. “More testing needed” isn't a condition.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m4-l3">
+          <div class="q"><p class="prompt">Which hold condition lets a reviewer tell, from the sentence alone, when the hold is over?</p><div class="opts">
+            <button class="opt" type="button" data-right>The swap-approved email test passes on a build that includes the CRW-62 fix.</button>
+            <button class="opt" type="button" data-hint="“Comfortable” and “more” can't be checked by anyone else.">QA feels comfortable with the swap-approved path after some more testing.</button>
+            <button class="opt" type="button" data-hint="A rate can rise while the failing criterion never passes.">The release-readiness cycle's pass rate reaches at least 95% on the next build.</button>
+            <button class="opt" type="button" data-hint="A Bug's status isn't test evidence. A passing retest on a fixed build is.">Bug CRW-62 is moved to Done by the Alerts Squad developer who fixed it.</button>
+          </div><div class="why">It names a test, a build and the fix, so anyone can check whether the hold is over. Rates, feelings and Bug statuses can change without the criterion being proven.</div></div>
+          <div class="q"><p class="prompt">A story counted in a board's completed points sits in Ready for Release, and one of its criteria has no executed test. What does that show?</p><div class="opts">
+            <button class="opt" type="button" data-right>A board can count work as complete before its quality evidence exists.</button>
+            <button class="opt" type="button" data-hint="The status shows the workflow moved on, not that every criterion has evidence.">Nothing. Ready for Release means every criterion has already been proven.</button>
+            <button class="opt" type="button" data-hint="Counting it can be a valid decision, as long as someone owns it.">The board is misconfigured and must stop counting Ready for Release as done.</button>
+            <button class="opt" type="button" data-hint="Nothing suggests it's untestable. A missing execution is missing evidence.">The criterion must be untestable, or eQE would already have run its test.</button>
+          </div><div class="why">Where the completion point sits is a decision. If it comes before quality evidence exists, the release review has to check that evidence separately, criterion by criterion.</div></div>
+        </div>
       </article>
 
       <!-- Replica -->
@@ -230,6 +310,25 @@
             </div>
             <div id="zr-detail" aria-live="polite"></div>
           </div>
+        </div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Check coverage <b>per criterion</b>, and switch the evidence scope. One cycle alone can hide whole criteria.</li>
+            <li>A criterion whose case has <b>no result anywhere</b> has no evidence, whatever the pass rate says.</li>
+            <li>Open a case's <b>history</b> before trusting a Pass. A Pass from <b>before a change</b> doesn't cover code the change touched.</li>
+            <li>A <b>Mitigated</b> risk is only as strong as the <b>executed test</b> behind it.</li>
+            <li>A useful call names <b>what releases it</b>: a test case, a build and a Jira key.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m4-replica">
+          <div class="q"><p class="prompt">In Traceability, “Both cycles (latest execution)” can make a criterion look better than the newest build supports. How?</p><div class="opts">
+            <button class="opt" type="button" data-right>A case left out of Cycle 2 shows its older Cycle 1 result from build 1.9.3.</button>
+            <button class="opt" type="button" data-hint="It takes each case's latest execution. No pass rates are averaged.">It averages the two cycles' pass rates, which hides the failures in Cycle 2.</button>
+            <button class="opt" type="button" data-hint="A Blocked result stays Blocked. Statuses aren't upgraded across cycles.">It upgrades Blocked to Pass when the same case passed in the other cycle.</button>
+            <button class="opt" type="button" data-hint="Latest means each case's most recent run, on whatever build that was.">It can't. The latest execution of every case is always on the newest build.</button>
+          </div><div class="why">Latest execution is per case, not per build. If a case wasn't rerun in the newer cycle, its evidence comes from an older build, so check the build before relying on it.</div></div>
         </div>
       </article>
 
@@ -297,6 +396,11 @@
         <div class="mission-foot"><span class="miles-tag">+450 mi</span><button class="complete-btn" type="button">Mark lab complete</button></div>
       </article>
 
+      <section class="recap" id="recap" data-recap>
+        <h2>Module recap</h2>
+        <p class="muted">Every lesson's key takeaways in one place. Read them before the checkpoint.</p>
+      </section>
+
       <!-- Quiz -->
       <section class="quiz" id="check" data-id="m4" data-pass="75" data-miles="200" style="padding:24px">
         <h2 style="margin-top:0">Checkpoint</h2>
@@ -308,9 +412,9 @@
           <div class="why">A pass rate only describes the executions in its cycle. Coverage asks which criteria have linked, executed tests. A criterion without a test has no evidence, good or bad.</div></div>
         <div class="q"><p class="prompt">2. CRW-T15 is Not Executed in the release-readiness cycle. How should it appear in your recommendation?</p><div class="opts">
           <button class="opt" type="button" data-right>As missing evidence for AC4, with the test case to run and who runs it.</button>
-          <button class="opt" type="button">It doesn't need to appear, because it didn't fail.</button>
-          <button class="opt" type="button">As a failure, to be safe.</button>
-          <button class="opt" type="button">As a pass if the previous build passed it.</button></div>
+          <button class="opt" type="button">Leave it out of the recommendation, because a test that didn't run can't have failed.</button>
+          <button class="opt" type="button">Report it as a failure, to be safe, so the risk shows up in the pass rate.</button>
+          <button class="opt" type="button">Count it as a pass if the same case passed on an earlier build of the app.</button></div>
           <div class="why">Not Executed is neither good nor bad news. It's missing evidence. Name it precisely so someone can close the gap.</div></div>
         <div class="q"><p class="prompt">3. The CRW-62 fix changes how home base is looked up for email, SMS time conversion and the swap request form. Which retest set fits best?</p><div class="opts">
           <button class="opt" type="button" data-right>CRW-T16, CRW-T14 and CRW-T31, on the build that contains the fix.</button>
@@ -319,16 +423,16 @@
           <button class="opt" type="button">CRW-T16 and the unsubscribe and retry cases, because they're all email or push.</button></div>
           <div class="why">Select by what the change touches: the failed test, the other tests on the same lookup, and the sibling symptom (CRW-29). Unsubscribe and retry don't read the home base, and rerunning everything hides the signal.</div></div>
         <div class="q"><p class="prompt">4. Risk CRW-71 "Crew personal data in SMS notifications" is marked Mitigated. The only test for the related criterion was never executed. What do you say?</p><div class="opts">
-          <button class="opt" type="button" data-right>The mitigation is claimed, not evidenced. Ask the risk owner and QA for an executed test result before relying on it.</button>
-          <button class="opt" type="button">Mitigated means handled, so the criterion can be skipped.</button>
-          <button class="opt" type="button">Change the risk to Accepted in CRW yourself.</button>
-          <button class="opt" type="button">Close the risk, because the SMS template is in Ready for Release.</button></div>
+          <button class="opt" type="button" data-right>It's claimed, not evidenced. Ask the risk owner and QA for an executed result.</button>
+          <button class="opt" type="button">Mitigated means the risk is handled, so AC4 can safely be skipped for this release.</button>
+          <button class="opt" type="button">Change the risk treatment to Accepted in CRW yourself, so the record is honest.</button>
+          <button class="opt" type="button">Close the risk, because the SMS template has already reached Ready for Release.</button></div>
           <div class="why">A ROAM value is a statement. Evidence is an execution result. CRW is read-only in class, and changing a risk treatment is the risk owner's decision anyway.</div></div>
         <div class="q"><p class="prompt">5. When is "clarify" the right call rather than "hold"?</p><div class="opts">
-          <button class="opt" type="button" data-right>When the gap is an open question (scope, definition, or who accepts a criterion) rather than a known failure.</button>
-          <button class="opt" type="button">Whenever the pass rate is between 70% and 90%.</button>
-          <button class="opt" type="button">When a High Bug is still in Development.</button>
-          <button class="opt" type="button">When you'd rather not be the one who holds the release.</button></div>
+          <button class="opt" type="button" data-right>When the gap is an open question, such as scope or who accepts, not a known failure.</button>
+          <button class="opt" type="button">Whenever the release-readiness cycle's pass rate lands somewhere between 70% and 90%.</button>
+          <button class="opt" type="button">When a High Bug linked to a failed test is still in Development on the release date.</button>
+          <button class="opt" type="button">When holding would delay the release date and the Product Owner disagrees with QA.</button></div>
           <div class="why">Clarify names a question, who answers it and what each answer means. A known failing High defect is a hold condition. If the scope is also unclear, you can say both.</div></div>
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
@@ -344,8 +448,8 @@
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=1"></script>
-<script src="assets/js/widgets.js?v=1"></script>
+<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/widgets.js?v=2"></script>
 <script>
 (function () {
   "use strict";

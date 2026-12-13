@@ -7,7 +7,7 @@
 <meta name="description" content="Module 2 of Jira Planning Analytics and Connected Work: compare Plans scenarios for a reduced-capacity team and recommend one based on capacity, dependencies, releases and stated assumptions.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .m2-cmp { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-2); margin: 18px 0 28px; overflow: hidden; scroll-margin-top: 80px; }
@@ -75,6 +75,7 @@
         <li><a href="#comparer">Scenario comparer</a></li>
         <li><a href="#demo">Instructor demo</a></li>
         <li><a href="#m2-lab">Lab: Choose a realistic release forecast</a></li>
+        <li><a href="#recap">Module recap</a></li>
         <li><a href="#check">Checkpoint</a></li>
       </ol>
     </aside>
@@ -130,6 +131,31 @@
           <img src="assets/img/plans-review-team-config.jpg" alt="Unsaved changes dialog listing team configuration: Alerts Squad with iteration length 2 Weeks, velocity 18 and issue source ALR - Sprint Execution; Swap Squad with 3 fields changed" loading="lazy"></div>
           <figcaption>Team setup is a draft change too. When the plan's teams were configured, Review changes listed each team's iteration length, velocity (18 for Alerts Squad) and issue source before anything was saved.</figcaption>
         </figure>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Every forecast number traces back to a <b>plan setting</b>: sources, hierarchy, estimation, dates, teams and scheduling.</li>
+            <li>Work that isn't in a <b>source</b> isn't in the plan. Board sources also bring in the teams' sprints.</li>
+            <li>Capacity bars <b>sum Story Points</b>, so unestimated work adds <b>zero</b>. “18/20” hides CRW-34, a High Bug on Crew App 4.2.</li>
+            <li><b>Capacity is an input</b>, not evidence. Swap Squad plans 20 points a sprint but averages <b>18.33</b> completed.</li>
+            <li>A story <b>takes its sprint's dates</b>. Move the sprint and you move the date.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m2-l1">
+          <div class="q"><p class="prompt">A delivery manager loads every Swap Squad sprint to the full 20-point capacity. Its Velocity report averages 18.33 completed. What's the risk?</p><div class="opts">
+            <button class="opt" type="button" data-right>The plan promises more than the team usually finishes, so about 2 points a sprint slip.</button>
+            <button class="opt" type="button" data-hint="Capacity is a setting someone chose. Nothing keeps it in step with the Velocity report.">None. Plans reads velocity automatically, so 20 already reflects the team's real history.</button>
+            <button class="opt" type="button" data-hint="Committing more doesn't raise throughput. It just hides which work will slip.">None. Planning to the full 20 stretches the team and will lift its velocity over time.</button>
+            <button class="opt" type="button" data-hint="Re-estimating changes the numbers, not the amount of work that gets finished.">The estimates are inflated. Re-estimate the stories so that 20 points fits again.</button>
+          </div><div class="why">Capacity is a planning input. Compare it with evidence: at 18.33 completed on average, a sprint loaded to 20 forecasts more than the team usually delivers.</div></div>
+          <div class="q"><p class="prompt">In your Lab scenario you move a story from SWP-2026.q4.5 to SWP-2026.q4.6. What happens to its dates on the timeline?</p><div class="opts">
+            <button class="opt" type="button" data-right>They become q4.6's dates, 21 Dec – 1 Jan: stories follow their sprint.</button>
+            <button class="opt" type="button" data-hint="The scenario recalculates at once. Save only decides what reaches Jira.">Nothing changes on the timeline until someone saves the move to Jira.</button>
+            <button class="opt" type="button" data-hint="Target start and end drive Initiatives and Epics. Stories follow their sprint dates.">They stay at 7–18 Dec until someone also edits the story's own Target end.</button>
+            <button class="opt" type="button" data-hint="Plans flags a broken order. It doesn't reschedule dependent work for you.">They move, and any work the story blocks moves to q4.6 along with it.</button>
+          </div><div class="why">Stories are scheduled by their sprint's dates. That's why moving CRW-31 into q4.6 pushes it past Crew App 4.2 on 18 December.</div></div>
+        </div>
       </article>
 
       <!-- Lesson 2 -->
@@ -147,11 +173,36 @@
         </figure>
         <div class="callout danger"><strong>Shared plan, personal scenario</strong>Twenty people share one plan. Each learner or pair works only in a scenario of their own, named <code>Lab {SEAT}</code>. If anyone presses Save, CRW items move in Jira for everyone, and the verified answers in this course stop being true. The instructor deletes lab scenarios after class.</div>
         <p>The outline says "save only the designated sandbox update if the exercise role permits it". On this training site <b>no update is designated</b>, because the plan's sources are the read-only CRW space. Your output is the comparison and the recommendation, not a saved change. In your own team's plan, the person who owns the plan reviews the list and saves the selected rows.</p>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>A <b>scenario</b> is a named alternative version of the plan. Its changes are <b>draft changes</b> until someone saves.</li>
+            <li><b>Save changes writes to Jira</b>: boards, sprints and reports change for everyone, and watchers can be notified.</li>
+            <li>Draft changes include <b>capacity edits</b> (“Sprint velocity 20 → 15”), listed beside work-item moves in Review changes.</li>
+            <li>In this shared plan, work only in <b>your own <code>Lab {SEAT}</code> scenario</b>, then <b>discard</b>. Never press Save changes.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m2-l2">
+          <div class="q"><p class="prompt">A colleague tries options directly in the Baseline scenario “just to look”, planning to undo them afterwards. Why is that a bad habit in a shared plan?</p><div class="opts">
+            <button class="opt" type="button" data-right>Baseline is the shared view of Jira; one stray Save writes the moves for everyone.</button>
+            <button class="opt" type="button" data-hint="They can, the moment anyone presses Save changes in Review changes.">It's harmless. Draft changes made in any scenario can never reach Jira at all.</button>
+            <button class="opt" type="button" data-hint="The demo scenario showed both the red release marker and the −25d lag.">Other scenarios can't show release markers or dependencies, so Baseline is needed.</button>
+            <button class="opt" type="button" data-hint="Nothing saves by itself. Changes wait in Review changes until someone acts.">Changes made in the Baseline scenario save themselves automatically after a few minutes.</button>
+          </div><div class="why">Baseline is the reference that matches Jira. Compare options in a scenario of your own, so a slip can be discarded without touching anyone else's view.</div></div>
+          <div class="q"><p class="prompt">In your own team's plan, Review changes lists “CRW-31 Sprint q4.5 → q4.6” and “Sprint velocity 20 → 15”. The team agreed only the capacity cut. What do you do?</p><div class="opts">
+            <button class="opt" type="button" data-right>Select only the velocity row and save it; discard the CRW-31 move.</button>
+            <button class="opt" type="button" data-hint="Saving everything writes the CRW-31 sprint change to Jira for everyone.">Save all rows. The CRW-31 move is harmless because it's only a draft.</button>
+            <button class="opt" type="button" data-hint="Capacity edits are draft changes too. They wait in Review changes like any move.">Discard the CRW-31 row only. The capacity cut was saved when you typed it.</button>
+            <button class="opt" type="button" data-hint="The capacity edit is already a draft row you can select and save.">Discard both, then change the sprint's capacity directly on the Jira board.</button>
+          </div><div class="why">Save writes only the selected rows, so the plan owner saves exactly what the team agreed and discards the rest. (On this training site you never save.)</div></div>
+        </div>
       </article>
 
       <!-- Lesson 3 -->
       <article class="lesson" id="l3">
         <h2><span class="lesson-code">M2.3</span> Reading the warnings: capacity, dependencies, releases</h2>
+        <p>Plans warns you in three places: capacity, releases and dependencies. Read all three before you trust a fix.</p>
         <h3>Capacity: the red bar everyone sees</h3>
         <p>Set SWP-2026.q4.5's sprint capacity to 15 and the sprint bar turns red: <b>18 / 15 points allocated, 120%</b>. That's the warning everyone reacts to, and the one that's easiest to "fix" badly.</p>
         <figure class="shot">
@@ -178,7 +229,7 @@
         <p>A negative number means the blocked item is scheduled before its blocker is done. The size of the number tells you how far apart they are. Three dependencies are worth knowing in this plan:</p>
         <ul>
           <li><b>CRW-31 blocks CRW-73</b>: created by Option A. Alerts Squad would build an alert for a rule that ships 25 days later.</li>
-          <li><b>CRW-22 blocks CRW-58 (−13d)</b>: already in the Baseline. The eligibility engine (in eQE Testing) and the end-to-end notification test that needs it are in the same sprint window. The plan setting that allows dependent work in the same iteration is off, so Plans flags it.</li>
+          <li><b>CRW-22 blocks CRW-58 (−13d)</b>: already in the Baseline. The eligibility engine (in eQE Testing, the quality-review stage) and the end-to-end notification test that needs it are in the same sprint window. The plan setting that allows dependent work in the same iteration is off, so Plans flags it.</li>
           <li><b>CRW-3 blocks CRW-4 (−2m)</b>: Epic-level overlap between Shift Swap Self-Service and Swap Notifications.</li>
         </ul>
 
@@ -190,6 +241,31 @@
           <figcaption>Program board "Holiday PI" in the Baseline. Alerts Squad is full in the current increment (18/18, including CRW-58, which is blocked) and has room in the next (11/18). Any option that hands Alerts Squad more work must be checked here and agreed with that team.</figcaption>
         </figure>
         <div class="callout tip"><strong>One more hidden load</strong>The active sprint SWP-2026.q4.4 carries 18 points. <a data-jira="/browse/CRW-25">CRW-25</a> (5 points) is flagged and blocked by Impediment CRW-46, whose credentials were needed by 25 November. If CRW-25 carries over, it lands in q4.5 too. A good recommendation names that as an assumption.</div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Turning a <b>red capacity bar</b> green is easy. Check what turns red <b>somewhere else</b> before you call it fixed.</li>
+            <li>A story moved past its <b>release date</b> turns the release marker red: CRW-31 on Crew App 4.2 can't land in q4.6.</li>
+            <li>A <b>negative dependency lag</b> means the blocked item is scheduled before its blocker finishes. The number shows how far apart.</li>
+            <li>Before handing work to another team, check their load on the <b>Program board</b> and <b>get their agreement</b>.</li>
+            <li>Name hidden loads as <b>assumptions</b>, such as CRW-25 carrying over into q4.5 while CRW-46 blocks it.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m2-l3">
+          <div class="q"><p class="prompt">The Program board shows Alerts Squad at 18/18 for the current increment. Why might they finish noticeably less than 18 points?</p><div class="opts">
+            <button class="opt" type="button" data-right>CRW-58 (5 points) is in that load, and it's blocked by CRW-22, still in eQE Testing.</button>
+            <button class="opt" type="button" data-hint="The board shows one scenario at a time. The screenshot is the Baseline.">The Program board adds every lab scenario's unsaved changes to the team's load.</button>
+            <button class="opt" type="button" data-hint="The demo cut only Swap Squad's capacity for SWP-2026.q4.5, from 20 to 15.">Their capacity was cut to 15 in the demo scenario, just like Swap Squad's was.</button>
+            <button class="opt" type="button" data-hint="Capacity is a team setting someone chose: 18 for Alerts Squad, as Review changes showed.">Plans copies Alerts Squad's capacity from last sprint's Velocity, which always lags behind.</button>
+          </div><div class="why">A full increment that includes blocked work overstates what can finish. CRW-58's end-to-end test can't run until CRW-22 clears eQE Testing.</div></div>
+          <div class="q"><p class="prompt">CRW-25 (5 points, active sprint) is flagged and blocked by CRW-46, whose credentials were needed by 25 November. How should it appear in your q4.5 recommendation?</p><div class="opts">
+            <button class="opt" type="button" data-right>As a stated assumption: if CRW-25 carries over, q4.5 gains 5 more points.</button>
+            <button class="opt" type="button" data-hint="Unfinished work carries over, and the next sprint is the one you're planning.">Not at all. It's in the active sprint, so it can't affect q4.5.</button>
+            <button class="opt" type="button" data-hint="q4.5's 18 points are CRW-30, CRW-31 and CRW-32 only.">As already counted. The 18/20 includes the active sprint's leftovers.</button>
+            <button class="opt" type="button" data-hint="CRW-46 blocks CRW-25, a Swap Squad story. A carry-over lands on Swap Squad.">As Alerts Squad's risk, since a vendor impediment slows every team in the plan.</button>
+          </div><div class="why">A recommendation is only as good as its assumptions. Naming the carry-over tells the reader what happens to q4.5 if CRW-46 isn't cleared in time.</div></div>
+        </div>
       </article>
 
       <!-- Lesson 4 -->
@@ -203,6 +279,30 @@
         </div>
         <p style="margin-top:18px">Before you pick, look at the <b>release field of each item</b> in q4.5. Not every item in the sprint is on Crew App 4.2. Moving the right item can protect both the release and the handoff, at a different cost. The comparer lets you test that.</p>
         <div class="callout standard"><strong>Arithmetic versus observation</strong>Sprint loads are sums, so you can predict them. Dependency lags and release markers are calculated by Plans from the schedule, so you <em>observe</em> them. The comparer below labels each result: <span class="m2-src ver">Verified</span> means it was observed on the site during the build (Baseline, the capacity cut, Option A). <span class="m2-src ari">Arithmetic</span> means you must confirm it in your own scenario before you put it in a recommendation.</div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Every option has a <b>cost</b>: A breaks the release and the handoff, B needs Alerts Squad's agreement, C lets slippage choose for you.</li>
+            <li>Read each item's <b>release field</b> before choosing what to move. Not everything in q4.5 is on Crew App 4.2.</li>
+            <li>Sprint loads are <b>arithmetic</b>. Dependency lags and release markers must be <b>observed</b> in your own scenario.</li>
+            <li>A recommendation names the <b>option, the observed numbers, the assumptions</b> and <b>who must agree</b>.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m2-l4">
+          <div class="q"><p class="prompt">Which single move brings SWP-2026.q4.5 within 15 points while keeping every Crew App 4.2 item in the sprint?</p><div class="opts">
+            <button class="opt" type="button" data-right>Move CRW-30 (8 points, Crew App 4.3) to SWP-2026.q4.6.</button>
+            <button class="opt" type="button" data-hint="CRW-32 is on Crew App 4.2, so it would land after the release.">Move CRW-32 (5 points, Crew App 4.2) to SWP-2026.q4.6.</button>
+            <button class="opt" type="button" data-hint="It counts zero in the bar, so moving it changes nothing. It's also a High 4.2 Bug.">Move CRW-34 (High Bug, no estimate yet) to SWP-2026.q4.6.</button>
+            <button class="opt" type="button" data-hint="That's an Alerts Squad sprint. Swap Squad's q4.5 load doesn't change.">Move CRW-73 (3 points, Alerts Squad) to ALR-2026.q4.6.</button>
+          </div><div class="why">CRW-30 is on Crew App 4.3, due 26 February, so q4.5 drops to 10/15 and the 4.2 items stay. The cost: the sprint goal loses the supervisor queue. Confirm it in your scenario.</div></div>
+          <div class="q"><p class="prompt">The comparer labels your CRW-30 option “Arithmetic · confirm”. A director wants your recommendation within the hour. What do you do?</p><div class="opts">
+            <button class="opt" type="button" data-right>Build it in your Lab scenario and note what Plans shows, then recommend.</button>
+            <button class="opt" type="button" data-hint="Loads are sums, but release markers and lags are calculated by Plans.">Recommend it now. Sprint loads are simple sums, so the outcome is certain.</button>
+            <button class="opt" type="button" data-hint="Verified means observed on the site, not good. Option A breaks the release.">Recommend Option A instead, because it's the only verified option.</button>
+            <button class="opt" type="button" data-hint="Plans recalculates inside the scenario. Saving writes to the shared, read-only CRW space.">Save the change so Plans recalculates, then read the real result.</button>
+          </div><div class="why">Verified means the result was observed during the build. For any other option, confirm the release marker and dependency lag in your own scenario before you put them in front of a director.</div></div>
+        </div>
       </article>
 
       <!-- Interactive comparer -->
@@ -290,37 +390,42 @@
         <div class="mission-foot"><span class="miles-tag">+600 mi</span><button class="complete-btn" type="button">Mark lab complete</button></div>
       </article>
 
+      <section class="recap" id="recap" data-recap>
+        <h2>Module recap</h2>
+        <p class="muted">Every lesson's key takeaways in one place. Read them before the checkpoint.</p>
+      </section>
+
       <section class="quiz" id="check" data-id="m2" data-pass="75" data-miles="200" style="padding:24px">
         <h2 style="margin-top:0">Checkpoint</h2>
         <div class="q"><p class="prompt">1. With q4.5 capacity at 15, you move CRW-31 to SWP-2026.q4.6 and the bar turns green at 13/15. What else did the plan show?</p><div class="opts">
           <button class="opt" type="button" data-right>The Crew App 4.2 marker turned red, and CRW-31 blocks CRW-73 shows −25d in Dependencies.</button>
-          <button class="opt" type="button">Nothing. A green capacity bar means the forecast is safe.</button>
-          <button class="opt" type="button">CRW-73 moved automatically to Alerts Squad's next sprint.</button>
-          <button class="opt" type="button">The change was saved to Jira and CRW-31 left the sprint.</button></div>
+          <button class="opt" type="button">Nothing else. Once the capacity bar is green, the sprint and the release forecast are safe.</button>
+          <button class="opt" type="button">CRW-73 moved automatically to ALR-2026.q4.6, so the dependency order stayed intact.</button>
+          <button class="opt" type="button">The move was written to Jira straight away, so CRW-31 left SWP-2026.q4.5 for everyone.</button></div>
           <div class="why">CRW-31 is on Crew App 4.2 (18 Dec) and now lands after it. It also blocks CRW-73, which stays scheduled 7–18 Dec, 25 days before the rule it needs. Plans doesn't move other teams' work for you, and nothing reaches Jira until someone saves.</div></div>
         <div class="q"><p class="prompt">2. Why is "18/20 points allocated" an underestimate of SWP-2026.q4.5's load?</p><div class="opts">
-          <button class="opt" type="button" data-right>CRW-33 and CRW-34 have no estimate, so they add nothing to the bar, and CRW-34 is a High Bug on 4.2.</button>
-          <button class="opt" type="button">Plans rounds points down to the nearest 5.</button>
-          <button class="opt" type="button">Bugs are never counted in capacity.</button>
-          <button class="opt" type="button">The bar excludes items on Crew App 4.3.</button></div>
+          <button class="opt" type="button" data-right>CRW-33 and CRW-34 have no estimate, so they add nothing, and CRW-34 is a High 4.2 Bug.</button>
+          <button class="opt" type="button">Plans rounds each sprint's allocated points down to the nearest 5 before drawing the bar.</button>
+          <button class="opt" type="button">Bugs never count toward sprint capacity in Plans, so CRW-34 is left out of the bar.</button>
+          <button class="opt" type="button">The bar only counts the next release, so CRW-30 on Crew App 4.3 is excluded.</button></div>
           <div class="why">Capacity bars sum Story Points. Unestimated work counts as zero, so the bar looks lighter than the sprint really is. Say so in the forecast.</div></div>
         <div class="q"><p class="prompt">3. You've finished comparing options in your <code>Lab {SEAT}</code> scenario. What do you do in Review changes?</p><div class="opts">
           <button class="opt" type="button" data-right>Read the listed changes, select them all and press Discard selected changes.</button>
-          <button class="opt" type="button">Press Save changes so the instructor can see your scenario.</button>
-          <button class="opt" type="button">Save only the capacity change, because it isn't a work-item change.</button>
-          <button class="opt" type="button">Close the dialog. Unsaved changes expire overnight.</button></div>
+          <button class="opt" type="button">Press Save changes so the instructor can see your scenario and its results.</button>
+          <button class="opt" type="button">Save only the capacity change, because it isn't a work-item change to CRW.</button>
+          <button class="opt" type="button">Close the dialog and leave the scenario. Unsaved changes expire on their own overnight.</button></div>
           <div class="why">The plan's sources are the shared, read-only CRW space. Saving would move real items or change sprint capacity for everyone. Your scenario is visible in the plan without saving, and the instructor deletes lab scenarios after class.</div></div>
         <div class="q"><p class="prompt">4. Option B hands CRW-73 to ALR-2026.q4.6. Which check is essential before you recommend it?</p><div class="opts">
-          <button class="opt" type="button" data-right>Alerts Squad's load and agreement for that sprint (Program board), and whether the dependency is still flagged in the Dependencies view.</button>
-          <button class="opt" type="button">That CRW-73 has a fix version of Crew App 4.2.</button>
-          <button class="opt" type="button">That Swap Squad's velocity report shows 18.33.</button>
-          <button class="opt" type="button">None. Moving another team's work is a Swap Squad decision.</button></div>
+          <button class="opt" type="button" data-right>Alerts Squad's load and agreement (Program board), and what Dependencies now shows.</button>
+          <button class="opt" type="button">That CRW-73 carries the Crew App 4.2 fix version, so the release marker covers it.</button>
+          <button class="opt" type="button">That Swap Squad's Velocity report still averages 18.33, so a capacity of 15 is credible.</button>
+          <button class="opt" type="button">None. Swap Squad owns CRW-31, so moving the work that depends on it is its call.</button></div>
           <div class="why">Changing a handoff spends the receiving team's capacity and changes their commitments. Check their sprint load, get their agreement, and observe what Plans says about the dependency order. Don't assume it.</div></div>
         <div class="q"><p class="prompt">5. CRW-22 blocks CRW-58 shows −13d even in the Baseline, with both scheduled 22 Nov – 4 Dec. What does that mean?</p><div class="opts">
-          <button class="opt" type="button" data-right>The notification test is scheduled in the same sprint window as the eligibility engine it depends on, and this plan doesn't allow dependent work in the same iteration.</button>
-          <button class="opt" type="button">CRW-58 is 13 days late against its due date.</button>
-          <button class="opt" type="button">CRW-22 has 13 days of estimated work left.</button>
-          <button class="opt" type="button">The dependency link is broken and should be deleted.</button></div>
+          <button class="opt" type="button" data-right>The test sits in the same sprint as the engine it needs, and this plan flags that.</button>
+          <button class="opt" type="button">CRW-58 is 13 days late against its own target end date, so Alerts Squad must replan it.</button>
+          <button class="opt" type="button">CRW-22 still has 13 days of estimated work left before it can leave eQE Testing.</button>
+          <button class="opt" type="button">The link is stale because both items share dates, so it can be removed from CRW-22.</button></div>
           <div class="why">A negative lag means the dependent item is scheduled before its blocker finishes. Here they share dates, and the plan setting for same-iteration dependencies is off. It's a real risk: the test can't finish until the engine passes eQE Testing.</div></div>
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
@@ -336,8 +441,8 @@
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=1"></script>
-<script src="assets/js/widgets.js?v=1"></script>
+<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/widgets.js?v=2"></script>
 <script>
 (function () {
   "use strict";

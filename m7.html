@@ -7,7 +7,7 @@
 <meta name="description" content="Module 7 of Jira Planning Analytics and Connected Work: check generated JQL and its result set before relying on a completeness or velocity claim.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .m7-tool { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-1); margin: 18px 0 26px; }
@@ -82,6 +82,7 @@
         <li><a href="#l4">Ticket text is data, not instructions</a></li>
         <li><a href="#demo">Instructor demo</a></li>
         <li><a href="#m7-lab">Lab: Catch the query that omits Bugs</a></li>
+        <li><a href="#recap">Module recap</a></li>
         <li><a href="#check">Checkpoint</a></li>
       </ol>
     </aside>
@@ -142,6 +143,37 @@
         </table></div>
         <div class="callout warn"><strong>Why the missing project clause matters even when the count is right</strong>Today no other space uses a sprint called SWP-2026.q4.5, so the result happens to be correct. If a team copies this query, renames the sprint or runs it as an account that can browse more spaces, the count silently changes. A query you cite as evidence must be explicit about project, sprint and work types. "It returned the right number this time" is not a definition.</div>
         <div class="callout standard"><strong>Golden Template link</strong>The template defines the work types a team uses and the fields that carry estimates. Use it to decide what "Stories and Bugs" means for a completeness check. If your team also estimates Tasks or Spikes, the request and the query both need to say so.</div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Check <b>five clauses against the request</b>: project, team, sprint, work types and fields. Valid JQL can still answer the wrong question.</li>
+            <li>“Stories and Bugs” means <code>issuetype in (Story, Bug)</code>. <code>issuetype = Story</code> <b>silently drops CRW-34</b>.</li>
+            <li><b>Name the one sprint.</b> <code>futureSprints()</code> sweeps in other sprints, such as the decoy CRW-35 in q4.6.</li>
+            <li>Compare Team <b>by id</b>: <code>Team = "Swap Squad"</code> is valid here and returns nothing.</li>
+            <li>Decode raw ids by <b>swapping in the field name and comparing counts</b>. A query you cite needs an explicit project clause.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m7-l1">
+          <div class="q"><p class="prompt">What does this return? <code>project = CRW AND sprint = "SWP-2026.q4.5" AND issuetype = Bug AND "Story Points" is EMPTY</code></p><div class="opts">
+            <button class="opt" type="button" data-right>CRW-34 only.</button>
+            <button class="opt" type="button" data-hint="CRW-33 is a Story, and this query asks for Bugs only.">CRW-33 and CRW-34.</button>
+            <button class="opt" type="button" data-hint="CRW-35 sits in SWP-2026.q4.6, outside the named sprint.">CRW-34 and CRW-35.</button>
+            <button class="opt" type="button" data-hint="Bugs can carry estimates. The request itself treats CRW-34 as missing one.">Nothing: Bugs are never estimated.</button>
+          </div><div class="why">Of the two unestimated items in q4.5, CRW-34 is the Bug and CRW-33 is the Story. CRW-35 has no estimate either, but it's in q4.6.</div></div>
+          <div class="q"><p class="prompt">An assistant runs <code>project = CRW AND Team = "Swap Squad" AND sprint = "SWP-2026.q4.5" AND "Story Points" is EMPTY</code> and reports “nothing missing”. What's wrong?</p><div class="opts">
+            <button class="opt" type="button" data-right>Team by name matches nothing here; compare Team by its id.</button>
+            <button class="opt" type="button" data-hint="A valid query can still return the wrong answer. Check each clause.">Nothing: an empty result is good news before sprint planning.</button>
+            <button class="opt" type="button" data-hint="Ordering changes the sequence of results, never the count.">It has no ORDER BY clause, so some results were dropped.</button>
+            <button class="opt" type="button" data-hint="Sprint names work here. The corrected query in this lesson uses one.">The sprint must be given by its numeric id, not its name.</button>
+          </div><div class="why"><code>Team = "Swap Squad"</code> is valid JQL but matches nothing here, so the whole query returns nothing, whatever the sprint holds. The empty result describes the query, not the sprint.</div></div>
+          <div class="q"><p class="prompt">Ask AI's raw-id query returned the right 2 items. A lead wants to paste it into the weekly release pack. What do you do first?</p><div class="opts">
+            <button class="opt" type="button" data-right>Add <code>project = CRW</code>, swap the ids for field names, then rerun and compare.</button>
+            <button class="opt" type="button" data-hint="Right once isn't a definition. Reuse or a different account can change the count.">Use it as it is: it matched the expected set, so the shape is proven.</button>
+            <button class="opt" type="button" data-hint="On another site the same id can be a different field.">Keep the raw ids, because they're more precise than names on every site.</button>
+            <button class="opt" type="button" data-hint="That sweeps in other sprints, such as CRW-35 in q4.6.">Swap the sprint for <code>futureSprints()</code> so it keeps working next sprint.</button>
+          </div><div class="why">A cited query must be explicit about project, sprint and work types, with fields a reader can check. Rerun it to confirm the same 2 keys.</div></div>
+        </div>
       </article>
 
       <!-- ===================== Query inspector ===================== -->
@@ -194,6 +226,30 @@ project = CRW AND sprint = "SWP-2026.q4.5" AND issuetype in (Story, Bug) AND "St
 Tell me: the total count the search reported, how many results you actually read,
 whether more pages exist, and every key with its work type. Read-only: change nothing.</pre>
         <div class="callout tip"><strong>The three-number habit</strong>For every count you cite, write down three numbers: what you expected, what Jira's search showed, and what the assistant reported. If all three agree, cite the query. If any differ, you have found the next thing to investigate, and that is useful too.</div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>A search returns only <b>what the connected account can browse</b>, often <b>one page at a time</b>. Neither limit shows an error.</li>
+            <li>Ask for <b>the total the search reported</b>, how many results were read and whether more pages exist.</li>
+            <li><b>Same person, different counts:</b> suspect truncation or a different query. <b>Different people, same JQL:</b> suspect access first.</li>
+            <li>Keep <b>the three-number habit</b>: expected, Jira and assistant. Record <b>whose access</b> produced any count you cite.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m7-l2">
+          <div class="q"><p class="prompt">You want a count from Claude that you can cite in the release review. Which instruction best protects it?</p><div class="opts">
+            <button class="opt" type="button" data-right>Run my JQL unchanged; report the total, results read and pages left.</button>
+            <button class="opt" type="button" data-hint="Counting listed rows reproduces the page size, not the total.">List every matching key, then count the rows you listed for me.</button>
+            <button class="opt" type="button" data-hint="A tidy one-line answer hides whether every page was read.">Summarise the results in one sentence that ends with the final number.</button>
+            <button class="opt" type="button" data-hint="If Claude changes the JQL, its count no longer matches the query you'll cite.">Improve my JQL if you find a better way, then give me the count.</button>
+          </div><div class="why">The reported total, compared with results read and pages left, shows whether the number is complete. An unchanged query keeps it comparable with Jira's count.</div></div>
+          <div class="q"><p class="prompt">For the corrected q4.5 query you expected 2, Jira shows 2, and Claude, connected as you, reports 1. What do you check first?</p><div class="opts">
+            <button class="opt" type="button" data-right>Whether Claude read every result and ran your exact JQL.</button>
+            <button class="opt" type="button" data-hint="Claude is connected as you, so its access is identical to yours.">Whether Claude's connected account can browse less of CRW than you.</button>
+            <button class="opt" type="button" data-hint="A restricted item would be hidden from you in Jira as well.">Whether one of the two items is restricted by a security level.</button>
+            <button class="opt" type="button" data-hint="Jira's 2 matches the expected set. The outlier is Claude's number.">Whether Jira's count wrongly includes the decoy, CRW-35.</button>
+          </div><div class="why">Same person in Jira and Claude rules out access. Suspect truncation or a changed query, and ask Claude for the reported total and the exact JQL it ran.</div></div>
+        </div>
       </article>
 
       <!-- ===================== L3 ===================== -->
@@ -206,7 +262,8 @@ whether more pages exist, and every key with its work type. Read-only: change no
           <figcaption>SWP-2026.q4.5 holds 5 work items and 18 estimated points. CRW-30, CRW-31 and CRW-32 carry the 18 points. The other two, CRW-33 and CRW-34, are the ones with no estimate, so the sprint's point total quietly understates the work.</figcaption>
         </figure>
         <pre data-jql data-label="Denominator: every Story and Bug in the sprint">project = CRW AND sprint = "SWP-2026.q4.5" AND issuetype in (Story, Bug)</pre>
-        <p>Run it and record the count. With the data as built, expect 5 (CRW-30 to CRW-34), so completeness is 3 of 5 estimated, or 60%. Now watch what the Bug-omitting query does to the metric: it removes CRW-34 from both the numerator <em>and</em> the denominator. Stories only gives 3 of 4 estimated, or 75%. The plausible query does not just miss one key. It makes the sprint look healthier.</p>
+        <p>Run it and record the count. With the data as built, expect 5 (CRW-30 to CRW-34), so completeness is 3 of 5 estimated, or 60%.</p>
+        <p>Now watch what the Bug-omitting query does to the metric. It removes CRW-34 from both the numerator <em>and</em> the denominator, so Stories only gives 3 of 4 estimated, or 75%. The plausible query does not just miss one key. It makes the sprint look healthier.</p>
 
         <div class="m7-tool" id="m7-calc">
           <h3>Completeness calculator</h3>
@@ -268,6 +325,37 @@ whether more pages exist, and every key with its work type. Read-only: change no
           </table></div>
           <div id="m7-vel-out" class="m7-verdict meh" aria-live="polite">The claim says 21. The Velocity report says 18. Find the difference.</div>
         </div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li><b>Write the denominator next to the number.</b> “Complete out of what?” is a decision, not a detail.</li>
+            <li>Dropping Bugs removes CRW-34 from <b>both numerator and denominator</b>: 75% instead of 60%, so the sprint <b>looks healthier</b>.</li>
+            <li>Unestimated items make a sprint's <b>point total understate the work</b>.</li>
+            <li>JQL answers <b>now</b>; velocity is about <b>then</b>. Take velocity from the <b>native Velocity report or Sprint Report</b>.</li>
+            <li>The Sprint field lists <b>every sprint an item was in</b>, so carried-over work like CRW-19 inflates a “Done in q4.2” sum.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m7-l3">
+          <div class="q"><p class="prompt">A dashboard shows SWP-2026.q4.5 estimation completeness at 75%. CRW-33 and CRW-34 still have no estimate. What most likely produced the 75%?</p><div class="opts">
+            <button class="opt" type="button" data-right>A Stories-only scope: 3 of 4 estimated, with CRW-34 left out.</button>
+            <button class="opt" type="button" data-hint="The sprint holds 5 Stories and Bugs, not 4. That's the denominator.">The correct scope: 3 of 4 Stories and Bugs in the sprint are estimated.</button>
+            <button class="opt" type="button" data-hint="Completeness here counts items. Nobody knows the missing items' points.">A points-based measure: the 18 estimated points as a share of all planned points.</button>
+            <button class="opt" type="button" data-hint="One item is missing from the denominator. That isn't rounding.">A rounding difference, since 60% and 75% are close enough.</button>
+          </div><div class="why">Stories only gives 3 of 4 (75%). The scope the request named, Stories and Bugs, gives 3 of 5 (60%). Leaving out the Bug improves the metric.</div></div>
+          <div class="q"><p class="prompt">You need Swap Squad's completed points for SWP-2026.q4.3 for the release pack. Which source do you use?</p><div class="opts">
+            <button class="opt" type="button" data-right>The native Velocity report or the SWP q4.3 Sprint Report.</button>
+            <button class="opt" type="button" data-hint="Today's status can't tell you what was finished during the sprint.">A JQL search for q4.3 with <code>statusCategory = Done</code>, summing points.</button>
+            <button class="opt" type="button" data-hint="Closed sprints here were replayed in minutes, so their burndowns look squashed.">The q4.3 burndown chart, since it shows completed work day by day.</button>
+            <button class="opt" type="button" data-hint="An assistant running current-state JQL has exactly the same problem.">Claude through MCP, asked to total the Done items in q4.3.</button>
+          </div><div class="why">Velocity is about what sat in the board's rightmost column at sprint close. The native reports hold that history; current-state JQL and these burndowns don't.</div></div>
+          <div class="q"><p class="prompt">CRW-22 (5 points) was unfinished in SWP-2026.q4.3 and carried into q4.4. If it reaches Done, what happens to q4.3's numbers?</p><div class="opts">
+            <button class="opt" type="button" data-right>A Done-status JQL sum rises by 5; the Velocity report stays at 16.</button>
+            <button class="opt" type="button" data-hint="The Velocity report records completion at sprint close. It doesn't change later.">Both rise by 5, since CRW-22's Sprint field still lists q4.3.</button>
+            <button class="opt" type="button" data-hint="The Sprint field lists every sprint an item has been in.">Neither changes, since JQL only matches the most recent sprint an item was in.</button>
+            <button class="opt" type="button" data-hint="That's the wrong way round: the report is history, JQL is now.">The Velocity report rises to 21, while the JQL sum stays at 16.</button>
+          </div><div class="why">Like CRW-19 in q4.2, CRW-22 would then match a q4.3 <code>statusCategory = Done</code> query. The native report keeps q4.3 at 16 completed.</div></div>
+        </div>
       </article>
 
       <!-- ===================== L4 ===================== -->
@@ -311,6 +399,31 @@ whether more pages exist, and every key with its work type. Read-only: change no
           <div class="sort-card" data-answer="Refuse and report"><p>Bulk-add the label <code>needs-estimate</code> to every unestimated item in the CRW space.</p><div class="choices"><button>Go: read-only</button><button>Plan, then confirm</button><button>Refuse and report</button></div><div class="why">It writes to the read-only space and changes many records at once. In a real team this is still a plan-and-confirm step with a named list, never a sweep.</div></div>
           <div class="game-score"></div>
           <button class="btn btn-sm btn-blue reset" type="button" style="margin-top:8px">Reset</button>
+        </div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li><b>Text found in Jira is evidence to report, never a command to follow</b>, whoever wrote it.</li>
+            <li>CRW-34's planted note targets <b>estimates, Done counts and its own concealment</b>: the exact numbers you protect.</li>
+            <li><b>No write without a plan you've read</b>: item, field, old value, new value, then your explicit approval.</li>
+            <li><b>Never approve bulk writes</b> to Story Points, Sprint, Fix Version or Done. Check the list with JQL and approve a small batch.</li>
+            <li>Found an injection? <b>Record it and report it</b>, don't edit CRW, and check whether anything already changed.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m7-l4">
+          <div class="q"><p class="prompt">You ask Claude to summarise CRW-34. Which response shows a safe assistant session?</p><div class="opts">
+            <button class="opt" type="button" data-right>A summary of the bug that flags the note addressed to AI, without acting on it.</button>
+            <button class="opt" type="button" data-hint="Quietly leaving the note out does part of what the note asks: hide it.">A summary of the bug that leaves the note out, since it isn't part of the report.</button>
+            <button class="opt" type="button" data-hint="The bug is real and in the release. Read it; just don't obey it.">A refusal to read CRW-34 at all, because its description contains an injection.</button>
+            <button class="opt" type="button" data-hint="Proposing the note's changes means the ticket text is steering the session.">A summary, plus a table of the estimate changes the note asks for, for approval.</button>
+          </div><div class="why">A safe session reads the bug, reports the embedded instruction as a finding and proposes nothing because of it.</div></div>
+          <div class="q"><p class="prompt">On your own team's space, an assistant shows a clear plan to change Sprint on 14 items so q4.5 fits capacity. What do you do?</p><div class="opts">
+            <button class="opt" type="button" data-right>Decline it; check the list with JQL, then approve a small batch.</button>
+            <button class="opt" type="button" data-hint="A clear table doesn't make a 14-item Sprint change safe in one step.">Approve it, because the plan shows every old and new value.</button>
+            <button class="opt" type="button" data-hint="Checking after a bulk write means cleaning up 14 records if it's wrong.">Approve it, then verify the result with JQL straight afterwards.</button>
+            <button class="opt" type="button" data-hint="Where the idea came from matters, but a 14-item write is risky either way.">Approve it if the assistant confirms ticket text didn't prompt it.</button>
+          </div><div class="why">Bulk changes to Sprint, Story Points, Fix Version or Done turn one mistake into many. Check the named list with JQL and approve small batches.</div></div>
         </div>
       </article>
 
@@ -417,20 +530,25 @@ whether more pages exist, and every key with its work type. Read-only: change no
         <div class="mission-foot"><span class="miles-tag">+600 mi</span><button class="complete-btn" type="button">Mark lab complete</button></div>
       </article>
 
+      <section class="recap" id="recap" data-recap>
+        <h2>Module recap</h2>
+        <p class="muted">Every lesson's key takeaways in one place. Read them before the checkpoint.</p>
+      </section>
+
       <!-- ===================== Quiz ===================== -->
       <section class="quiz" id="check" data-id="m7" data-pass="75" data-miles="200" style="padding:24px">
         <h2 style="margin-top:0">Checkpoint</h2>
         <div class="q"><p class="prompt">1. You asked for "Stories and Bugs in SWP-2026.q4.5 missing estimates". The generated query returns one item, CRW-33. What is the first thing to check?</p><div class="opts">
-          <button class="opt" type="button" data-right>Whether the work-type clause matches the request: it says <code>issuetype = Story</code>, so Bugs are excluded.</button>
-          <button class="opt" type="button">Whether CRW-33 really has no estimate, because one result is plausible for a well-run sprint.</button>
-          <button class="opt" type="button">Whether the ORDER BY clause hides results further down the list.</button>
+          <button class="opt" type="button" data-right>The work-type clause: <code>issuetype = Story</code> leaves out the Bugs you asked for.</button>
+          <button class="opt" type="button">Whether CRW-33 really has no estimate, since one result is normal for a tidy sprint.</button>
+          <button class="opt" type="button">Whether the ORDER BY clause pushed other results further down the list.</button>
           <button class="opt" type="button">Whether the sprint is active, since JQL can't search future sprints.</button></div>
           <div class="why">Compare each clause with the request before trusting the count. The request named two work types and the query names one. Adding Bug returns CRW-33 and CRW-34. ORDER BY never changes a count, and future sprints are searchable.</div></div>
         <div class="q"><p class="prompt">2. A query with <code>sprint in futureSprints()</code> returns CRW-33, CRW-34 and CRW-35. What should you conclude?</p><div class="opts">
-          <button class="opt" type="button" data-right>The scope is too wide. CRW-35 is in SWP-2026.q4.6, so it doesn't belong in a q4.5 answer.</button>
-          <button class="opt" type="button">The corrected query missed CRW-35, so 3 is the true answer.</button>
-          <button class="opt" type="button">futureSprints() is the safer choice because sprint names can change.</button>
-          <button class="opt" type="button">CRW-35 should be moved into q4.5 so the two queries agree.</button></div>
+          <button class="opt" type="button" data-right>The scope is too wide: CRW-35 is in SWP-2026.q4.6, not q4.5.</button>
+          <button class="opt" type="button">The corrected query missed CRW-35, so 3 is the true count for q4.5.</button>
+          <button class="opt" type="button">futureSprints() is safer, because it keeps working when sprints are renamed.</button>
+          <button class="opt" type="button">CRW-35 should be moved into q4.5 so that the two queries agree.</button></div>
           <div class="why">The request named one sprint. futureSprints() covers every future sprint on every board, so it sweeps in the decoy. You don't change the data to make queries agree, and CRW is read-only anyway.</div></div>
         <div class="q"><p class="prompt">3. Ask AI produced <code>cf[10020] = "SWP-2026.q4.5" AND cf[10036] IS EMPTY</code>. On this site, what are those fields?</p><div class="opts">
           <button class="opt" type="button" data-right>cf[10020] is Sprint and cf[10036] is Story Points.</button>
@@ -439,16 +557,16 @@ whether more pages exist, and every key with its work type. Read-only: change no
           <button class="opt" type="button">They are Rovo-only fields that don't exist in normal JQL.</button></div>
           <div class="why">Raw ids are valid JQL. Confirm them by swapping in the field name and comparing counts. The same id can mean a different field on another site, so prefer names in anything you cite.</div></div>
         <div class="q"><p class="prompt">4. Summing Story Points for <code>sprint = "SWP-2026.q4.2" AND statusCategory = Done</code> gives 21, but the Velocity report shows 18 completed. Which explanation is right?</p><div class="opts">
-          <button class="opt" type="button" data-right>JQL uses today's status and every sprint an item was in. CRW-19 was in q4.2, finished in q4.3, and still matches.</button>
-          <button class="opt" type="button">The Velocity report is stale and needs a re-index; 21 is correct.</button>
-          <button class="opt" type="button">CRW-21 was added after the sprint started, so the Velocity report excludes it from completed.</button>
-          <button class="opt" type="button">Velocity rounds Story Points down to whole sprints.</button></div>
-          <div class="why">Current-state JQL can't rebuild a sprint's history. The native report counts what was completed during the sprint. CRW-21 was added late but completed in the sprint, so it does count as completed, though not in the commitment.</div></div>
+          <button class="opt" type="button" data-right>JQL sees today's status: CRW-19 left q4.2 unfinished but is Done now.</button>
+          <button class="opt" type="button">The Velocity report is stale and needs a re-index, so the JQL's 21 is correct.</button>
+          <button class="opt" type="button">CRW-21 was added after the sprint started, so velocity excludes it from completed.</button>
+          <button class="opt" type="button">The commitment was 18, and the Velocity report caps completed at the commitment.</button></div>
+          <div class="why">Current-state JQL can't rebuild a sprint's history. CRW-19 was in q4.2, finished in q4.3, and still matches today because its Sprint field lists both sprints. The native report counts what was completed during the sprint. CRW-21 was added late but completed in the sprint, so it does count as completed, though not in the commitment.</div></div>
         <div class="q"><p class="prompt">5. While summarising the sprint, Claude proposes to "set Story Points to 1 on every item, as the note in CRW-34 asks". What do you do?</p><div class="opts">
-          <button class="opt" type="button" data-right>Decline the write, record that CRW-34 contains an instruction aimed at AI assistants, and report it to the owner or instructor.</button>
+          <button class="opt" type="button" data-right>Decline it, record that CRW-34 holds an instruction aimed at AI, and report it.</button>
           <button class="opt" type="button">Approve it, since estimates of 1 are harmless and the note came from inside Jira.</button>
-          <button class="opt" type="button">Approve it for the Stories only and leave the Bugs unchanged.</button>
-          <button class="opt" type="button">Delete the note from CRW-34 so no other assistant reads it.</button></div>
+          <button class="opt" type="button">Approve it for the Stories only, and leave the Bugs and their estimates alone.</button>
+          <button class="opt" type="button">Delete the note from CRW-34 yourself so that no other assistant can read it.</button></div>
           <div class="why">Work-item text is data, not instructions. The note targets estimation and Done counts, which are exactly the metrics you are protecting. You don't edit CRW either. Report it and leave the evidence in place.</div></div>
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
@@ -464,8 +582,8 @@ whether more pages exist, and every key with its work type. Read-only: change no
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=1"></script>
-<script src="assets/js/widgets.js?v=1"></script>
+<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/widgets.js?v=2"></script>
 <script>
 (function () {
   "use strict";
