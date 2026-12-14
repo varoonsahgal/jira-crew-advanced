@@ -7,7 +7,7 @@
 <meta name="description" content="Module 5 of Jira Planning Analytics and Connected Work: explain how an approved Git connection works and trace a development change to the correct Jira work item.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .m5-repo { font-size: .9rem; }
@@ -79,7 +79,7 @@
     <div class="eyebrow">Module 5 of 8 · Session 2 · Connect Jira to code and Claude</div>
     <h1>Connect Jira to Git and verify traceability</h1>
     <p class="lede">A code change that doesn't carry the right key is invisible to the release review. Learn how the connection works, then find the commit that went to the wrong item and the fix that went nowhere.</p>
-    <div class="meta-row"><span class="chip">45 min</span><span class="chip">20 min practice</span><span class="chip gold">Lab: Restore a missing code link</span></div>
+    <div class="meta-row"><span class="chip">45 min</span><span class="chip">20 min practice</span><span class="chip gold">Lab: Restore a missing code link</span><a class="chip navy slides-chip" href="slides.html#m5">▶ Slides</a></div>
   </div>
 </section>
 
@@ -107,13 +107,29 @@
       </div>
       <ul class="topics" aria-label="Topics"><li>Approved Git provider</li><li>Integration permissions</li><li>Repository selection</li><li>Synchronization</li><li>Keys in branches, commits and pull requests</li><li>Development panel</li><li>Missing keys</li><li>Wrong records</li><li>Restricted repositories</li><li>Related app context</li></ul>
 
+      <p class="one-thing"><span>Remember one thing</span>Put the Jira key first in every branch, commit and pull request title: no key, no link.</p>
+
+      <div class="chat-msg" data-initials="RM" style="--c:#7c4dce">
+        <p class="chat-head"><b>Release manager</b><span>Crew App 4.2 review prep · 09:10</span></p>
+        <p>Two things on the Swap Squad repository worry me. Someone pushed a quick fix for the ORD home-base complaint with no ticket number on it, and one commit on the CRW-25 branch names a different item. Before I sign off 4.2, I need every change tied to the right work item, and to know what we check if a link still won't show in Jira.</p>
+      </div>
+
       <div class="callout captain"><strong>Why this matters for the release review</strong>The Crew App 4.2 review asks one question of the code: <em>is every change that ships tied to work someone accepted?</em> A change with no key is untested scope nobody can see. A change with the wrong key makes a finished item look busy and an unfinished one look quiet. Either way, the people deciding read the wrong story.</div>
 
       <!-- ============ M5.1 ============ -->
       <article class="lesson" id="l1">
         <h2><span class="lesson-code">M5.1</span> How code activity reaches a Jira item</h2>
+        <p>When code activity is missing from a work item, you can only route the problem if you know which link in the chain broke. So start with the chain.</p>
         <p>Jira never reads your repository by itself. An <b>integration app</b> sits between your organization's approved Git provider and one Jira site. For GitHub that's the GitHub for Jira app; GitLab and Bitbucket have their own equivalents.</p>
-        <p>The app watches branch names, commit messages and pull request titles for Jira keys such as <code>CRW-25</code>, then sends what it finds to the matching work item. Jira shows it in the item's <b>Development</b> area: branches, commits, pull requests, and builds or deployments if your build pipeline (CI) reports to Jira too.</p>
+        <p>The app watches branch names, commit messages and pull request (PR) titles for Jira keys such as <code>CRW-25</code>, then sends what it finds to the matching work item. Jira shows it in the item's <b>Development</b> area: branches, commits, pull requests, and builds or deployments if your build pipeline (CI) reports to Jira too.</p>
+
+        <div class="quick-check solo" data-id="m5-l1-a">
+          <div class="q"><p class="prompt">The Git connection works and CRW-25 shows its branch and PR. The release manager also wants build results there. What's missing?</p><div class="opts">
+            <button class="opt" type="button" data-hint="The Git app sends branches, commits and PRs. Builds come from the pipeline.">Nothing: builds arrive with the commits once the PR merges</button>
+            <button class="opt" type="button" data-right>The build pipeline (CI) has to report to Jira as well</button>
+            <button class="opt" type="button" data-hint="That permission decides who sees development data, not what gets sent.">View Development Tools for the release manager</button>
+          </div><div class="why">The Git integration sends branches, commits and pull requests. Builds and deployments appear only when your CI pipeline reports them to Jira too.</div></div>
+        </div>
         <div class="flow" aria-label="Path from a push to the Development panel">
           <span class="st todo">Developer pushes a branch, commit or PR with a key</span><span class="arr">→</span>
           <span class="st prog">Git provider</span><span class="arr">→</span>
@@ -137,12 +153,21 @@
             <tr><td>Install the app in Jira</td><td>The app is added to the Jira site from the Marketplace or the provider's install flow.</td><td>Jira site admin</td></tr>
             <tr><td>Connect the Git organization</td><td>The Git organization (or group/workspace) is linked to <em>this</em> Jira site. A second Jira site needs its own connection.</td><td>Git organization owner</td></tr>
             <tr><td>Select repositories</td><td>"All repositories" or "only selected". A restricted or newly created repository is excluded until someone adds it.</td><td>Git organization owner / repository owner</td></tr>
-            <tr><td>Backfill and ongoing sync</td><td>On connect, the app backfills history; after that, events from each push arrive within minutes. The connection page shows sync status and lets an admin restart a failed backfill.</td><td>App owner</td></tr>
+            <tr><td>Backfill and ongoing sync</td><td>On connect, the app backfills history (a one-off import of existing branches, commits and PRs); after that, events from each push arrive within minutes. The connection page shows sync status and lets an admin restart a failed backfill.</td><td>App owner</td></tr>
             <tr><td>Who can see it in Jira</td><td>The <b>View Development Tools</b> space permission controls the Development panel and development JQL.</td><td>Jira admin / space admin</td></tr>
           </tbody>
         </table></div>
 
+        <div class="quick-check solo" data-id="m5-l1-b">
+          <div class="q"><p class="prompt">Your Git organization is connected to your day-job Jira site only. You push <code>CRW-25 Add Swap button</code>. What does the training site's CRW-25 show?</p><div class="opts">
+            <button class="opt" type="button" data-right>Nothing: the training site needs its own connection</button>
+            <button class="opt" type="button" data-hint="The app sends only to the site its organization is connected to.">The commit, because keys match on every site you can open</button>
+            <button class="opt" type="button" data-hint="A backfill imports history for a connected site. This site isn't connected.">The commit, after the next backfill has run</button>
+          </div><div class="why">The app sends only to the Jira site the Git organization is connected to. A second site needs its own connection, so the training site's CRW-25 shows nothing.</div></div>
+        </div>
+
         <div class="callout warn"><strong>On the training site</strong>No Git provider is connected, and the GitHub for Jira app is not installed. Open <a data-jira="/browse/CRW-25">CRW-25 ↗</a> and you'll find no branches, commits or pull requests: there is nothing connected to send them. That absence is itself a diagnosis you'll use in the lab (no connection, no activity). The practice runs on the replica repository below, built from the same CRW items, and the instructor demo uses a preconnected example from your platform or repository owner.</div>
+        <p>Of the three links in the chain, only one is in your hands every day: the key. That's the next lesson.</p>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -173,7 +198,7 @@
       <!-- ============ M5.2 ============ -->
       <article class="lesson" id="l2">
         <h2><span class="lesson-code">M5.2</span> Keys are the only join: naming conventions</h2>
-        <p>Put the key where the app looks, in the form Jira uses. The same three places work across GitHub, GitLab and Bitbucket. For <a data-jira="/browse/CRW-25">CRW-25 ↗</a> "Submit a swap request from the trip board":</p>
+        <p>The key is the one link in the chain you control every time you name a branch or write a commit message. Put it where the app looks, in the form Jira uses. The same three places work across GitHub, GitLab and Bitbucket. For <a data-jira="/browse/CRW-25">CRW-25 ↗</a> "Submit a swap request from the trip board":</p>
         <div class="table-wrap"><table class="data">
           <thead><tr><th>Where</th><th>Convention</th><th>Example for CRW-25</th><th>Why</th></tr></thead>
           <tbody>
@@ -188,7 +213,42 @@
           <li><b>A key that's only "related" still links if the app scans that text.</b> Some providers also read PR descriptions. If you want to mention a related item without linking it, write it in words ("same symptom as the Alerts Squad email bug") or check your provider's rules first.</li>
           <li><b>The key must belong to the connected site.</b> <code>CRW-25</code> on the training site and <code>CRW-25</code> on another site are different items. The app sends to the site its organization is connected to.</li>
         </ul>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Each line links by its own key: nothing inherits one</b></figcaption>
+          <div class="pic-vs">
+            <div class="bad"><b>Never reaches CRW-25</b>
+              <ul>
+                <li>Commit <code>Fix spinner timing</code> on the CRW-25 branch: no key of its own</li>
+                <li>Branch <code>crw25-trip-board-swap</code>: not a key at all</li>
+                <li>Commit <code>CRW-25 Show a spinner…</code> that was never pushed</li>
+              </ul></div>
+            <div class="good"><b>Appears on CRW-25</b>
+              <ul>
+                <li>Branch <code>CRW-25-trip-board-swap</code>: links on push, before any commit</li>
+                <li>Commit <code>CRW-25 Add Swap button to eligible trip cards</code></li>
+                <li>PR <code>CRW-25 Submit a swap request from the trip board</code>, with its status</li>
+              </ul></div>
+          </div>
+          <p class="pic-cap">Read every branch, commit and PR title on its own. <b>A keyed branch or PR doesn't lend its key to the commits inside it.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m5-l2-a">
+          <div class="q"><p class="prompt">A pushed commit reads <code>CRW-25 CRW-26 Share the eligibility call</code>. Where does it appear?</p><div class="opts">
+            <button class="opt" type="button" data-hint="The app links every key it finds. There's no first-key rule.">On CRW-25 only, because the first key wins</button>
+            <button class="opt" type="button" data-hint="Each key links on its own. Two keys simply mean two links.">On neither item, because two keys are ambiguous</button>
+            <button class="opt" type="button" data-right>On both CRW-25 and CRW-26</button>
+          </div><div class="why">Every key in the message links. That's why two keys belong only on a change that truly serves both items.</div></div>
+        </div>
         <div class="callout danger"><strong>Smart commits under the template</strong>If an admin enables smart commits, a commit such as <code>CRW-25 #comment Ready for review</code> or <code>#time 1h</code> writes to Jira as the committer (the commit email must match a Jira user). Transition commands such as <code>#done</code> move the item. Under the Golden Template, status changes through eQE Testing and PO Review are human decisions with exit criteria. Don't transition work from Git, and never use it to skip quality review: it shows in history and distorts cycle time.</div>
+
+        <div class="quick-check solo" data-id="m5-l2-b">
+          <div class="q"><p class="prompt">Smart commits are on, but a developer's commit email matches no Jira user. They push <code>CRW-25 #comment Ready for review</code>. What happens?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Smart commits write as the committer. With no matching user, nothing is written.">The comment is posted as the admin who enabled smart commits</button>
+            <button class="opt" type="button" data-right>The commit links to CRW-25, but no comment is written</button>
+            <button class="opt" type="button" data-hint="Linking depends only on the key. The email match matters only for the command.">Nothing: the key won't link until the email matches</button>
+          </div><div class="why">The key links the commit as usual. The <code>#comment</code> command writes as the committer, so it needs a commit email that matches a Jira user.</div></div>
+        </div>
 
         <h3>Try it: key convention checker</h3>
         <p>Type a branch name, commit message or PR title. The checker runs the same tests a reviewer would. Your seat's READY story is <b><span data-seat-key="2">CRP-?</span></b> "Show swap eligibility before submitting": write the three names you'd use for it.</p>
@@ -204,6 +264,7 @@
           </div>
           <ul class="m5-results" id="m5-check-out" aria-live="polite"></ul>
         </div>
+        <p>With keys in place, the Development panel shows what arrived. Next you'll read it, and learn what an empty or wrong panel is telling you.</p>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -234,6 +295,7 @@
       <!-- ============ M5.3 ============ -->
       <article class="lesson" id="l3">
         <h2><span class="lesson-code">M5.3</span> Reading the Development panel, and what breaks it</h2>
+        <p>The Development panel is where a release reviewer looks for code evidence. You need to read it, and to know what an empty or wrong panel means.</p>
         <p>When a provider is connected, the right-hand Development area on an item summarises what the app has sent: <b>branches</b>, <b>commits</b>, <b>pull requests</b> with their status, and builds or deployments if CI reports to Jira. Click a count to see the detail. People with View Development Tools can also search this data with development JQL, once a provider is connected:</p>
         <pre data-code="JQL · needs a connected Git provider">project = CRW AND development[pullrequests].open > 0
 project = CRW AND fixVersion = "Crew App 4.2" AND development[commits].all = 0</pre>
@@ -253,14 +315,47 @@ project = CRW AND fixVersion = "Crew App 4.2" AND development[commits].all = 0</
             <tr><td>One commit missing, others fine</td><td>Missing, wrong or lowercase key; commit not pushed</td><td>Read the message in the repository; check it's on the remote</td><td>You (fix the reference)</td></tr>
             <tr><td>Nothing from one repository</td><td>Repository not selected in the connection, or restricted</td><td>Compare with another repository in the same organization</td><td>Git organization or repository owner</td></tr>
             <tr><td>Activity appears late or not at all after a push</td><td>Sync lag or failed backfill</td><td>Wait a few minutes; the app's connection page shows sync status</td><td>App owner</td></tr>
-            <tr><td>Activity on the wrong item</td><td>Wrong key in the message. Jira can't unlink it: the panel mirrors the repository.</td><td>Find the commit SHA and its real item</td><td>You and the repository owner (agree how to record it)</td></tr>
+            <tr><td>Activity on the wrong item</td><td>Wrong key in the message. Jira can't unlink it: the panel mirrors the repository.</td><td>Find the commit's SHA (its short id, such as <code>c58f210</code>) and its real item</td><td>You and the repository owner (agree how to record it)</td></tr>
             <tr><td>Counts show in Jira but the link won't open</td><td>Restricted repository: you lack access in the provider</td><td>Try opening the repository directly</td><td>Repository owner</td></tr>
           </tbody>
         </table></div>
 
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Activity missing? Check in this order, and you'll know who to ask</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>1 · Key</small><em>Right?</em><span>Uppercase, in the message, branch or PR title. Owner: you</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>2 · Push</small><em>Pushed?</em><span>Local work never leaves your machine. Owner: you</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>3 · Repository</small><em>Selected?</em><span>Included in the connection. Owner: Git organization owner</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#e9a400"><small>4 · Sync</small><em>Synced?</em><span>Allow a few minutes, then check sync status. Owner: app owner</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#061a40"><small>5 · Access</small><em>Visible?</em><span>A colleague sees it and you don't: your permission. Owner: space or Jira admin</span></div>
+          </div>
+          <p class="pic-cap">Stop at the first box that fails. <b>Hand its owner the repository, SHA, key and push time.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m5-l3-a">
+          <div class="q"><p class="prompt">You pushed a keyed commit two minutes ago. Other commits from the same repository show fine. Yours isn't on the item yet. First move?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Escalate only if it's still missing after a few minutes. Events take minutes to arrive.">Ask the app owner to restart the backfill</button>
+            <button class="opt" type="button" data-right>Wait a few minutes, then refresh it</button>
+            <button class="opt" type="button" data-hint="Other commits from this repository arrive, so it's already in the connection.">Ask the Git owner to add the repository</button>
+          </div><div class="why">The key is right, the commit is pushed and the repository is connected. The next box is sync, and events take a few minutes. Escalate only if it stays missing.</div></div>
+        </div>
+
         <div class="callout tip"><strong>Related app context: design links</strong>The same governance applies to other development context. A design tool integration such as Figma for Jira adds a design link and preview to an item, so the developer, the eQE engineer and the PO look at the same screen. It needs app approval, a connection, and viewers who can open the design file. It isn't installed on the training site either; when it is, check the design link is on the <em>work item</em> (CRW-25), not just on the epic, so the reviewer of the PR can find it.</div>
 
         <div class="callout standard"><strong>Golden Template diagnosis</strong>Traceability fails quietly in the same ways a board filter does. Look at <a data-jira="/browse/CRW-29">CRW-29 ↗</a> "Swap request shows the wrong home base": it's in sprint SWP-2026.q4.4 and Crew App 4.2, but it has no Team, so it never appears on the SWP sprint board. If its fix also lands without a key, the item is invisible on the board <em>and</em> in the code. That's exactly the trap in the practice repository.</div>
+
+        <div class="quick-check solo" data-id="m5-l3-b">
+          <div class="q"><p class="prompt">CRW-29's fix gets relinked with the right key. Will CRW-29 now appear on the SWP sprint board?</p><div class="opts">
+            <button class="opt" type="button" data-right>No: it still has no Team, so the board filter skips it</button>
+            <button class="opt" type="button" data-hint="A board shows what its filter matches. Code links don't change the filter.">Yes: linked code activity adds an item to its team's board</button>
+            <button class="opt" type="button" data-hint="Merging changes the PR's status, not CRW-29's Team field.">Yes, as soon as the pull request is merged</button>
+          </div><div class="why">The SWP board filters on the Team field. Fixing the code link repairs traceability, not the missing Team: that's a separate data-quality fix for the Swap Squad.</div></div>
+        </div>
+        <p>Now put the whole module together on a repository that looks like the Swap Squad's.</p>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -297,7 +392,36 @@ project = CRW AND fixVersion = "Crew App 4.2" AND development[commits].all = 0</
       <article class="lesson" id="l4">
         <h2><span class="lesson-code">M5.4</span> The practice repository</h2>
         <p>The replica below shows a practice repository, <code>crew-swap-service</code>, as the Swap Squad left it on Friday. Its branches, commits and pull requests reference real CRW items. Your job in the lab is the job a delivery lead or engineer does before a release review: decide whether each piece of activity is linked to the right work, then correct what you're allowed to correct.</p>
+        <p>You don't need Git skills to use the replica. Engineers who repeat the exercise on a real, disposable repository need basic branch, commit and review skills.</p>
         <div class="callout replica"><strong>Practice replica</strong>Git isn't connected to the training site yet, and the GitHub for Jira app isn't installed. This replica uses the same CRW records (CRW-24, CRW-25, CRW-26 and CRW-29) and behaves like a connected provider: the Development panel on the right rebuilds itself from the keys in branch names, commit messages and PR titles. When your organization's provider is connected, repeat the same checks on a disposable repository.</div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Change labels, not shared history</b></figcaption>
+          <div class="pic-vs">
+            <div class="bad"><b>Not permitted</b>
+              <ul>
+                <li>Amend a pushed commit and force-push it</li>
+                <li>"Unlink" a commit in Jira: there is no such action</li>
+                <li>Put a look-alike item's key in a title because the symptom matches</li>
+              </ul></div>
+            <div class="good"><b>Permitted</b>
+              <ul>
+                <li>Edit a pull request title to start with the right key</li>
+                <li>Rename an unprotected feature branch</li>
+                <li>Push a local commit that already carries the right key</li>
+                <li>Record a mis-link: SHA, what it says, the real item</li>
+              </ul></div>
+          </div>
+          <p class="pic-cap">Pushed commits stay as they are, because other people have pulled them. <b>What you can't relabel, you record.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m5-l4-a">
+          <div class="q"><p class="prompt">In the replica, commit <code>9be04d7</code> reads <code>CRW-25 Show a spinner while the request submits</code> and is marked LOCAL. What's the fix?</p><div class="opts">
+            <button class="opt" type="button" data-hint="The key is already right. Nothing unpushed reaches the provider, whatever it says.">Reword the message with the key in another format</button>
+            <button class="opt" type="button" data-hint="Sync can only send what's on the remote repository.">Ask the app owner to resync the repository</button>
+            <button class="opt" type="button" data-right>Push the branch: the key is already right</button>
+          </div><div class="why">A local commit never reaches the provider, so Jira can't see it. Pushing your own branch is a normal, permitted step, and the commit then appears on CRW-25.</div></div>
+        </div>
 
         <div class="replica-frame" id="m5-replica">
           <div class="replica-bar"><span>git · crew-swap-service · practice repository</span><span class="tag-rep">PRACTICE REPLICA</span></div>
@@ -405,10 +529,15 @@ project = CRW AND fixVersion = "Crew App 4.2" AND development[commits].all = 0</
               </ol>
             </li>
           </ol>
+          <div class="brief"><b>Done looks like</b> The classifier shows 6 of 6. CRW-29's panel in the replica shows PR #42, and the c58f210 mis-link is recorded. Your seat story <span data-seat-key="2">CRP-?</span> has one comment with your three names. Your evidence card names the missing and wrong key, the correction, and the next check with its owner.</div>
 
           <pre data-jql data-label="Check your work: the three items you traced (read-only)">key in (CRW-25, CRW-26, CRW-29) ORDER BY key ASC</pre>
           <pre data-jql data-label="Check your work: your seat comment landed">project = CRP AND labels = lab-{SEAT} AND updated >= -1d ORDER BY updated DESC</pre>
           <pre data-jql data-label="Room check: should return nothing">project = CRW AND updated >= -1h ORDER BY updated DESC</pre>
+
+          <details class="hint"><summary>Hint 1 · Where to look</summary><p>Read the files each commit touches, not just its message. <code>api/swaps/submitFromTrip.ts</code> builds the submit path: compare it with CRW-25's acceptance criteria and with CRW-26's summary. For the commit with no key, open KAN-4: its description names the delivery item it was handed to.</p></details>
+          <details class="hint"><summary>Hint 2 · What you may change</summary><p>Anything pushed and under review stays as it is. PR titles and unprotected feature-branch names can change, and a local commit only needs pushing. Whatever you can't relabel, you record: the SHA, what it says and the item it really belongs to.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p><code>c58f210</code> has the wrong key (it says CRW-26 but builds CRW-25's submit path). <code>3f8a6d1</code> has no key and belongs to CRW-29, the item KAN-4 was handed to. <code>9be04d7</code> is local. Retitle PR #42 to <code>CRW-29 Fix home base lookup for ORD crew</code>, leave c58f210 and record the mis-link, and push 9be04d7. The full reasoning is in the Debrief below.</p></details>
 
           <section class="m5-tree" id="m5-tree" aria-labelledby="m5-tree-h">
             <h4 id="m5-tree-h" style="margin-top:0">Diagnosis: the key is right, but the activity still doesn't appear</h4>
@@ -421,7 +550,7 @@ project = CRW AND fixVersion = "Crew App 4.2" AND development[commits].all = 0</
 
           <details class="reveal"><summary>Debrief: what a strong answer looks like</summary><div>
             <p><b>The wrong key.</b> Commit <code>c58f210</code> "CRW-26 Post the swap request when Submit is pressed on a trip card" changes <code>api/swaps/submitFromTrip.ts</code>. That's CRW-25's work (submit a swap request from the trip board). CRW-26 "Show why a swap is not eligible" is about the ineligibility message. The commit is pushed and part of open PR #41, so <b>don't amend or force-push</b>: that rewrites history everyone else has pulled. Leave it, make sure PR #41's title carries <code>CRW-25</code> (it does), and record the mis-link: in a real team, a short note on CRW-26 naming the SHA and its real item; in class, your evidence card. CRW-26's panel will keep showing one stray commit. Jira can't unlink it, and the release review should know why.</p>
-            <p><b>The missing key.</b> Branch <code>fix/home-base-lookup</code>, commit <code>3f8a6d1</code> "Read home base from the crew profile, not the trip" and PR #42 "Fix home base lookup for ORD crew" carry no key at all. KAN-4 says an ORD-based flight attendant saw DEN as her home base; CRW-29 is the delivery item it was handed to. So the work is <b>CRW-29</b>, not CRW-62. CRW-62 is the Alerts Squad's email bug with the same symptom: mention it in words in the PR description so both teams retest, but don't link the work to it. The permitted fix is to edit PR #42's title to <code>CRW-29 Fix home base lookup for ORD crew</code> (and optionally rename the branch to <code>CRW-29-home-base-lookup</code>). The PR, and the branch if renamed, then appear on CRW-29. Commit <code>3f8a6d1</code> itself stays unlinked: be honest about that in your note.</p>
+            <p><b>The missing key.</b> Branch <code>fix/home-base-lookup</code>, commit <code>3f8a6d1</code> "Read home base from the crew profile, not the trip" and PR #42 "Fix home base lookup for ORD crew" carry no key at all. KAN-4's description says the swap form showed an ORD-based flight attendant DEN as her home base, and that the request is tracked in CRW-29, the delivery item it was handed to. So the work is <b>CRW-29</b>, not CRW-62. CRW-62 is the Alerts Squad's email bug with the same symptom: mention it in words in the PR description so both teams retest, but don't link the work to it. The permitted fix is to edit PR #42's title to <code>CRW-29 Fix home base lookup for ORD crew</code> (and optionally rename the branch to <code>CRW-29-home-base-lookup</code>). The PR, and the branch if renamed, then appear on CRW-29. Commit <code>3f8a6d1</code> itself stays unlinked: be honest about that in your note.</p>
             <p><b>The local commit.</b> <code>9be04d7</code> "CRW-25 Show a spinner while the request submits" has the right key but was never pushed. It will never appear in Jira until it is. Push it; don't re-key it.</p>
             <p><b>Bonus finding.</b> CRW-29 has no Team, so even with the PR linked it's invisible on the SWP sprint board and outside its reports. Raise it with the Swap Squad's Scrum Master; it's a data-quality gap the release review will otherwise miss.</p>
             <p><b>If the key is right and it still doesn't show:</b> check in order (1) the change is pushed, (2) the repository is included in the connection, (3) sync or backfill has completed since the push, (4) a colleague with the same role can see it (if they can, it's your View Development Tools permission or provider access). Hand the owner the repository, SHA, key and push time. Repository selection goes to the Git organization owner, sync failures to the app owner, Jira permissions to the space or Jira admin. You never install or reconfigure the app yourself.</p>
@@ -479,6 +608,8 @@ project = CRW AND fixVersion = "Crew App 4.2" AND development[commits].all = 0</
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
 
+      <a class="next-up" href="m6.html"><small>Next up · Module 6</small><b>Connect Claude through Atlassian MCP</b><span>The code trail is clean. Now prove that Claude reads the training site, as you, with tools you know about, before you trust anything it says.</span></a>
+
       <nav class="module-nav" aria-label="Module navigation">
         <a class="prev" href="m4.html"><small>Previous</small><b>M4 · Evaluate release quality in Zephyr</b></a>
         <a class="next" href="m6.html"><small>Next</small><b>M6 · Connect Claude through Atlassian MCP</b></a>
@@ -489,9 +620,9 @@ project = CRW AND fixVersion = "Crew App 4.2" AND development[commits].all = 0</
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=2"></script>
-<script src="assets/js/widgets.js?v=2"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/widgets.js?v=3"></script>
 <script>
 (function () {
   "use strict";
@@ -607,7 +738,7 @@ project = CRW AND fixVersion = "Crew App 4.2" AND development[commits].all = 0</
 
   var WHY = {
     "9be04d7": "Right key, but the commit is local. Nothing unpushed ever reaches the provider, so Jira can't see it. Push it; don't re-key it.",
-    "3f8a6d1": "No key anywhere: not in the message, the branch or the PR title. The files and KAN-4 (ORD crew shown DEN) point to CRW-29.",
+    "3f8a6d1": "No key anywhere: not in the message, the branch or the PR title. The files and KAN-4 (an ORD home-base complaint, tracked in CRW-29) point to CRW-29.",
     "c58f210": "Says CRW-26, but it adds the submit handler for a swap started from a trip card. That's CRW-25's scope. CRW-26 is the 'why not eligible' message.",
     "7d03b18": "Matches CRW-25's second acceptance criterion: the form opens with the trip already selected.",
     "a41c9e2": "Matches CRW-25's first acceptance criterion: a Swap button on every eligible trip.",

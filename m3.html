@@ -7,7 +7,7 @@
 <meta name="description" content="Module 3 of Jira Planning Analytics and Connected Work: find the reason a Jira report and an eazyBI measure disagree before you use either number in a delivery decision.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .m3-vs { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 14px; align-items: stretch; margin: 18px 0 22px; }
@@ -75,7 +75,7 @@
     <div class="eyebrow">Module 3 of 8 · Session 1 · Reconcile the delivery evidence</div>
     <h1>Reconcile eazyBI and Jira delivery metrics</h1>
     <p class="lede">The board says Alerts Squad completed 19 points in ALR-2026.q4.3. The report says 11. Before either number goes into a release decision, you find out why.</p>
-    <div class="meta-row"><span class="chip">50 min</span><span class="chip">25 min practice</span><span class="chip gold">Lab: Reconcile two conflicting totals</span></div>
+    <div class="meta-row"><span class="chip">50 min</span><span class="chip">25 min practice</span><span class="chip gold">Lab: Reconcile two conflicting totals</span><a class="chip navy slides-chip" href="slides.html#m3">▶ Slides</a></div>
   </div>
 </section>
 
@@ -104,10 +104,18 @@
       </div>
       <ul class="topics" aria-label="Topics"><li>Sprint dimension</li><li>Committed and completed measures</li><li>Scope changes</li><li>Source-data refresh</li><li>Board-column completion mapping</li><li>Done status category at sprint close</li><li>Importing Team and estimate fields</li><li>Issue drill-through</li><li>Report copies with explicit definitions</li></ul>
 
+      <p class="one-thing"><span>Remember one thing</span>Don't quote a number until you can say which statuses count, at what moment, for which team, from which import.</p>
+
+      <div class="chat-msg" data-initials="DL" style="--c:#0f766e">
+        <p class="chat-head"><b>Delivery lead</b><span>Release review notes · 13:20</span></p>
+        <p>For Alerts Squad's last closed sprint, ALR-2026.q4.3, Jira says 19 points completed. The leadership report in eazyBI says 11. I can't put two numbers in front of the release review. Which one is right, and why do they differ?</p>
+      </div>
+
       <!-- L1 -->
       <article class="lesson" id="l1">
         <h2><span class="lesson-code">M3.1</span> Two totals, one sprint</h2>
-        <p>The release review is a week away. Your delivery lead pastes two numbers into the review notes for Alerts Squad's last closed sprint, <b>ALR-2026.q4.3</b>. One comes from the native Jira Sprint Report on the <a data-jira="/jira/software/c/projects/CRW/boards/62">ALR - Sprint Execution board ↗</a>. The other comes from a sample report in eazyBI (a reporting app from the Atlassian Marketplace) that leadership reads.</p>
+        <p>A decision built on a number nobody can define can't be checked later. So before you pick either total, find out what each one counts.</p>
+        <p>Here are the delivery lead's two numbers for <b>ALR-2026.q4.3</b>. One comes from the native Jira Sprint Report on the <a data-jira="/jira/software/c/projects/CRW/boards/62">ALR - Sprint Execution board ↗</a>. The other comes from a sample report in eazyBI (a reporting app from the Atlassian Marketplace) that leadership reads.</p>
         <div class="m3-vs" role="group" aria-label="The two conflicting totals">
           <div class="side"><small>Jira Sprint Report and Velocity · board 62</small><b class="big">19</b>story points completed (5 work items)</div>
           <div class="neq" aria-hidden="true">≠</div>
@@ -120,6 +128,14 @@
           <img src="assets/img/crw-sprint-report-alr-q4-3.jpg" alt="Sprint Report for ALR-2026.q4.3: Completed Issues CRW-53 Done 3, CRW-54 Ready for Release 5, CRW-55 Ready for Release 3, CRW-56 Done 3, CRW-57 Done 5, Story Points total 19" loading="lazy"></div>
           <figcaption>The ALR-2026.q4.3 Sprint Report lists five items under <b>Completed Issues</b> with Story Points (19). Look at the Status column: CRW-54 and CRW-55 show <b>READY FOR RELEASE</b>, not Done. The report shows each item's status at sprint close.</figcaption>
         </figure>
+
+        <div class="quick-check solo" data-id="m3-l1-a">
+          <div class="q"><p class="prompt">Two items under Completed Issues show READY FOR RELEASE, not Done. What does that tell you about this board?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Late additions get an asterisk, like CRW-21 in SWP-2026.q4.2. Look at the Status column instead.">They were added after the sprint started, so they're flagged.</button>
+            <button class="opt" type="button" data-right>It counts more than the Done status as completed.</button>
+            <button class="opt" type="button" data-hint="The Sprint Report shows each item's status at sprint close, not today.">It's showing today's status, and both have since moved back.</button>
+          </div><div class="why">The Sprint Report lists what the board counted as completed. If Ready for Release appears there, the board's Done column holds more than Done. Lesson M3.2 shows why.</div></div>
+        </div>
         <div class="callout warn"><strong>Don't average, don't pick the bigger one</strong>A number you can't define is an opinion. If you can't say which statuses count as "completed", at which moment, for which team and from which data load, don't put the number in a decision yet. Record it as unverified and keep investigating.</div>
 
         <aside class="takeaways" aria-label="Key takeaways">
@@ -150,6 +166,7 @@
       <!-- L2 -->
       <article class="lesson" id="l2">
         <h2><span class="lesson-code">M3.2</span> Measures need definitions</h2>
+        <p>The Sprint Report just showed you that "completed" isn't one fixed thing. To compare two tools, you need each one's definition in words.</p>
         <p>eazyBI reports are built from <b>measures</b> (numbers such as "Sprint story points completed") sliced by <b>dimensions</b> (Sprint, Team, Issue Type, Status and others). A sprint measure is only meaningful when you know three things: which items belong to the sprint, what counts as completed, and at what moment the status is read.</p>
         <div class="table-wrap"><table class="data">
           <thead><tr><th>Measure (eazyBI naming)</th><th>What it counts</th><th>Watch out for</th></tr></thead>
@@ -159,6 +176,14 @@
             <tr><td>Sprint issues completed / Sprint story points completed</td><td>Items (or points) counted as done for the sprint.</td><td>"Done" needs a definition: a board column, a status category, a resolution, and a moment (close or now).</td></tr>
           </tbody>
         </table></div>
+
+        <div class="quick-check solo" data-id="m3-l2-a">
+          <div class="q"><p class="prompt">SWP-2026.q4.2: committed 18 points, completed 18. Did Swap Squad finish the work it committed to?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Equal totals can hide different work. Check what was added after the start.">Yes. Completed equals commitment, so the plan held.</button>
+            <button class="opt" type="button" data-hint="CRW-21 is counted once. It's a real 3 points, just not committed work.">No. CRW-21 is counted twice, so only 15 were really done.</button>
+            <button class="opt" type="button" data-right>No. Bug CRW-21, added late, replaced unfinished CRW-19.</button>
+          </div><div class="why">CRW-19 (3 points) stayed in Development, and CRW-21 (3 points) was added after the start and completed. Same total, different work: that's why committed, added and completed are separate measures.</div></div>
+        </div>
         <h3>Three completion definitions you will meet</h3>
         <div class="grid g3">
           <div class="card"><h4>A · Board completion</h4><p>What Jira's Sprint Report and Velocity chart use: the item sat in the board's <b>rightmost column</b> when the sprint closed. The board's column mapping decides which statuses that includes.</p></div>
@@ -175,6 +200,24 @@
           <div><b>Ready</b><span>Ready</span></div><div><b>Development</b><span>Development</span></div><div><b>Ready for eQE</b><span>Ready for eQE</span></div><div><b>eQE Testing</b><span>eQE Testing</span></div><div><b>PO Review</b><span>PO Review</span></div><div><b>Ready for Release</b><span>Ready for Release</span></div><div class="done"><b>Done</b><span>Done</span></div>
         </div>
         <div class="callout standard"><strong>Golden Template diagnosis</strong>Board-column mapping is one of the four things the template helps you diagnose (fields, statuses, parent links, board filters and columns). A team-to-team mapping difference isn't automatically wrong, but it must be a decision someone owns. "Is Ready for Release delivered or done?" is exactly the Delivered/Done and release-mapping question the template owner has to confirm.</div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>One sprint, three honest numbers</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>A · Board completion</small><em>19</em><span>in ALR's Done column at close, which includes Ready for Release</span></div>
+            <div class="pic-node key" style="--c:#e9a400"><small>B · Done at close</small><em>11</em><span>Done status category when the sprint closed</span></div>
+            <div class="pic-node dim" style="--c:#7c4dce"><small>C · Done now</small><em>14</em><span>Done category at the latest import; 11 on an earlier one</span></div>
+          </div>
+          <p class="pic-cap">Same five items in ALR-2026.q4.3. <b>The rule and the moment decide the total</b>, so quote both with the number.</p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m3-l2-b">
+          <div class="q"><p class="prompt">Which of the three ALR-2026.q4.3 numbers could still change next month?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Board completion is read at sprint close. Later moves don't change it.">19, because the board keeps updating as items move.</button>
+            <button class="opt" type="button" data-right>14, because it reads whatever the latest import holds.</button>
+            <button class="opt" type="button" data-hint="Definition B is frozen at sprint close, so a new import can't move it.">11, because each import recalculates the Done category.</button>
+          </div><div class="why">A and B are read at sprint close, so they're fixed once the sprint is closed and imported. C is current state: if CRW-54 reaches Done, it becomes 19.</div></div>
+        </div>
         <p>Because SWP's rightmost column only holds Done, definitions A and B give the same SWP numbers (21, 18 and 16 for q4.1–q4.3, average 18.33). Comparing SWP's velocity with ALR's board velocity therefore compares two different definitions. That is the most common way team-to-team charts mislead a leadership audience.</p>
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/jira/software/c/projects/CRW/boards/60/reports/velocity</span></div>
@@ -210,7 +253,7 @@
       <!-- L3 -->
       <article class="lesson" id="l3">
         <h2><span class="lesson-code">M3.3</span> Align scope and import time before you compare</h2>
-        <p>Before you blame a definition, make sure the two views look at the same slice of data. Four alignment checks catch most false discrepancies:</p>
+        <p>Definitions explain this gap, but not every gap. Before you blame a definition, make sure the two views look at the same slice of data. Four alignment checks catch most false discrepancies:</p>
         <div class="table-wrap"><table class="data">
           <thead><tr><th>Check</th><th>Jira side</th><th>eazyBI side</th><th>Typical trap</th></tr></thead>
           <tbody>
@@ -220,6 +263,27 @@
             <tr><td><b>Import time</b></td><td>Live: Jira reads current data.</td><td>"Last import" time on the account.</td><td>The report reads a data load from before an item moved. Current-state measures drift with each import.</td></tr>
           </tbody>
         </table></div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Align four things, then compare definitions</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>Team</small><em>id</em><span>filter by team id; Team field imported</span></div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>Sprint</small><em>q4.3</em><span>ALR-2026.q4.3 (id 50), not the current sprint</span></div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>Estimate</small><em>SP</em><span>Story Points imported, not issue counts</span></div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>Import</small><em>time</em><span>written next to the number</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Then</small><em>Rules</em><span>compare the completion definitions</span></div>
+          </div>
+          <p class="pic-cap">A mismatch in any of the first four boxes is a false discrepancy. <b>Only when all four match is the gap about definitions.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m3-l3-a">
+          <div class="q"><p class="prompt">Your eazyBI copy shows 3 in the completed column for ALR-2026.q4.3, where you expected 11. First suspect?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Without Team, a Team-filtered report shows no data at all, not a smaller number.">The Team field wasn't imported, so part of the team is missing.</button>
+            <button class="opt" type="button" data-hint="No import of this sprint gives 3 points. Three is the number of items behind the 11.">It reads an import from before CRW-55 reached Done.</button>
+            <button class="opt" type="button" data-right>Story Points weren't imported; you're reading an issue count.</button>
+          </div><div class="why">Three items (CRW-53, CRW-56 and CRW-57) carry the 11 points. Without Story Points in the import, a report can only count issues, so check the import options before you blame the definition.</div></div>
+        </div>
         <p>The Team field deserves its own warning. In JQL, a team <i>name</i> looks like it should work, but it doesn't:</p>
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/issues/?jql=project%20%3D%20CRW%20AND%20Team%20%3D%20%22Swap%20Squad%22</span></div>
@@ -258,12 +322,32 @@
       <!-- L4 -->
       <article class="lesson" id="l4">
         <h2><span class="lesson-code">M3.4</span> Trace the gap to the item</h2>
-        <p>A discrepancy is only explained when you can name the work items that make up the difference and show the status evidence for each. Three tools do the tracing:</p>
+        <p>Scope is aligned and both definitions are written down. One step is left. A discrepancy is only explained when you can name the work items that make up the difference and show the status evidence for each. Three tools do the tracing:</p>
         <ol>
           <li><b>Drill through</b> the eazyBI measure to the list of issues it counted. In eazyBI, use "Drill through issue" on the cell.</li>
           <li><b>Compare</b> that list with the Sprint Report's Completed Issues. The keys that appear in only one list are the gap.</li>
           <li><b>Prove the status</b> with history: the Sprint Report shows status at close; the work item's History tab shows when it changed; JQL history operators confirm it across items.</li>
         </ol>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>A gap is explained when it has names</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>Board · 5 keys</small><em>19</em><span>CRW-53, 54, 55, 56, 57</span></div>
+            <div class="pic-op">−</div>
+            <div class="pic-node" style="--c:#e9a400"><small>Measure B · 3 keys</small><em>11</em><span>CRW-53, 56, 57</span></div>
+            <div class="pic-op">=</div>
+            <div class="pic-node key" style="--c:#d6203a"><small>Gap · 2 keys</small><em>8</em><span>CRW-54 (5) + CRW-55 (3), both Ready for Release at close</span></div>
+          </div>
+          <p class="pic-cap">Drill through, compare the key lists, then prove each gap key's status with history. <b>No keys, no explanation.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m3-l4-a">
+          <div class="q"><p class="prompt">Finish <code>project = CRW AND sprint = "ALR-2026.q4.3" AND …</code> so it returns the items that sat in Ready for Release, even if Done today.</p><div class="opts">
+            <button class="opt" type="button" data-hint="= reads today's status. It returns CRW-54 only and misses CRW-55, which is Done now."><code>status = "Ready for Release"</code></button>
+            <button class="opt" type="button" data-right><code>status WAS "Ready for Release"</code></button>
+            <button class="opt" type="button" data-hint="That reads today's status too. It returns all five items, including three that were never in Ready for Release."><code>status in ("Ready for Release", Done)</code></button>
+          </div><div class="why"><code>WAS</code> searches the item's status history, so it finds CRW-54 and CRW-55 whatever their status today. The other two read the current state only.</div></div>
+        </div>
         <pre data-jql data-label="Which q4.3 items were ever in Ready for Release? (expect CRW-54, CRW-55)">project = CRW AND sprint = "ALR-2026.q4.3" AND status WAS "Ready for Release"</pre>
         <pre data-jql data-label="Current state: which q4.3 items are Done today? (expect 4)">project = CRW AND sprint = "ALR-2026.q4.3" AND statusCategory = Done ORDER BY key ASC</pre>
         <p>The first query is history-based and returns both gap items. The second is current-state. It should return four items today, because CRW-55 was released after the sprint closed and CRW-54 is still in Ready for Release. Neither JQL result reproduces the board's 19 or the measure's 11 on its own. That's the point: current-state JQL can't tell you what was true at sprint close. The Sprint Report and history can.</p>
@@ -279,7 +363,7 @@
           </tbody>
         </table></div>
         <p>The difference is 8 points: CRW-54 (5) plus CRW-55 (3). You now have the reason (ALR's board maps Ready for Release into Done; the sample measure needs the Done category), the keys, and the status evidence. What you don't have yet is a decision about which definition the release review should use. That belongs to an owner, and you should say who.</p>
-        <div class="callout tip"><strong>A third number is waiting</strong>A current-state measure for ALR-2026.q4.3 would show <b>14</b> today (CRW-53, 55, 56 and 57). Loaded before CRW-55 reached Done, it would have shown 11. Same report, same sprint, different import time. Try it in the replica below.</div>
+        <div class="callout tip"><strong>The third number, by key</strong>A current-state measure for ALR-2026.q4.3 would show <b>14</b> today (CRW-53, 55, 56 and 57). Loaded before CRW-55 reached Done, it would have shown 11. Same report, same sprint, different import time. Try it in the replica below.</div>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -343,6 +427,14 @@
             </div>
           </div>
         </div>
+        <div class="quick-check solo" data-id="m3-replica-a">
+          <div class="q"><p class="prompt">In the replica, drill through SWP-2026.q4.2 under definition C. Which key does C credit that the board didn't count at close?</p><div class="opts">
+            <button class="opt" type="button" data-right>CRW-19, carried over and finished in q4.3.</button>
+            <button class="opt" type="button" data-hint="CRW-21 was added late, but it was Done at close, so the board counted it too.">CRW-21, the Bug added after the sprint started.</button>
+            <button class="opt" type="button" data-hint="CRW-22 belongs to SWP-2026.q4.3, and it isn't Done in any view.">CRW-22, the eligibility engine still in eQE Testing.</button>
+          </div><div class="why">Current state credits CRW-19 to q4.2 because it's Done now, though it was in Development when q4.2 closed. That's how definition C overstates a closed sprint.</div></div>
+        </div>
+
         <h3>Quick sort: which definition answers the question?</h3>
         <div class="sort-game" data-id="m3-defs" data-miles="150">
           <div class="sort-card" data-answer="A · Board completion"><p>The Alerts Squad Scrum Master wants a planning number that matches the team's own Velocity chart.</p><div class="choices"><button>A · Board completion</button><button>B · Done at close</button><button>C · Done now</button></div><div class="why">Planning against your own board's history is consistent, as long as everyone knows the board counts Ready for Release.</div></div>
@@ -417,8 +509,12 @@
                 <li>Write the reason and the owner action in your evidence card. Who decides whether Ready for Release counts as done for ALR, and what should the release notes say until then?</li>
               </ol></li>
           </ol>
+          <p><b>Done looks like:</b> all five evidence fields filled in, a saved report copy whose description names the rule, the moment, team, sprint, board and import, and every box in the reconciliation checklist below ticked.</p>
           <pre data-jql data-label="Check your work: the gap keys (expect CRW-54, CRW-55)">project = CRW AND sprint = "ALR-2026.q4.3" AND status WAS "Ready for Release" ORDER BY key ASC</pre>
           <pre data-jql data-label="Check your work: not Done today (expect CRW-54 only)">project = CRW AND sprint = "ALR-2026.q4.3" AND statusCategory != Done</pre>
+          <details class="hint"><summary>Hint 1 · Where to look</summary><p>In the replica, the underlined numbers under "Sprint story points completed" are drill-through links. Drill into ALR-2026.q4.3 once under definition A and once under definition B. The rows marked ✗ under B are your gap.</p></details>
+          <details class="hint"><summary>Hint 2 · What to write</summary><p>A definition answers four questions: which statuses count, at which moment, for which team and board, and from which import. If your description doesn't name the moment, it isn't a definition yet.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p>The gap is CRW-54 (5) and CRW-55 (3). Both sat in Ready for Release at close: ALR's board maps that status into its Done column, and the sample measure doesn't count it. 19 − 11 = 8. The template owner, with Alerts Squad's product owner, decides which definition the review uses; until then, quote both. The Debrief below has a model definition.</p></details>
           <details class="reveal"><summary>Debrief: what a strong answer looks like</summary><div>
             <p><b>Totals and scope.</b> Board 62 Sprint Report and Velocity: 19 points, 5 items completed. Sample eazyBI measure "Sprint story points completed" (Done status category at sprint close): 11 points, 3 items. Both are for Team = Alerts Squad (Team field imported, filtered by team), sprint ALR-2026.q4.3 (id 50), estimate field Story Points, latest import.</p>
             <p><b>Reason.</b> The ALR board maps Ready for Release into its Done column, and the Velocity and Sprint Report count whatever sat in the rightmost column at close. The sample measure only counts the Done status category. CRW-54 (5) and CRW-55 (3) were in Ready for Release at close: 19 − 11 = 8.</p>
@@ -491,6 +587,8 @@
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
 
+      <a class="next-up" href="m4.html"><small>Next up · Module 4</small><b>Evaluate release quality in Zephyr</b><span>A 93% pass rate sounds like a release. Find out which acceptance criteria those passes actually prove.</span></a>
+
       <nav class="module-nav" aria-label="Module navigation">
         <a class="prev" href="m2.html"><small>Previous</small><b>M2 · Compare Plans scenarios</b></a>
         <a class="next" href="m4.html"><small>Next</small><b>M4 · Evaluate release quality in Zephyr</b></a>
@@ -501,9 +599,9 @@
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=2"></script>
-<script src="assets/js/widgets.js?v=2"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/widgets.js?v=3"></script>
 <script>
 (function () {
   "use strict";

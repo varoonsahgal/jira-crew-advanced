@@ -7,7 +7,7 @@
 <meta name="description" content="Module 6 of Jira Planning Analytics and Connected Work: verify an approved Claude connection to Jira through Atlassian MCP and explain how identity, site and tool permissions govern its use.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .m6-arch { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin: 16px 0 22px; box-shadow: var(--shadow-1); }
@@ -65,7 +65,7 @@
     <div class="eyebrow">Module 6 of 8 · Session 2 · Connect Jira to code and Claude</div>
     <h1>Connect Claude through Atlassian MCP</h1>
     <p class="lede">Before you trust anything Claude tells you about Jira, prove three things: who it's acting as, which site it's reading, and which tools it's allowed to call.</p>
-    <div class="meta-row"><span class="chip">40 min</span><span class="chip">20 min practice</span><span class="chip gold">Lab: Verify the client site and permissions</span></div>
+    <div class="meta-row"><span class="chip">40 min</span><span class="chip">20 min practice</span><span class="chip gold">Lab: Verify the client site and permissions</span><a class="chip navy slides-chip" href="slides.html#m6">▶ Slides</a></div>
   </div>
 </section>
 
@@ -93,11 +93,19 @@
       </div>
       <ul class="topics" aria-label="Topics"><li>Model Context Protocol</li><li>Claude client</li><li>Atlassian server's Jira tools</li><li>Approved setup and authentication</li><li>Correct site selection</li><li>Read, search and write scopes</li><li>Rovo or Claude with MCP</li></ul>
 
+      <p class="one-thing"><span>Remember one thing</span>Check identity, site and tools before you trust any Claude result about Jira.</p>
+
+      <div class="chat-msg" data-initials="DL" style="--c:#0f766e">
+        <p class="chat-head"><b>Delivery lead</b><span>Release review prep · 13:05</span></p>
+        <p>Next week's release review will see Claude results for the first time: a missing-estimates list and a retrieval of CRW-25. Before I accept either, show me your connection reads the training site, as you, with tools you know about. And if Claude says CRW-25 "doesn't exist", I want to know whether that's the site, the account or a permission.</p>
+      </div>
+
       <div class="callout captain"><strong>Where this fits in the release review</strong>Module 7 asks Claude for a list of items and checks the query. Module 8 puts a Claude result into a release recommendation. Neither is worth anything if Claude was reading the wrong site, as the wrong person, or with tools you didn't know it had. This module is the pre-flight check for both.</div>
 
       <!-- ============ M6.1 ============ -->
       <article class="lesson" id="l1">
         <h2><span class="lesson-code">M6.1</span> MCP in one picture: identity, site, tools</h2>
+        <p>You can't judge a Claude answer about Jira until you know how the answer was fetched. The picture is simpler than the acronyms suggest.</p>
         <p>The <b>Model Context Protocol (MCP)</b> is an open standard that lets an AI client call tools on other systems. Atlassian runs a remote MCP server, the <b>Atlassian Rovo MCP Server</b>, that exposes Jira (and Confluence and other Atlassian products) as tools. Claude is the <b>client</b>: in Claude.ai, Claude Desktop or Claude Code, it decides which tool to call, and the server performs the call against your Atlassian site.</p>
         <div class="m6-arch" role="img" aria-label="Diagram: you prompt Claude; Claude, the MCP client, calls tools on the Atlassian Rovo MCP Server at mcp.atlassian.com/v2/mcp; the server acts as you on the selected Jira site, with your permissions.">
           <svg viewBox="0 0 900 190" aria-hidden="true">
@@ -123,13 +131,23 @@
             <text x="565" y="172" text-anchor="middle" font-family="Barlow, sans-serif" font-size="14" font-weight="600" fill="#d6203a">acts AS YOU · your permissions · your name in the history</text>
           </svg>
         </div>
+
+        <div class="quick-check solo" data-id="m6-l1-a">
+          <div class="q"><p class="prompt">In this set-up, which part actually performs the call against your Jira site?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Claude is the client: it picks the tool, and the server makes the call.">Claude, which reads Jira directly once connected</button>
+            <button class="opt" type="button" data-right>The Atlassian Rovo MCP Server, acting as you</button>
+            <button class="opt" type="button" data-hint="Rovo is Atlassian's in-product AI. The MCP server is a separate service, despite the name.">Rovo inside Jira, answering on Claude's behalf</button>
+          </div><div class="why">Claude decides which tool to call. The Atlassian Rovo MCP Server performs that call on the site you selected, as you.</div></div>
+        </div>
+
         <p>Every question about a Claude result reduces to three checks. Learn them as a pilot learns a callout:</p>
         <div class="m6-layers">
-          <div><b>Identity</b><span>With OAuth sign-in, every tool call runs as you. Claude sees what your account can see and can change what your account can change. Nothing more, and nothing less.</span></div>
+          <div><b>Identity</b><span>With OAuth sign-in (you sign in to Atlassian and approve what the client may do), every tool call runs as you. Claude sees what your account can see and can change what your account can change. Nothing more, and nothing less.</span></div>
           <div><b>Site</b><span>Your account may reach several Atlassian sites. A result is only evidence if it came from the training site, and the browse URL proves it.</span></div>
           <div><b>Tools</b><span>The server exposes read, search and write tools. Which ones Claude has depends on the server version, your organization's settings and the scopes you granted.</span></div>
         </div>
         <div class="callout warn"><strong>Tool names change</strong>Names you may see include <code>searchJiraIssuesUsingJql</code>, <code>getJiraIssue</code> and <code>createJiraIssue</code>, but the set and the names vary by server version. Don't memorize them and don't trust a handout's list. Ask Claude: "List the Atlassian tools you have available right now."</div>
+        <p>You now know the three things to check. Next, connect in a way that gets all three right from the start.</p>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -159,6 +177,7 @@
       <!-- ============ M6.2 ============ -->
       <article class="lesson" id="l2">
         <h2><span class="lesson-code">M6.2</span> Connect with your organization's approved guide</h2>
+        <p>A connection made the wrong way, to the wrong site or through an old endpoint, can still produce answers that look fine. Set it up once, carefully, with your organization's guide in charge.</p>
         <div class="callout standard"><strong>The approved guide wins</strong>Your organization's approved MCP setup guide names the client you may use, the account you sign in with, the data rules and the escalation route. If it differs from anything on this page, follow the guide. The steps below show the general shape, so you know what to expect and can spot a wrong turn.</div>
         <div class="split">
           <div class="vs">
@@ -185,6 +204,28 @@
           <li><b>API-token authentication</b> (for headless or CI use) must be turned on by an org admin. With a token, the server only exposes tools that match the token's scopes, so "missing" Jira tools usually mean a scope problem.</li>
           <li><b>Pick the site deliberately.</b> If your account belongs to more than one Atlassian site, the sign-in asks which to authorize. Choosing your day-job site instead of the training site is the most common reason Claude "can't find" CRW-25.</li>
         </ul>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Four moves to a connection, and the site pick is the one people miss</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>1 · Connect</small><em>v2</em><span>Connectors in Claude, or <code>claude mcp add</code> with <code>/v2/mcp</code></span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#e9a400"><small>2 · Site</small><em>Training</em><span>Pick the training site when Atlassian asks</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>3 · Consent</small><em>Read</em><span>The permissions screen, before you approve</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#138a5e"><small>4 · Tools</small><em>List</em><span>Ask Claude which Atlassian tools it has right now</span></div>
+          </div>
+          <p class="pic-cap"><b>Choosing your day-job site at move 2</b> is the most common reason Claude can't find CRW-25.</p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m6-l2-a">
+          <div class="q"><p class="prompt">In Claude Code, <code>claude mcp list</code> shows the atlassian server as not authenticated. What's your next step?</p><div class="opts">
+            <button class="opt" type="button" data-hint="API-token authentication must first be turned on by an org admin. OAuth sign-in is the normal route.">Re-add it with an API token instead</button>
+            <button class="opt" type="button" data-hint="Not authenticated means the sign-in hasn't happened yet. Try it before you escalate.">Ask an org admin to approve it</button>
+            <button class="opt" type="button" data-right>Run <code>/mcp</code> and sign in to Atlassian</button>
+          </div><div class="why">The server is added; the Atlassian sign-in hasn't happened yet. <code>/mcp</code> → atlassian → Authenticate opens it in your browser, where you pick the training site.</div></div>
+        </div>
         <h4>Pre-flight (saved in this browser)</h4>
         <ul class="checklist" data-id="m6-preflight">
           <li><input type="checkbox" id="m6pf1"><label for="m6pf1">I'm using the Claude client my organization's approved guide names, signed in with the right account.</label></li>
@@ -193,6 +234,7 @@
           <li><input type="checkbox" id="m6pf4"><label for="m6pf4">I authorized the <b>training site</b>, and I read the permissions screen before approving.</label></li>
           <li><input type="checkbox" id="m6pf5"><label for="m6pf5">I know where my guide says to route a connection or access problem.</label></li>
         </ul>
+        <p>Once you're connected, the question becomes what this connection is allowed to do.</p>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -232,7 +274,37 @@
           </tbody>
         </table></div>
         <p>In this course the third gate does real work. Learners can <b>browse</b> CRW but not change it, and can create, edit, transition, link and comment only in their CRP seat. So when Claude reads <a data-jira="/browse/CRW-25">CRW-25 ↗</a>, the read is supported by a get or search tool (gate 2) and your Browse permission on CRW (gate 3). If Claude tried to comment on CRW-25 for you, gate 3 would refuse it. That refusal is the boundary working, not a fault to escalate.</p>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>A call runs only if all three gates say yes</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>Gate 1 · Organization</small><em>Allowed?</em><span>Your organization approves this client and the MCP server</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Gate 2 · Scopes</small><em>Exposed?</em><span>The scopes you granted include the tool</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#e9a400"><small>Gate 3 · Jira</small><em>Permitted?</em><span>Your account may do this in that space</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Result</small><em>Runs</em><span>As you, with your name in the history</span></div>
+          </div>
+          <p class="pic-cap">Reading CRW-25 passes all three. <b>A comment on CRW-25 stops at gate 3, by design.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m6-l3-a">
+          <div class="q"><p class="prompt">On an API-token connection, Claude lists only search and get tools. Can it comment on your own seat epic in CRP?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Gate 3 would pass, but every gate must say yes.">Yes: your CRP permissions allow comments there</button>
+            <button class="opt" type="button" data-right>No: without a comment tool, gate 2 stops it</button>
+            <button class="opt" type="button" data-hint="Approving a plan can't add a tool that the scopes don't expose.">Yes, once you approve Claude's plan in the chat</button>
+          </div><div class="why">Your Jira permission in CRP is only one gate. With a token, the server exposes only tools that match its scopes, so no comment tool means no comment.</div></div>
+        </div>
         <div class="callout danger"><strong>"Not found" and "no permission" look the same, on purpose</strong>Jira answers a request for an item you can't browse the same way it answers one for an item that doesn't exist: "does not exist or you do not have permission to see it". So when Claude says CRW-25 doesn't exist, test it yourself: open the link in your browser as yourself. If <em>you</em> can see it, Claude is on another site or account. If you can't, it's your Jira access, and the route is an access request, never someone else's account or token.</div>
+
+        <div class="quick-check solo" data-id="m6-l3-b">
+          <div class="q"><p class="prompt">Claude says CRW-58 “does not exist or you do not have permission”. What do you do first?</p><div class="opts">
+            <button class="opt" type="button" data-right>Open CRW-58's link in your own browser</button>
+            <button class="opt" type="button" data-hint="You don't know yet whether it's access or the site. Test it yourself first.">Raise an access request for the CRW space</button>
+            <button class="opt" type="button" data-hint="Every tool meets the same site and the same Jira permissions.">Ask Claude to try again with a different tool</button>
+          </div><div class="why">The message covers both “missing” and “not allowed”. Your own browser splits them: if you can see it, Claude is on another site or account; if you can't, it's your access.</div></div>
+        </div>
 
         <h3>Try it: classify your tool inventory</h3>
         <p>Paste the tool list Claude gives you (one per line, or Claude's whole answer). The classifier sorts each tool into read or write, shows the Jira permission it relies on, and tells you whether your connection can change Jira. If you're not connected yet, load the example list: it's a sample, and your server may differ.</p>
@@ -269,6 +341,7 @@
           <div class="game-score"></div>
           <button class="btn btn-sm reset" type="button" style="border-color:var(--line);color:var(--blue-600);margin-top:8px">Reset</button>
         </div>
+        <p>You can connect, and you know the limits. The last question is when to reach for Claude at all.</p>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -310,6 +383,26 @@
             <tr><td><b>Verify by</b></td><td>Running the JQL and opening the items</td><td>Running the JQL in Jira, opening the browse URL, comparing counts</td></tr>
           </tbody>
         </table></div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Choose by where the work happens; verify both the same way</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>Rovo</small><em>In Jira</em><span>Search, Ask AI and Improve, right where the work item is</span></div>
+            <div class="pic-op" aria-hidden="true">or</div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Claude + MCP</small><em>Outside</em><span>In the approved client, when the work also lives outside Atlassian</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Either way</small><em>Verify</em><span>Run the JQL in Jira and open the items</span></div>
+          </div>
+          <p class="pic-cap">Both act as you, so <b>neither sees more of Jira than your account can</b>. The check is the same for both.</p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m6-l4-a">
+          <div class="q"><p class="prompt">A teammate says Claude with MCP can see more of Jira than Rovo can. Is that right?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Both act as you, so both see only what your account can browse.">Yes: MCP tools reach spaces Rovo can't index</button>
+            <button class="opt" type="button" data-hint="A token's scopes can only narrow the tools. It still acts as the person who owns it.">Yes, when it connects with an API token</button>
+            <button class="opt" type="button" data-right>No: both act as you, with your permissions</button>
+          </div><div class="why">Rovo and Claude with MCP both act as the signed-in person. The difference is where the work happens, not how much of Jira either can see.</div></div>
+        </div>
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/jira/search?text=shift swap</span></div>
           <img src="assets/img/rovo-search.jpg" alt="Rovo Search results for shift swap: an AI Answer table listing KAN-4 Scheduler cannot complete a shift swap for crew, then CRP-20, CRP-19 and CRP-18 L20, L19, L18 Shift Swap Practice epics, 23 items, with the note Uses AI. Verify results." loading="lazy"></div>
@@ -414,10 +507,15 @@
               </ol>
             </li>
           </ol>
+          <div class="brief"><b>Done looks like</b> Claude's retrieval of CRW-25 matches the item, with no ✗ left in the retrieval verifier. The browse URL opens CRW-25 on the training site. Your tool inventory is classified. Your evidence card names the tool and permission behind the read, what stops a write to CRW, and where a missing-access request goes.</div>
 
           <pre data-jql data-label="Compare with Claude's retrieval (opens CRW-25 in Jira)">key = CRW-25</pre>
           <pre data-jql data-label="Designated write only: your seat epic was updated">project = CRP AND issuetype = Epic AND summary ~ "L{SEAT}" AND updated >= -1h</pre>
           <pre data-jql data-label="Room check: should return nothing">project = CRW AND updated >= -1h ORDER BY updated DESC</pre>
+
+          <details class="hint"><summary>Hint 1 · If Claude can't find CRW-25</summary><p>Run Prompt 1 again and read the URLs it lists. If the training site isn't there, you authorized another site: reconnect and pick it. If it is there, check that Prompt 3 includes the site URL from the box above.</p></details>
+          <details class="hint"><summary>Hint 2 · Checking Claude's answer</summary><p>Compare field by field: status, points, team, sprint, fix version, priority, flag and blocker. A Team shown as an id starting <code>7ab46d0b</code> is Swap Squad. A link containing <code>/rest/api/</code> isn't a browse URL: ask Claude for the <code>/browse/CRW-25</code> link.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p>The read was supported by a get or JQL search tool, the read scope you granted and your Browse permission on CRW. A comment on CRW-25 would need a comment tool and the Add comments permission, which learners don't have in CRW, so Jira refuses it. Genuinely missing access goes to the owner your guide names. The Debrief below lists every CRW-25 fact to check.</p></details>
 
           <div class="m6-tool" id="m6-verify">
             <h4>Retrieval verifier</h4>
@@ -502,6 +600,8 @@
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
 
+      <a class="next-up" href="m7.html"><small>Next up · Module 7</small><b>Validate Claude queries and protect metric quality</b><span>Your connection is proven. Now check what comes through it: a query that runs cleanly and still leaves out a Bug.</span></a>
+
       <nav class="module-nav" aria-label="Module navigation">
         <a class="prev" href="m5.html"><small>Previous</small><b>M5 · Connect Jira to Git and verify traceability</b></a>
         <a class="next" href="m7.html"><small>Next</small><b>M7 · Validate Claude queries and protect metric quality</b></a>
@@ -512,9 +612,9 @@
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=2"></script>
-<script src="assets/js/widgets.js?v=2"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/widgets.js?v=3"></script>
 <script>
 (function () {
   "use strict";

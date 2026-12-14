@@ -7,7 +7,7 @@
 <meta name="description" content="Module 8 of Jira Planning Analytics and Connected Work: produce a concise release recommendation that peers can check against the Jira, planning, test and code records.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .m8-decisions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin: 16px 0 22px; }
@@ -86,7 +86,7 @@
     <div class="eyebrow">Module 8 of 8 · Session 2 · Verify AI results and decide</div>
     <h1>Make a release decision across tools</h1>
     <p class="lede">Put the forecast, the reconciled measure, the test evidence, the code trace and the checked query on one page. Then say proceed, hold or clarify in three minutes, with links a peer can check.</p>
-    <div class="meta-row"><span class="chip">40 min</span><span class="chip">35 min practice</span><span class="chip gold">Lab: Defend the release recommendation</span></div>
+    <div class="meta-row"><span class="chip">40 min</span><span class="chip">35 min practice</span><span class="chip gold">Lab: Defend the release recommendation</span><a class="chip navy slides-chip" href="slides.html#m8">▶ Slides</a></div>
   </div>
 </section>
 
@@ -116,6 +116,13 @@
         <li>Delivery forecast</li><li>Reconciled measure</li><li>Quality evidence</li><li>Development traceability</li><li>Verified MCP result</li><li>Query and sources retained</li><li>Next action and accountable role</li><li>Evidence to revisit a decision</li>
       </ul>
 
+      <p class="one-thing"><span>Remember one thing</span>Lead with the decision, and give every reason a link someone else can open.</p>
+
+      <div class="chat-msg" data-initials="RM" style="--c:#7c4dce">
+        <p class="chat-head"><b>Release manager</b><span>Crew App 4.2 release review · 18 Dec target</span></p>
+        <p>You get three minutes. Tell me proceed, hold or clarify first. Then give me reasons I can click: the plan, the report, the tests, the code trace and the query. If a line is somebody's say-so, label it. And tell me which role acts next, and by when.</p>
+      </div>
+
       <div class="callout captain"><strong>The release review</strong>Crew App 4.2 is due on 18 December 2026. Over the last seven modules you have collected evidence that does not agree with itself: Plans shows a capacity risk, two reports give different totals, most tests pass, a code change was linked to the wrong work item and an assistant's query left out a Bug. This module turns that evidence into one recommendation that someone else can verify without asking you a single question.</div>
 
       <!-- ===================== L1 ===================== -->
@@ -126,6 +133,24 @@
           <div class="card"><h3>Proceed</h3><p>The evidence supports releasing as planned. Every material claim is observed in a source, and the remaining risks are known, small and owned.</p><p><b>Not the same as</b> "nobody objected".</p></div>
           <div class="card hold"><h3>Hold</h3><p>Observed evidence shows a risk that must be resolved before release: an overloaded sprint, a failing test on a required path, a blocker with no date.</p><p><b>Always name</b> what would lift the hold.</p></div>
           <div class="card clarify"><h3>Clarify</h3><p>Evidence is missing or conflicts, so nobody can decide yet. Name the exact missing evidence, who supplies it and by when.</p><p><b>Not a polite</b> way of saying "I don't know".</p></div>
+        </div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Ask about the evidence in this order, and the decision follows</b></figcaption>
+          <div class="pic-stack">
+            <div style="--c:#d6203a"><b>Hold</b><span>if observed evidence already shows a risk to fix before release. Name what would lift it.</span></div>
+            <div style="--c:#e9a400;--i:1"><b>Clarify</b><span>otherwise, if material evidence is missing or conflicts. Name it, its owner and a date.</span></div>
+            <div class="key" style="--c:#138a5e;--i:2"><b>Proceed</b><span>otherwise: every material claim observed, remaining risks small and owned.</span></div>
+          </div>
+          <p class="pic-cap">"Nobody objected" never gets you to the bottom row. <b>Only observed evidence does.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m8-l1-a">
+          <div class="q"><p class="prompt">Nothing observed blocks the release, but one required test hasn't run and nobody can say when. Which decision fits?</p><div class="opts">
+            <button class="opt" type="button" data-hint="A hold rests on observed evidence of a risk. Here the evidence is missing.">Hold, since missing evidence is itself a risk</button>
+            <button class="opt" type="button" data-right>Clarify, naming the test, owner and date</button>
+            <button class="opt" type="button" data-hint="Proceed needs every material claim observed, not just an absence of bad news.">Proceed, since nothing observed has failed</button>
+          </div><div class="why">The evidence is missing, not bad, so nobody can decide yet. Clarify is a decision with a specific ask: the test, who runs it and by when.</div></div>
         </div>
         <h3>The worksheet, line by line</h3>
         <div class="table-wrap"><table class="data m8-wsheet">
@@ -142,6 +167,7 @@
           </tbody>
         </table></div>
         <div class="callout tip"><strong>Roles, not names</strong>Write "Product Owner", "QA lead" or "Alerts Squad delivery lead", not a person's name. Roles survive holidays and reorganisations, and they tell the reader which decision right is involved.</div>
+        <p>A clear format still fails if the sentences in it can't be trusted. That's the next lesson.</p>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -179,6 +205,25 @@
           <div><span class="m8-tag unv">Unverified claim</span><br>Someone said it, or an assistant produced it, and you have not checked. It can be reported. It cannot carry the decision.</div>
         </div>
         <div class="callout warn"><strong>Assistants produce claims, not observations</strong>A number Claude gives you is an unverified claim until you have run the query in Jira and compared the keys. That is why Module 7 matters here: only the corrected, re-run query earns the Observed tag.</div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Only observed lines can carry the decision</b></figcaption>
+          <div class="pic-stack">
+            <div class="key" style="--c:#138a5e"><b>Observed</b><span>carries the decision: you saw it in the source of record and link it</span></div>
+            <div style="--c:#1a5fd6"><b>Observed in replica</b><span>carries it with a caveat: say how the live app will confirm it</span></div>
+            <div style="--c:#e9a400"><b>Assumption</b><span>goes in the assumptions line, stated so others can challenge it</span></div>
+            <div style="--c:#d6203a"><b>Unverified claim</b><span>reported in the assumptions line, never the reason for the decision</span></div>
+          </div>
+          <p class="pic-cap">An assistant's number starts on the bottom row. <b>Re-running it in Jira moves it to the top.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m8-l2-a">
+          <div class="q"><p class="prompt">The Alerts Squad delivery lead says CRW-62 will be fixed by Friday. Nothing records it yet. Where does it go?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Written into the quality line, a claim would carry the decision.">In the quality line, as the expected retest date</button>
+            <button class="opt" type="button" data-right>In assumptions, marked unverified</button>
+            <button class="opt" type="button" data-hint="Report it, so the reader knows what you couldn't check.">Nowhere: unverified claims don't belong in it</button>
+          </div><div class="why">Someone said it and nothing records it, so it's an unverified claim. Report it in the assumptions line so the reader can weigh it, but don't let it carry the decision.</div></div>
+        </div>
         <h3>Practice: tag the statement</h3>
         <div class="sort-game" data-id="m8-claims" data-miles="150">
           <div class="sort-card" data-answer="Observed"><p><code>project = CRW AND fixVersion = "Crew App 4.2" AND statusCategory != Done</code> returns 10 work items when run today (link attached).</p><div class="choices"><button>Observed</button><button>Observed in replica</button><button>Assumption</button><button>Unverified claim</button></div><div class="why">A query you ran, with a link anyone can open. That is an observation, valid as of the time you ran it.</div></div>
@@ -191,6 +236,7 @@
           <div class="game-score"></div>
           <button class="btn btn-sm btn-blue reset" type="button" style="margin-top:8px">Reset</button>
         </div>
+        <p>With the format and the tags in hand, check what the records say today.</p>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -234,6 +280,26 @@
             <tr><td>Unsized work</td><td>CRW-34, a High-priority Bug in 4.2, has no estimate. So does CRW-33.</td><td>The 18 points in SWP-2026.q4.5 understate the real load.</td></tr>
           </tbody>
         </table></div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Four numbers to re-run before you speak</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>Open in 4.2</small><em>10</em><span>Unresolved items in Crew App 4.2</span></div>
+            <div class="pic-node" style="--c:#d6203a"><small>Flagged or blocked</small><em>5</em><span>Unresolved, across CRW. CRW-25 is one of them.</span></div>
+            <div class="pic-node" style="--c:#e9a400"><small>Hidden</small><em>1</em><span>CRW-29: in the sprint and the release, but no Team</span></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Unsized</small><em>2</em><span>CRW-33 and CRW-34 in SWP-2026.q4.5</span></div>
+          </div>
+          <p class="pic-cap">Saved evidence is a snapshot. <b>Re-run all four on the day</b>, and say what changed.</p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m8-l3-a">
+          <div class="q"><p class="prompt">The flagged-or-blocked query returns CRW-4, CRW-25, CRW-46, CRW-58 and CRW-73. Which is in Crew App 4.2's open scope?</p><div class="opts">
+            <button class="opt" type="button" data-hint="CRW-46 blocks CRW-25, but the Impediment isn't in the 4.2 list itself.">CRW-46 Rules vendor sandbox credentials not issued</button>
+            <button class="opt" type="button" data-right>CRW-25 Submit a swap request from the trip board</button>
+            <button class="opt" type="button" data-hint="CRW-73 is Alerts Squad work planned in ALR-2026.q4.5. It isn't in the 4.2 list.">CRW-73 Alert crew when a pending swap passes its deadline</button>
+            <button class="opt" type="button" data-hint="CRW-4 is the notifications epic, aimed at the Notify 2.0 release.">CRW-4 Swap Notifications</button>
+          </div><div class="why">Of the five, only CRW-25 is among the 10 unresolved 4.2 items. CRW-46 matters to the release because it blocks CRW-25, not because it ships in it.</div></div>
+        </div>
         <div class="split">
           <figure class="shot" style="margin-top:0">
             <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…/jira/plans/1/scenarios/3/timeline</span></div>
@@ -319,6 +385,7 @@
               </ol>
             </li>
           </ol>
+          <div class="brief"><b>Done looks like</b> <b>Check my worksheet</b> shows no red items. Every line has a tag and a source, and the next action has a role, a date and the evidence that would change your mind. Your partner verified two Observed claims inside 2:00, and <b>Save to my evidence</b> has stored the worksheet, so it appears on your completion record.</div>
 
           <!-- ============ Builder ============ -->
           <div class="m8-builder" id="builder">
@@ -379,6 +446,10 @@
 
           <pre data-jql data-label="Check your work: CRW untouched in the last hour (should be empty)">project = CRW AND updated >= -1h ORDER BY updated DESC</pre>
           <pre data-jql data-label="Check your work: your seat epic, if you posted the recommendation">project = CRP AND issuetype = Epic AND summary ~ "L{SEAT}"</pre>
+
+          <details class="hint"><summary>Hint 1 · If an evidence tile is empty</summary><p>Open that module's lab and fill in its evidence card, or use the facts in <a href="#l3">M8.3</a>. Tag them honestly: a Plans fact you didn't open yourself is an unverified claim until you do.</p></details>
+          <details class="hint"><summary>Hint 2 · Choosing the decision</summary><p>Ask in order. Does observed evidence already show a risk that must be fixed before release? Then Hold, and name what lifts it. If not, is material evidence missing or in conflict? Then Clarify, with what, who and by when. Only then Proceed.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p>The records support Hold. CRW-25, the headline story, is blocked by CRW-46. At a capacity of 15, SWP-2026.q4.5 carries 18 points. CRW-34 is unsized, and the swap-approved email case failed and links to Bug CRW-62. Clarify is defensible only if it names the missing evidence, an owner and a date. The Debrief below has a model worksheet, line by line.</p></details>
 
           <details class="reveal"><summary>Debrief: a model worksheet</summary><div>
             <p><b>Decision: Hold</b> the full Crew App 4.2 scope for 18 December, and ask the Product Owner to choose a reduced-scope option before SWP-2026.q4.5 planning. Proceed is not supported by the evidence. Clarify is also defensible if you name the missing evidence, its owner and a date. "Clarify" with no owner is not.</p>
@@ -458,6 +529,8 @@
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
 
+      <a class="next-up" href="evidence.html"><small>Next up · Your completion record</small><b>Review, print or download your course evidence</b><span>This is the last module of the 101–301 series. Your record gathers every module's output in one place: take it to your team follow-up, and route any configuration or access changes to their owners.</span></a>
+
       <nav class="module-nav" aria-label="Module navigation">
         <a class="prev" href="m7.html"><small>Previous</small><b>M7 · Validate Claude queries</b></a>
         <a class="next" href="evidence.html"><small>Next</small><b>My completion record</b></a>
@@ -468,9 +541,9 @@
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=2"></script>
-<script src="assets/js/widgets.js?v=2"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/widgets.js?v=3"></script>
 <script>
 (function () {
   "use strict";

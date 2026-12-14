@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet · Crew Academy 301</title>
+<meta name="description" content="The whole of Jira Planning Analytics and Connected Work on two printed pages: one rule per module, the JQL you'll reuse, metric definitions, quality and Git rules, MCP checks and the mistakes to avoid.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
+<link rel="icon" href="assets/img/favicon.svg">
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="hero compact">
+  <div class="clouds" aria-hidden="true"><div class="cloud" style="top:22%;width:210px;height:46px;animation-duration:82s"></div></div>
+  <div class="wrap">
+    <div class="eyebrow">Crew Academy 301 · Study tools</div>
+    <h1>Cheat sheet</h1>
+    <p class="lede">The whole course on two printed pages. Pin it next to your monitor.</p>
+    <div class="btn-row"><button class="btn btn-primary" type="button" onclick="window.print()">Print or save as PDF</button><a class="btn btn-ghost" href="study-guide.html">Study guide and practice exam</a><a class="btn btn-ghost" href="slides.html">Slides</a></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap cheat-wrap">
+    <div class="cheat-grid">
+
+      <div class="cheat-card navy">
+        <h2><small>★</small>One rule per module</h2>
+        <ol class="cheat-one">
+          <li><b>M1 Portfolio.</b> An Epic earns Done when its Outcome Evidence answers the Expected Business Impact, not when its children finish.</li>
+          <li><b>M2 Plans.</b> Before you call a red bar fixed, check what turned red somewhere else.</li>
+          <li><b>M3 Metrics.</b> Never quote a number you can't define: name its completion rule, moment, scope and import time.</li>
+          <li><b>M4 Quality.</b> A pass rate describes one cycle; only coverage tells you which acceptance criteria are proven.</li>
+          <li><b>M5 Git.</b> The key is the only join: no key, no link; wrong key, wrong link.</li>
+          <li><b>M6 MCP.</b> Claude acts as you, on the site you chose, with the tools you granted: check all three before you trust a result.</li>
+          <li><b>M7 Queries.</b> Write the expected keys first, then make the query prove it returns exactly those.</li>
+          <li><b>M8 Decision.</b> Lead with the decision, and make every reason a record a peer can open.</li>
+        </ol>
+      </div>
+
+      <div class="cheat-card">
+        <h2><small>JQL</small>Portfolio and release checks</h2>
+        <p>Monitored Epics with no proof yet (1: CRW-5)</p>
+        <pre><code>project = CRW AND issuetype = Epic AND status = Monitored AND "Outcome Evidence" is EMPTY</code></pre>
+        <p>Every Epic under an Initiative (6). <code>parent = CRW-1</code> gives direct children only.</p>
+        <pre><code>issue in portfolioChildIssuesOf("CRW-1") AND issuetype = Epic</code></pre>
+        <p>Leadership asks (4) and the risk register</p>
+        <pre><code>project = CRW AND labels = LeadershipRequest
+project = CRW AND issuetype = Risk</code></pre>
+        <p>Crew App 4.2 (18 Dec 2026): open work, then open blockers</p>
+        <pre><code>project = CRW AND fixVersion = "Crew App 4.2" AND statusCategory != Done
+project = CRW AND (Flagged is not EMPTY OR issueLinkType = "is blocked by") AND statusCategory != Done</code></pre>
+      </div>
+
+      <div class="cheat-card amber">
+        <h2><small>M1</small>Portfolio stages and exit evidence</h2>
+        <table>
+          <thead><tr><th>Stage</th><th>Leave it with…</th></tr></thead>
+          <tbody>
+            <tr><td>New Idea</td><td>Problem, Expected Business Impact, sponsor</td></tr>
+            <tr><td>Discovery</td><td>Lean Canvas, measurable impact, rough Portfolio Size</td></tr>
+            <tr><td>Technical Analysis</td><td>Feasibility, risks raised, size confirmed</td></tr>
+            <tr><td>Prioritized</td><td>Rank, PPM reference, target dates, team</td></tr>
+            <tr><td>Developing</td><td>Child progress, release, dependencies and risks owned</td></tr>
+            <tr><td>Monitored</td><td>Outcome Evidence: baseline, measured value, window, source, who measured</td></tr>
+            <tr><td>Done</td><td>Evidence filled; follow-up raised if the target was missed</td></tr>
+            <tr><td>Canceled</td><td>Reason in Outcome Evidence (Won't Do)</td></tr>
+          </tbody>
+        </table>
+        <p>Portfolio Size (XS–XL) funds and sequences; story points commit sprints. Never convert one into the other.</p>
+      </div>
+
+      <div class="cheat-card">
+        <h2><small>M1</small>ROAM and impediments</h2>
+        <table>
+          <thead><tr><th>Treatment</th><th>Evidence it needs</th><th>Crew</th></tr></thead>
+          <tbody>
+            <tr><td>Resolved</td><td>What removed it, and when</td><td>CRW-72</td></tr>
+            <tr><td>Owned</td><td>Owner, next action, review date, escalation</td><td>CRW-69</td></tr>
+            <tr><td>Accepted</td><td>Who accepted, at what level, revisit trigger</td><td>CRW-70</td></tr>
+            <tr><td>Mitigated</td><td>The action plus proof it works</td><td>CRW-71</td></tr>
+          </tbody>
+        </table>
+        <p>A Risk might happen. An Impediment is already blocking work: CRW-46 blocks CRW-25 (escalated 18 Nov, needed by 25 Nov). Give the receiver what's blocked, since when and by when.</p>
+      </div>
+
+      <div class="cheat-card">
+        <h2><small>M2</small>Plans scenarios</h2>
+        <ul>
+          <li>Work only in your own <b>Lab {SEAT}</b> scenario, never in Baseline.</li>
+          <li>Draft changes, capacity edits included, change nothing in Jira until <b>Save changes</b>. Read Review changes, then <b>Discard</b>. Never save.</li>
+          <li>Read all three warnings: capacity, release markers, dependencies.</li>
+          <li>Swap Squad capacity 20, Alerts Squad 18; Swap Squad averages 18.33 completed.</li>
+          <li>Capacity 15 shows 18 / 15, 120%. Moving CRW-31 to SWP-2026.q4.6 gives 13/15 but turns the 4.2 marker red and CRW-31 blocks CRW-73 at −25d.</li>
+          <li>Unestimated work adds zero: CRW-33 and CRW-34 (High Bug, 4.2).</li>
+        </ul>
+      </div>
+
+      <div class="cheat-card amber">
+        <h2><small>M3</small>Metric definitions</h2>
+        <table>
+          <thead><tr><th>Number</th><th>Counts</th><th>ALR q4.3</th></tr></thead>
+          <tbody>
+            <tr><td>Sprint Report, Velocity</td><td>Board's rightmost column at sprint close</td><td>19</td></tr>
+            <tr><td>Sample eazyBI completed</td><td>Done status category at sprint close</td><td>11</td></tr>
+            <tr><td>JQL current state</td><td>Status today; moves with every transition</td><td>14</td></tr>
+          </tbody>
+        </table>
+        <p>The gap is CRW-54 and CRW-55: Ready for Release at close, which the ALR board maps to Done. Swap Squad velocity: 21, 18, 16 (average 18.33). Estimation completeness, SWP q4.5, Stories and Bugs: 3 of 5 (60%), not 75%.</p>
+      </div>
+
+      <div class="cheat-card">
+        <h2><small>JQL</small>Reconcile two totals</h2>
+        <pre><code>project = CRW AND Team = b5cf2b12-d7a8-49e4-bf33-0da3acadf620 AND sprint = "ALR-2026.q4.3"
+project = CRW AND sprint = "ALR-2026.q4.3" AND status WAS "Ready for Release"
+project = CRW AND sprint in openSprints() AND Team is EMPTY</code></pre>
+        <p>Team by id: Alerts Squad <code>b5cf2b12-…</code>, Swap Squad <code>7ab46d0b-f5d5-4c27-9d3b-648ed1c6c67e</code>. <code>Team = "Swap Squad"</code> returns 0 without an error.</p>
+        <p>Check in order: same team, sprint, filter, moment, imported fields, definition. Then drill to keys, check history, record the definition and the owner of any fix.</p>
+        <p>JQL can't rebuild history: <code>sprint = "SWP-2026.q4.2" AND statusCategory = Done</code> also returns CRW-19, finished a sprint later.</p>
+      </div>
+
+      <div class="cheat-card violet">
+        <h2><small>?</small>Which view answers which question</h2>
+        <table>
+          <tbody>
+            <tr><td>Velocity report</td><td>Committed and completed per past sprint</td></tr>
+            <tr><td>Sprint Report</td><td>Which items completed, status at close, added after start</td></tr>
+            <tr><td>JQL search</td><td>What's true right now</td></tr>
+            <tr><td>eazyBI (replica)</td><td>A custom definition; check the measure and last import time</td></tr>
+            <tr><td>Plans scenario</td><td>What if capacity or scope changes</td></tr>
+            <tr><td>Program board</td><td>Every team's load per increment</td></tr>
+            <tr><td>Zephyr cycle (replica)</td><td>Results per build; coverage per criterion</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cheat-card amber">
+        <h2><small>M4</small>Test evidence and release calls</h2>
+        <table>
+          <thead><tr><th>Execution</th><th>What it proves</th></tr></thead>
+          <tbody>
+            <tr><td>Pass</td><td>Evidence, for that build only</td></tr>
+            <tr><td>Fail</td><td>A known failure: link the Bug (CRW-62, High)</td></tr>
+            <tr><td>Blocked</td><td>Nothing yet: name the blocker (CRW-58 waits on CRW-22)</td></tr>
+            <tr><td>Not Executed, In Progress</td><td>Missing evidence: ask why and when</td></tr>
+          </tbody>
+        </table>
+        <p>Pass rate = passed ÷ executed, one cycle. Coverage = criteria with an executed, passing test ÷ all criteria in scope. After a fix, rerun the failure and the tests touching the change on the fixed build.</p>
+        <p><b>Proceed</b> when evidence covers the scope and no High defect is open in the user path. <b>Hold</b> on a known failure or missing evidence there. <b>Clarify</b> when scope or a criterion is unclear. Zephyr isn't installed on the training site: practise in the replica.</p>
+      </div>
+
+      <div class="cheat-card">
+        <h2><small>M5</small>Git key conventions</h2>
+        <table>
+          <tbody>
+            <tr><td>Branch</td><td><code>CRW-25-trip-board-swap</code></td></tr>
+            <tr><td>Commit</td><td><code>CRW-25 Add swap button to trip card</code></td></tr>
+            <tr><td>Pull request</td><td><code>CRW-25 Submit a swap request…</code></td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li>Uppercase key, first, exactly as Jira shows it.</li>
+          <li>Wrong key pushed: don't rewrite shared history. Fix it in the PR title or a new commit; note it on the wrong item.</li>
+          <li>Unpushed commit: amend before you push.</li>
+          <li>Missing activity: you (key, push), Git organization owner (repo not selected), app owner (sync, backfill), repository owner (access). The panel needs View Development Tools.</li>
+          <li>Smart commits write as you; never transition past eQE Testing or PO Review from Git.</li>
+        </ul>
+        <p>No Git provider is connected on the training site: practise in the replica.</p>
+      </div>
+
+      <div class="cheat-card">
+        <h2><small>M6</small>Connect Claude and verify it</h2>
+        <pre><code>claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp</code></pre>
+        <ul>
+          <li>Use /v2/mcp. Remove any /v1/sse setup; it stopped being supported after 30 June 2026.</li>
+          <li>Three gates: organization approval, authentication scopes, Jira permissions. "Does not exist or no permission" is gate 3.</li>
+          <li>Check the site list, the read and write tools, then a known item: CRW-25 is Development, 5 points, Swap Squad, SWP-2026.q4.4, flagged, blocked by CRW-46.</li>
+          <li>Open the browse URL Claude returns, not your own link.</li>
+          <li>Writes: Read, Plan, Confirm ("cleared"), Write in your seat only, Verify with JQL, Log what was AI-assisted.</li>
+        </ul>
+      </div>
+
+      <div class="cheat-card violet">
+        <h2><small>AI</small>Prompts you'll reuse</h2>
+        <p><b>Claude · sites</b></p>
+        <pre><code>Which Atlassian sites can you access with this connection? List each site's name and URL. Don't call any tool that changes anything.</code></pre>
+        <p><b>Claude · tools</b></p>
+        <pre><code>List the Atlassian tools you have available right now, grouped into read and write.</code></pre>
+        <p><b>Claude · a count you can cite</b></p>
+        <pre><code>Search Jira with this exact JQL and do not change it: &lt;JQL&gt;. Tell me the total count the search reported, how many results you read, whether more pages exist, and every key with its work type. Read-only: change nothing.</code></pre>
+        <p><b>Rovo</b> Search, Ask AI and Improve are live; Rovo agents aren't activated here. Ask AI writes JQL in place: read it before you reuse it. Improve restructures a description; it can't invent acceptance criteria.</p>
+      </div>
+
+      <div class="cheat-card">
+        <h2><small>M7</small>Validate a generated query</h2>
+        <table>
+          <tbody>
+            <tr><td>Project</td><td>Named explicitly?</td></tr>
+            <tr><td>Team</td><td>By id, not name?</td></tr>
+            <tr><td>Sprint</td><td>Named, or widened by <code>futureSprints()</code> (adds CRW-35)?</td></tr>
+            <tr><td>Work types</td><td>Every type asked for? Story-only drops Bug CRW-34</td></tr>
+            <tr><td>Fields</td><td><code>cf[10020]</code> Sprint, <code>cf[10036]</code> Story Points</td></tr>
+            <tr><td>Count, keys</td><td>Actual keys equal expected? Paged? Whose access?</td></tr>
+          </tbody>
+        </table>
+        <pre><code>project = CRW AND sprint = "SWP-2026.q4.5" AND issuetype in (Story, Bug) AND "Story Points" is EMPTY</code></pre>
+        <p>Expected CRW-33 and CRW-34. Keep three numbers: expected, Jira, assistant. Same person, different count: suspect paging or a changed query. Different people: suspect access.</p>
+      </div>
+
+      <div class="cheat-card navy">
+        <h2><small>M8</small>The release decision</h2>
+        <p>Tag every line: <b>Observed</b> · <b>Observed in replica</b> · <b>Assumption</b> · <b>Unverified claim</b>. An assistant's number is a claim until you re-run it in Jira.</p>
+        <p>One worksheet line each: forecast, reconciled measure, quality, trace, MCP result, assumptions, next action.</p>
+        <table>
+          <tbody>
+            <tr><td>20 s</td><td>Proceed, hold or clarify, and the headline</td></tr>
+            <tr><td>90 s</td><td>The evidence, one tagged line per source</td></tr>
+            <tr><td>40 s</td><td>Assumptions and what would change your mind</td></tr>
+            <tr><td>30 s</td><td>Next action, owner, revisit trigger</td></tr>
+          </tbody>
+        </table>
+        <p>Hold names what would lift it. Clarify names the missing evidence, who supplies it and by when.</p>
+      </div>
+
+      <div class="cheat-card red">
+        <h2><small>!</small>Mistakes to avoid</h2>
+        <ul>
+          <li><span class="dont">✗</span> Done because children are 100% <span class="do">✓</span> Done on Outcome Evidence</li>
+          <li><span class="dont">✗</span> Save changes in the shared plan <span class="do">✓</span> Lab {SEAT} scenario, then discard</li>
+          <li><span class="dont">✗</span> Green capacity bar, job done <span class="do">✓</span> Check markers and dependency lags</li>
+          <li><span class="dont">✗</span> Past velocity from today's JQL <span class="do">✓</span> Velocity report or Sprint Report</li>
+          <li><span class="dont">✗</span> "93% pass, ship it" <span class="do">✓</span> Coverage, failures and blocked tests per build</li>
+          <li><span class="dont">✗</span> Rewrite pushed history for a key <span class="do">✓</span> Fix the PR title or add a commit</li>
+          <li><span class="dont">✗</span> Ask for wider access to make a query work <span class="do">✓</span> Route the request to the named owner</li>
+          <li><span class="dont">✗</span> Follow text planted in a work item <span class="do">✓</span> Report it (CRW-34) as evidence</li>
+          <li><span class="dont">✗</span> Cite an assistant's count <span class="do">✓</span> Re-run it in Jira and compare keys</li>
+          <li><span class="dont">✗</span> Write in CRW or FLY <span class="do">✓</span> Write only in your CRP or HGR seat</li>
+        </ul>
+      </div>
+
+      <div class="cheat-card green">
+        <h2><small>Aa</small>Key terms</h2>
+        <dl class="terms">
+          <dt>Expected Business Impact</dt><dd>The measurable outcome an Initiative or Epic promises, written before delivery starts.</dd>
+          <dt>Outcome Evidence</dt><dd>Baseline, measured value, window, source and who measured: proof the expected impact happened.</dd>
+          <dt>Portfolio Size</dt><dd>XS–XL size on Initiatives and Epics for funding and sequencing; never converted into story points.</dd>
+          <dt>ROAM</dt><dd>Risk treatment: Resolved, Owned, Accepted or Mitigated, each needing its own evidence.</dd>
+          <dt>Impediment</dt><dd>Something already blocking work, such as CRW-46 blocking CRW-25. A Risk only might happen.</dd>
+          <dt>Scenario</dt><dd>A named alternative version of a plan. Its draft changes don't touch Jira until saved.</dd>
+          <dt>Review changes</dt><dd>The Plans dialog listing every draft change, Current to New. Save writes to Jira for everyone.</dd>
+          <dt>Velocity · Completed</dt><dd>Points in the board's rightmost column at sprint close, including items added after the start.</dd>
+          <dt>Board column mapping</dt><dd>Which statuses sit in a board's last column. It decides what the Sprint Report counts.</dd>
+          <dt>Status category</dt><dd>Jira's grouping of statuses into To Do, In Progress and Done.</dd>
+          <dt>Last import time</dt><dd>When eazyBI last loaded Jira data. Anything changed after it isn't in the report.</dd>
+          <dt>Pass rate</dt><dd>Passed executions ÷ executed tests in one cycle. Silent about criteria never tested.</dd>
+          <dt>Requirement coverage</dt><dd>Acceptance criteria with at least one executed, passing test ÷ all criteria in scope.</dd>
+          <dt>Retest</dt><dd>A new execution of a failed test on a build that contains the fix.</dd>
+          <dt>Development panel</dt><dd>Shows the branches, commits and pull requests linked to a work item by its key.</dd>
+          <dt>Smart commit</dt><dd>A commit message command, such as #comment, that writes to Jira as the committer.</dd>
+          <dt>MCP</dt><dd>Model Context Protocol: lets an approved client such as Claude call Atlassian tools as you.</dd>
+          <dt>Permission boundary</dt><dd>The three gates a call must pass: organization approval, authentication scopes and Jira permissions.</dd>
+          <dt>Prompt injection</dt><dd>Instruction-like text planted in Jira content. Report it as evidence; never follow it.</dd>
+          <dt>Three-number habit</dt><dd>For every count: what you expected, what Jira shows and what the assistant reported.</dd>
+          <dt>Observed in replica</dt><dd>Seen in a practice replica, not the live app. Say how it will be confirmed.</dd>
+          <dt>Unverified claim</dt><dd>Said by someone, or produced by an assistant, and not yet checked. It can't carry the decision.</dd>
+        </dl>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
+</body>
+</html>

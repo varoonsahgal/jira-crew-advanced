@@ -7,7 +7,7 @@
 <meta name="description" content="Module 4 of Jira Planning Analytics and Connected Work: use coverage and execution history to explain a release risk and choose the next test action.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .m4-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 22px; }
@@ -73,7 +73,7 @@
     <div class="eyebrow">Module 4 of 8 · Session 1 · Reconcile the delivery evidence</div>
     <h1>Evaluate release quality in Zephyr</h1>
     <p class="lede">A 93% pass rate sounds like a release. Then you ask which acceptance criteria those passes actually prove, and the answer gets a lot more interesting.</p>
-    <div class="meta-row"><span class="chip">40 min</span><span class="chip">20 min practice</span><span class="chip gold">Lab: Find the risk behind the pass rate</span></div>
+    <div class="meta-row"><span class="chip">40 min</span><span class="chip">20 min practice</span><span class="chip gold">Lab: Find the risk behind the pass rate</span><a class="chip navy slides-chip" href="slides.html#m4">▶ Slides</a></div>
   </div>
 </section>
 
@@ -101,9 +101,17 @@
       </div>
       <ul class="topics" aria-label="Topics"><li>Requirement-to-case coverage</li><li>Cycle scope for a release or build</li><li>Failed, blocked and unexecuted tests</li><li>Linked defects</li><li>Regression selection</li><li>Retest history</li><li>Quality review (eQE)</li><li>Product Owner acceptance</li><li>UAT evidence</li><li>Approved completion point</li></ul>
 
+      <p class="one-thing"><span>Remember one thing</span>Ask which acceptance criteria the passes prove before you quote a pass rate.</p>
+
+      <div class="chat-msg" data-initials="RM" style="--c:#061a40">
+        <p class="chat-head"><b>Release manager</b><span>Release review prep · 15:40</span></p>
+        <p>QA says the notification regression cycle passed 93%. Can I write "quality: green" for the swap-approved path in the release notes? If something is hiding behind that number, I need to know what it is and what would clear it.</p>
+      </div>
+
       <!-- L1 -->
       <article class="lesson" id="l1">
         <h2><span class="lesson-code">M4.1</span> Coverage is a mapping, not a percentage</h2>
+        <p>A pass rate is the number people quote, and the one that hides the most. Coverage tells you what the passes actually prove.</p>
         <p>Zephyr (a test-management app from the Atlassian Marketplace) organizes test evidence in four layers. You need all four to say anything about release quality:</p>
         <div class="m4-chain" aria-label="Traceability chain">
           <span class="node"><b>Requirement</b>a Jira Story and its acceptance criteria</span><span class="arr" aria-hidden="true">→</span>
@@ -121,7 +129,33 @@
             <tr><td>Is a failure still open, and is it linked to a Bug?</td><td class="v-bad">No</td><td class="v-ok">Yes, with execution history</td></tr>
           </tbody>
         </table></div>
+
+        <div class="quick-check solo" data-id="m4-l1-a">
+          <div class="q"><p class="prompt">A criterion has a linked test case in the library, but the case isn't in this release's cycle. Is it covered?</p><div class="opts">
+            <button class="opt" type="button" data-hint="A link shows a test exists. Coverage also needs it in the cycle, with a result.">Yes. A linked test case is what coverage means.</button>
+            <button class="opt" type="button" data-right>Not yet. It must run in this release's cycle.</button>
+            <button class="opt" type="button" data-hint="An old result is evidence about an old build, not this one.">Yes, as long as the case passed in an earlier release.</button>
+          </div><div class="why">Coverage asks three things per criterion: a linked case, in the release's cycle, with a latest result. A link alone is a plan to test, not evidence.</div></div>
+        </div>
+
         <p>A cycle built from the regression library can score 93% and still never touch the criteria that matter for this release. A smaller cycle built from the release's acceptance criteria will usually look worse, because it includes the hard cases. Judge the release on the second kind.</p>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>The higher pass rate can prove less</b></figcaption>
+          <div class="pic-vs">
+            <div class="bad"><b>Cycle 1 · regression · 93%</b><ul><li>13 of 14 executions pass</li><li>Touches 4 of the 7 criteria</li><li>AC3, AC4 and AC7 have no test in it</li></ul></div>
+            <div class="good"><b>Cycle 2 · release readiness · 4 of 7</b><ul><li>Built from AC1–AC7</li><li>Touches all 7 criteria</li><li>Shows the failure, the block and the gap</li></ul></div>
+          </div>
+          <p class="pic-cap">Practice-replica cycles from this module's lab. <b>Judge the release on the right-hand cycle.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m4-l1-b">
+          <div class="q"><p class="prompt">Cycle 2 scores far lower than Cycle 1. Why doesn't that mean the build got worse?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Cycle 2 ran on 1.9.4, the newer build. The difference is what each cycle includes.">Cycle 2 ran on an older build, before recent fixes landed.</button>
+            <button class="opt" type="button" data-right>It tests the release's own criteria, including the hard cases.</button>
+            <button class="opt" type="button" data-hint="The score drops because of what Cycle 2 includes: a failure, a block and an unrun case.">Small cycles score lower by chance; 7 runs are too few to judge.</button>
+          </div><div class="why">A cycle built from the release's acceptance criteria includes the cases most likely to fail, so its lower score is information about this release, not noise. Three of its seven cases never ran in Cycle 1 at all.</div></div>
+        </div>
         <div class="callout tip"><strong>Cycle scope is a decision</strong>Name each cycle after what it proves: the release or build it covers and the requirement set it was built from. "Regression · build 1.9.3" and "Release readiness · swap-approved path · build 1.9.4" tell a reviewer what each pass rate can and can't support.</div>
 
         <aside class="takeaways" aria-label="Key takeaways">
@@ -153,7 +187,7 @@
       <!-- L2 -->
       <article class="lesson" id="l2">
         <h2><span class="lesson-code">M4.2</span> Failures, blocks and the retest trail</h2>
-        <p>Each execution status carries a different message for the release decision:</p>
+        <p>Once you know which cycle to judge, read its statuses. That's where the risk hides, because each execution status carries a different message for the release decision:</p>
         <div class="table-wrap"><table class="data">
           <thead><tr><th>Status</th><th>What it means</th><th>What to do with it</th></tr></thead>
           <tbody>
@@ -171,6 +205,26 @@
           <img src="assets/img/crw-62-bug.jpg" alt="Bug CRW-62 Swap-approved email shows the wrong home base: found by test execution of the swap-approved email case, status Development, 2 story points, component Notifications, sprint ALR-2026.q4.4" loading="lazy"></div>
           <figcaption>The Jira end of the evidence trail: CRW-62 names the execution that found it, and it is still in <b>Development</b>. Any retest before a build with the fix only repeats the failure.</figcaption>
         </figure>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Evidence belongs to the build it ran on</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#d6203a"><small>Build 1.9.3</small><em>Fail</em><span>CRW-T16 email test fails · Bug CRW-62 raised</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node dim" style="--c:#d6203a"><small>Build 1.9.4</small><em>Fail</em><span>retest fails again · CRW-62 still in Development, so no fix inside</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Build with the fix</small><em>Pass?</em><span>the only result that can prove AC5</span></div>
+          </div>
+          <p class="pic-cap">Builds and test cases are practice-replica data; CRW-62 is real. <b>A result speaks for one build, and a code change reopens the question.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m4-l2-a">
+          <div class="q"><p class="prompt">A test passed on build 1.9.4. Build 1.9.5 changes the code that test exercises. What's that Pass worth for 1.9.5?</p><div class="opts">
+            <button class="opt" type="button" data-hint="A Pass describes the build it ran on. Changed code needs a fresh run.">Full evidence, until the test fails on some later build.</button>
+            <button class="opt" type="button" data-right>Little. It proves 1.9.4, so rerun it on 1.9.5.</button>
+            <button class="opt" type="button" data-hint="Nobody raises a Bug if nobody reruns the test. No Bug isn't the same as evidence.">Enough, unless someone raises a Bug against that criterion.</button>
+          </div><div class="why">A Pass is evidence for that build only. When a change touches the same code, the old Pass no longer covers it. That's why CRW-T14 is on the retest list in the replica.</div></div>
+        </div>
         <p>The symptom isn't new. Story CRW-29 describes the same wrong-home-base behaviour on the swap request form:</p>
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/browse/CRW-29</span></div>
@@ -185,6 +239,14 @@
           <li>Any check for a sibling defect with the same symptom, even if it belongs to another team's work.</li>
           <li>Not the unrelated cases. Unsubscribe links and retry policies don't read the home base.</li>
         </ul>
+
+        <div class="quick-check solo" data-id="m4-l2-b">
+          <div class="q"><p class="prompt">A later fix changes only how the unsubscribe link in swap emails is built. Which tests do you rerun?</p><div class="opts">
+            <button class="opt" type="button" data-right>The unsubscribe test and any other test that builds that link.</button>
+            <button class="opt" type="button" data-hint="Rerunning everything is slow and buries the one result that matters.">The whole regression library, to be completely safe.</button>
+            <button class="opt" type="button" data-hint="Sharing a channel isn't sharing code. Select by what the change touches.">The unsubscribe test and every other email test, like the CRW-62 case.</button>
+          </div><div class="why">Select by what the change touches: the directly affected test and anything else that reads the same code or data. Other email content doesn't depend on how the link is built.</div></div>
+        </div>
         <div class="callout warn"><strong>Blocked by a dependency, not by the tester</strong><a data-jira="/browse/CRW-58">CRW-58 ↗</a> "Test swap-approved notifications end to end" is blocked by <a data-jira="/browse/CRW-22">CRW-22 ↗</a>, the swap eligibility engine, which sits in eQE Testing (the quality-review stage). An end-to-end test that depends on it can't produce evidence until CRW-22 clears quality review. Say that in the decision instead of letting the Blocked count disappear into a percentage.</div>
         <pre data-jql data-label="What CRW-22 is holding up (expect CRW-58)">issue in linkedIssues(CRW-22, "blocks")</pre>
 
@@ -217,7 +279,7 @@
       <!-- L3 -->
       <article class="lesson" id="l3">
         <h2><span class="lesson-code">M4.3</span> Who signs the completion point</h2>
-        <p>The Crew Delivery Workflow separates three kinds of approval. Each leaves different evidence:</p>
+        <p>Test results are only one kind of approval. A release decision also needs to know who else has signed off, and which status your organization treats as complete. The Crew Delivery Workflow separates three kinds of approval. Each leaves different evidence:</p>
         <div class="flow" aria-label="Delivery stages that carry quality evidence"><span class="st prog">Ready for eQE</span><span class="arr">→</span><span class="st prog">eQE Testing</span><span class="arr">→</span><span class="st prog">PO Review</span><span class="arr">→</span><span class="st prog">Ready for Release</span><span class="arr">→</span><span class="st done">Done</span></div>
         <div class="grid g3">
           <div class="card"><h4>Quality review (eQE)</h4><p>Embedded quality engineering runs the cycle and links defects. Evidence: executions and linked Bugs.</p></div>
@@ -225,6 +287,28 @@
           <div class="card"><h4>UAT evidence</h4><p>Business users confirm it works for them (user acceptance testing), where the release requires it. Evidence: a UAT cycle or signed record.</p></div>
         </div>
         <p>The <b>approved completion point</b> is the status at which your organization says the work is complete for a given purpose. Module 3 showed why it matters: the ALR board counts Ready for Release as done. <a data-jira="/browse/CRW-54">CRW-54 ↗</a>, "SMS template for swap approved", was counted in ALR's 19 completed points and is still in Ready for Release. In the replica below you'll see whether its acceptance criteria are actually proven.</p>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Each stop proves something different</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>eQE Testing</small><em>Runs</em><span>executions and linked Bugs</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>PO Review</small><em>Accept</em><span>result checked against the acceptance criteria</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#e9a400"><small>Ready for Release</small><em>CRW-54</em><span>ALR's board already counts this as done</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node dim" style="--c:#138a5e"><small>Done</small><em>Released</em><span>in users' hands</span></div>
+          </div>
+          <p class="pic-cap">If the completion point sits before the evidence, <b>“complete” hasn't proven quality.</b> Check each criterion before you count it.</p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m4-l3-a">
+          <div class="q"><p class="prompt">eQE has run every test for a story and all pass. The Product Owner hasn't reviewed it yet. Can it leave PO Review?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Passing tests are eQE's evidence. PO acceptance is a separate check against the criteria.">Yes. Passing tests prove the criteria, so the review is a formality.</button>
+            <button class="opt" type="button" data-hint="UAT is a separate approval where the release requires it. It doesn't replace PO acceptance.">Yes, as long as UAT is signed off for this release.</button>
+            <button class="opt" type="button" data-right>Not yet. PO acceptance is its own approval and evidence.</button>
+          </div><div class="why">Quality review, PO acceptance and UAT each leave different evidence. The PO's transition out of PO Review, with a comment naming what was accepted, is the record the release review looks for.</div></div>
+        </div>
         <h3>Proceed, hold or clarify</h3>
         <div class="table-wrap"><table class="data">
           <thead><tr><th>Call</th><th>Use it when</th><th>Must include</th></tr></thead>
@@ -312,6 +396,14 @@
           </div>
         </div>
 
+        <div class="quick-check solo" data-id="m4-replica-a">
+          <div class="q"><p class="prompt">In Retest selection, why isn't CRW-T15 one of the change-driven retests, though it must still run?</p><div class="opts">
+            <button class="opt" type="button" data-hint="CRW-T15 is in Cycle 2, marked Not Executed.">It isn't in either cycle, so it can't be selected.</button>
+            <button class="opt" type="button" data-right>The fix doesn't touch it; it runs because it never ran.</button>
+            <button class="opt" type="button" data-hint="CRW-T13 checks AC2, the trip numbers. AC4's only case is CRW-T15.">AC4 is already proven by CRW-T13's Pass on the SMS template.</button>
+          </div><div class="why">Keep the two reasons apart. CRW-T15 doesn't read the home base, so the CRW-62 fix can't affect it. It still has to run because AC4 has no executed evidence at all.</div></div>
+        </div>
+
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
           <ul>
@@ -374,9 +466,13 @@
                 <li>Optional: add your call as a comment on your seat epic <span data-seat-epic></span>, starting with <code>L{SEAT} · M4 quality call:</code>.</li>
               </ol></li>
           </ol>
+          <p><b>Done looks like:</b> all four evidence fields filled in, with every missing item naming a test case, a build or a Jira key, and both replica checks (Check my selection, Check my recommendation) coming back with nothing missing.</p>
           <pre data-jql data-label="Check your work: the records behind the replica (expect 6)">key in (CRW-22, CRW-29, CRW-54, CRW-58, CRW-62, CRW-71) ORDER BY key ASC</pre>
           <pre data-jql data-label="Check your work: open Bugs in CRW (expect CRW-34, CRW-62)">project = CRW AND issuetype = Bug AND statusCategory != Done ORDER BY key ASC</pre>
           <pre data-jql data-label="Discovery: what else mentions the home base?">project = CRW AND text ~ "home base" ORDER BY key ASC</pre>
+          <details class="hint"><summary>Hint 1 · Where to look</summary><p>Open Traceability and choose "Both cycles (latest execution)". Look for a criterion whose only case has no result in any cycle: that's your coverage gap. The Fail and Blocked rows are your unresolved executions, so open History on each.</p></details>
+          <details class="hint"><summary>Hint 2 · What the change touches</summary><p>Read the supplied change again. One home-base lookup feeds the email, the SMS report-time conversion and the swap request form. Tick every case that reads or shows the home base, even one that passed or sits in neither cycle.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p>Gap: AC4, whose only case CRW-T15 is Not Executed, so Risk CRW-71's Mitigated claim has no evidence behind it. Unresolved: CRW-T16 Fail (Bug CRW-62) and CRW-T19 Blocked (CRW-58 is blocked by CRW-22). Retest CRW-T16, CRW-T14 and CRW-T31 on the build with the fix, and run CRW-T15 for coverage. Call: hold, with each release condition named. The Debrief below has the full wording.</p></details>
           <details class="reveal"><summary>Debrief: what a strong answer looks like</summary><div>
             <p><b>Coverage finding.</b> Cycle 1's 93% (13 of 14) never tests AC3 (report time in home-base local time), AC4 (no personal data beyond first name in the SMS) or AC7 (end to end). Across both cycles, <b>AC4 has no executed evidence</b>: its only case, CRW-T15, is Not Executed in Cycle 2. Risk CRW-71 "Crew personal data in SMS notifications" is marked Mitigated, but no executed test supports that.</p>
             <p><b>Unresolved executions.</b> CRW-T16 (AC5, email) failed on 1.9.3 and again on its retest on 1.9.4; it's linked to Bug CRW-62, which is High and still in Development. CRW-T19 (AC7, end to end) is Blocked because CRW-58 is blocked by CRW-22, still in eQE Testing. CRW-T15 is Not Executed.</p>
@@ -437,6 +533,8 @@
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
 
+      <a class="next-up" href="m5.html"><small>Next up · Module 5</small><b>Connect Jira to Git and verify traceability</b><span>The plan, the metric and the tests are checked, but a code change has no Jira link. Next, trace branches, commits and pull requests to the right work item.</span></a>
+
       <nav class="module-nav" aria-label="Module navigation">
         <a class="prev" href="m3.html"><small>Previous</small><b>M3 · Reconcile eazyBI and Jira metrics</b></a>
         <a class="next" href="m5.html"><small>Next</small><b>M5 · Connect Jira to Git</b></a>
@@ -447,9 +545,9 @@
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=2"></script>
-<script src="assets/js/widgets.js?v=2"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/widgets.js?v=3"></script>
 <script>
 (function () {
   "use strict";

@@ -1,0 +1,1726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Jira Planning Analytics and Connected Work · Crew Academy 301</title>
+<meta name="description" content="Instructor slide deck for Crew Academy 301 Advanced. Use the arrow keys; press G for all slides, N for speaker notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck/deck.css?v=2">
+<link rel="icon" href="assets/img/favicon.svg">
+</head>
+<body>
+<main class="deck" data-brand="Crew Academy 301" data-home="index.html">
+
+  <!-- ================= OPENING ================= -->
+
+  <section class="slide cover" data-nofoot data-section="Welcome aboard">
+    <div class="cover-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0033a0"/><path fill="#ffb81c" d="M50 28.5 36 26 27 12h-4l4.5 14.5L17 25l-4-5h-3l2.5 9-2.5 9h3l4-5 10.5-1.5L23 46h4l9-14 14-2.5c2-.4 2-2.6 0-3z" transform="rotate(-8 32 32)"/></svg>CREW ACADEMY 301</div>
+    <div class="plane-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path fill="#ffb81c" d="M50 28.5 36 26 27 12h-4l4.5 14.5L17 25l-4-5h-3l2.5 9-2.5 9h3l4-5 10.5-1.5L23 46h4l9-14 14-2.5c2-.4 2-2.6 0-3z" transform="rotate(-18 32 32)"/></svg></div>
+    <h1>Jira Planning Analytics <span>and Connected Work</span></h1>
+    <p class="lede">Make release decisions when forecasts, reports and test results disagree.</p>
+    <div class="tags"><span>8 modules</span><span>6 hours</span><span>195 min hands-on</span><span>Your own lab seat</span></div>
+    <div class="runway" aria-hidden="true"></div>
+    <aside class="notes"><p>Welcome the room and introduce yourself. This is the advanced leg: everyone here already runs sprints and reads reports. Today we decide what those reports are allowed to prove. Ask: who has signed off a release in the last quarter on a number they couldn't fully explain?</p></aside>
+  </section>
+
+  <section class="slide" data-section="Pre-flight briefing">
+    <p class="kicker">Session 1 · 09:00 – 12:30</p>
+    <h2>Session 1: outcomes, forecast and evidence</h2>
+    <div class="body top">
+      <ol class="agenda">
+        <li><time>09:00</time><b>M1 · Trace portfolio work and outcomes</b><span>35 min</span></li>
+        <li><time>09:35</time><b>M2 · Compare Plans scenarios across teams</b><span>55 min</span></li>
+        <li class="brk"><time>10:30</time><b>Break</b><span>15 min</span></li>
+        <li><time>10:45</time><b>M3 · Reconcile eazyBI and Jira metrics</b><span>50 min</span></li>
+        <li class="brk"><time>11:35</time><b>Break</b><span>15 min</span></li>
+        <li><time>11:50</time><b>M4 · Evaluate release quality in Zephyr</b><span>40 min</span></li>
+        <li class="brk"><time>12:30</time><b>Close · save evidence for M1–M4</b><span>—</span></li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Session 1 connects outcomes to the forecast, then reconciles the delivery evidence. Each module is a short lesson, a demo on the reference space, a timed lab and a checkpoint. Clock times assume a 09:00 start; shift them for the cohort's time zones. Tell learners to save their evidence cards before 12:30.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Session 2 · 09:00 – 12:30</p>
+    <h2>Session 2: code, Claude and the decision</h2>
+    <div class="body top">
+      <ol class="agenda">
+        <li><time>09:00</time><b>M5 · Connect Jira to Git and verify traceability</b><span>45 min</span></li>
+        <li><time>09:45</time><b>M6 · Connect Claude through Atlassian MCP</b><span>40 min</span></li>
+        <li class="brk"><time>10:25</time><b>Break</b><span>15 min</span></li>
+        <li><time>10:40</time><b>M7 · Validate Claude queries</b><span>55 min</span></li>
+        <li class="brk"><time>11:35</time><b>Break</b><span>15 min</span></li>
+        <li><time>11:50</time><b>M8 · Make a release decision across tools</b><span>40 min</span></li>
+        <li class="brk"><time>12:30</time><b>Close · completion record submitted</b><span>—</span></li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Session 2 connects Jira to code and Claude, then verifies AI results and ends with the decision. Running it as one eight-hour day instead? Morning as Session 1, lunch 12:30–13:30, then M5 13:30, M6 14:15, break 14:55, M7 15:10, break 16:05, M8 16:20, close 17:00. Remind engineers that M5 assumes basic branch, commit and review skills.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">What you'll be able to do</p>
+    <h2>Six skills that end in one release decision</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>You will</th><th>On</th><th>Module</th></tr></thead>
+        <tbody>
+          <tr><td><b>Trace outcomes</b></td><td>CRW-1 down to CRW-5</td><td>M1</td></tr>
+          <tr><td><b>Compare scenarios</b></td><td>Swap Squad at 15 points</td><td>M2</td></tr>
+          <tr><td><b>Reconcile metrics</b></td><td>ALR q4.3: 19 versus 11</td><td>M3</td></tr>
+          <tr><td><b>Judge test evidence</b></td><td>Bug CRW-62</td><td>M4</td></tr>
+          <tr><td><b>Verify code links</b></td><td>CRW-25's commits</td><td>M5</td></tr>
+          <tr><td><b>Validate Claude via MCP</b></td><td>The query that omits Bugs</td><td>M6–7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>Read the six objectives quickly; they match the outline. Module 8 is where all six meet: a proceed, hold or clarify recommendation a peer can check. Ask each learner to name the one row closest to their day job, so you know where to slow down.</p></aside>
+  </section>
+
+  <section class="slide amber" data-title="The release review brief">
+    <p class="kicker">Sunday 22 November 2026</p>
+    <div class="body">
+      <div class="quote" data-initials="RM"><span class="who"><b>Release manager</b>Crew App 4.2 · 08:10</span>"4.2 is due 18 December. The release review wants proceed, hold or clarify, with evidence a peer can check in three minutes."</div>
+      <p class="lede">Every number has a definition, a scope and a source. Find all three.</p>
+    </div>
+    <aside class="notes"><p>Set the scene: Crew Scheduling is building Crew Self-Service 2027 (CRW-1). Swap Squad builds the swap flow, Alerts Squad sends the notifications. The release review is four days away. Ask the room: what would you need to see before you put your name under "proceed"?</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">The evidence disagrees</p>
+    <h2>Six claims, six questions to ask first</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>The claim</th><th>Ask first</th></tr></thead>
+        <tbody>
+          <tr><td><b>"CRW-5 is 100% done"</b></td><td>Did the outcome happen?</td></tr>
+          <tr><td><b>"The capacity bar is green"</b></td><td>What turned red elsewhere?</td></tr>
+          <tr><td><b>"Alerts Squad completed 19"</b></td><td>Why does eazyBI say 11?</td></tr>
+          <tr><td><b>"93% pass"</b></td><td>Which criteria never ran?</td></tr>
+          <tr><td><b>"The fix is merged"</b></td><td>Which key does it carry?</td></tr>
+          <tr><td><b>"Here's your query"</b></td><td>Which work type did it drop?</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>Each row is one module's investigation. Don't answer the questions yet; just plant them. Point out that none of these claims is a lie: each is true under some definition, which is exactly why they mislead. About two minutes on this slide.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Your training aircraft</p>
+    <h2>Read CRW, write only in your seat</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><b>CRW · reference</b><p>Read-only for everyone. Search and report; never edit.</p></div>
+        <div class="card" style="--c:var(--go)"><b>CRP · your seat</b><p>Label lab-NN, prefix LNN · . Your only writes.</p></div>
+        <div class="card" style="--c:var(--sky-400)"><b>Plans · Lab NN</b><p>Your own scenario. Discard; never Save.</p></div>
+        <div class="card" style="--c:var(--violet)"><b>Practice replicas</b><p>eazyBI, Zephyr and Git aren't installed. M3–M5 use replicas. Confluence (CWW) is live.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>CRW (Crew Scheduling, Training) is the live Jira Premium reference space shared by everyone: never create, edit, move, link, flag or comment there. Each learner or pair owns one CRP seat (01–20) and one plan scenario named Lab NN. Be honest about the replicas: eazyBI, Zephyr and the Git integration aren't installed and Confluence isn't on the site, so Modules 3–5 use in-page replicas built from the same CRW records. Confirm everyone has picked a seat in the course site's top bar.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">How every module works</p>
+    <h2>Every module flies the same five steps</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Learn</b>Short lessons on real CRW records</li>
+        <li class="frag"><b>Quick check</b>30-second questions as you go</li>
+        <li class="frag"><b>Demo</b>The instructor, on the reference space</li>
+        <li class="frag hl"><b>Lab</b>Timed, in your own seat or scenario</li>
+        <li class="frag"><b>Checkpoint</b>75% to pass; evidence card saved</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Press → to reveal each step. The quick checks aren't graded: a wrong pick explains the misconception and lets learners try again. Each lab ends in an evidence card, and the cards build up into the Module 8 decision. Miles in the pilot logbook are a bit of fun, not a grade.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">One habit for the whole course</p>
+    <h2>Tag every statement before you repeat it</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card" style="--c:var(--go)"><b>Observed</b><p>Seen in the source of record, with a link.</p></div>
+        <div class="card"><b>Observed in replica</b><p>Seen in a practice replica; say how it's confirmed.</p></div>
+        <div class="card" style="--c:var(--beacon)"><b>Assumption</b><p>A condition you rely on, stated openly.</p></div>
+        <div class="card" style="--c:var(--alert)"><b>Unverified claim</b><p>Said, not checked. Report it; don't decide on it.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>This is the course's thread. AI answers, dashboards and confident colleagues all start in the last pile until checked. Ask: which pile does "Claude says the sprint is fine" belong in? We'll use these four tags line by line in Module 8.</p></aside>
+  </section>
+
+  <!-- ================= MODULE 1 ================= -->
+
+  <section class="slide divider" id="m1" data-section="M1 · Portfolio and outcomes">
+    <div class="num" aria-hidden="true">M1</div>
+    <p class="kicker">Module 1 of 8 · Session 1 · 09:00</p>
+    <h2>Trace portfolio work and business outcomes</h2>
+    <p class="lede">Delivered is not the same as done. Decide whether CRW-5, with every child finished, has earned the Done column.</p>
+    <div class="chips"><span>35 min</span><span>15 min practice</span><span class="gold">Lab: Close the work or keep monitoring</span></div>
+    <div class="remember"><small>Remember one thing</small>An Epic earns Done with measured outcome evidence, not with finished child work.</div>
+    <aside class="notes"><p>Module 1 runs 35 minutes: about 10 minutes of teaching, a 10-minute demo and a 15-minute lab. The release review asks whether the evidence supports shipping; first we need to know what the work was for. Ask: when did you last see an Epic closed with its outcome actually measured?</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Crew Portfolio Workflow</p>
+    <h2>Portfolio stages are decisions, not progress bars</h2>
+    <div class="body">
+      <div class="flowline"><span class="done">New Idea</span><span class="done">Discovery</span><span class="done">Technical Analysis</span><span class="done">Prioritized</span><span class="done">Developing</span><span class="hl">Monitored</span><span class="gate">Done</span></div>
+      <div class="why"><b>The question changes</b><p>A delivery workflow asks "is it done?". The portfolio workflow asks "was it worth doing, and did it pay off?". Canceled is a decision too: CRW-9 records why.</p></div>
+    </div>
+    <aside class="notes"><p>Walk the stages for Initiatives and Epics: New Idea (worth discovery time?), Discovery (real and valuable?), Technical Analysis (can we build it?), Prioritized (funded and sequenced?), Developing (on track?), Monitored (did it pay off?), Done or Canceled. CRW-5 has reached Monitored; Done needs evidence. The outline calls the fourth stage "Ready/Prioritized"; the Crew template uses Prioritized, and the template owner decides naming in your own space.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Board 64 · Crew Portfolio</p>
+    <h2>One Epic in Monitored, nothing in Done</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/jira/software/c/projects/CRW/boards/64</span></div>
+          <div class="img"><img src="assets/img/crw-portfolio-board.jpg" alt="Crew Portfolio Kanban board: New Idea holds CRW-10 and CRW-11, Discovery CRW-2 and CRW-8, Technical Analysis CRW-7, Prioritized CRW-6, Developing CRW-1, CRW-3 and CRW-4, Monitored only CRW-5, and Done is empty; CRW-11, CRW-1 and CRW-3 carry the LeadershipRequest label"><b class="pin" style="left:83.5%;top:45%">1</b><b class="pin" style="left:93.5%;top:34%">2</b><b class="pin" style="left:67%;top:47%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>Monitored</b>: only CRW-5, released 30 Oct</li>
+          <li><b>Done</b>: empty, no outcome measured yet</li>
+          <li><b>LeadershipRequest</b>: the label behind the leadership view</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>When this board was first built, CRW-5 didn't appear at all: the Kanban default sub-filter fixVersion in unreleasedVersions() OR fixVersion is EMPTY hid anything in a released version. The sub-filter was cleared. Lesson: when a portfolio item is "missing", check the filter and sub-filter before you blame the data. The leadership view is project = CRW AND labels = LeadershipRequest, which returns 4: CRW-1, CRW-3, CRW-11 and Risk CRW-69.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Two estimates, two decisions</p>
+    <h2>Sizes fund the work; points commit the sprint</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><b>Portfolio Size · XS–XL</b><p>Early, by funders. Compares one Epic with another.</p></div>
+        <div class="card" style="--c:var(--sky-400)"><b>Story Points</b><p>Late, by the team. Summed against velocity.</p></div>
+      </div>
+      <div class="why warn"><b>Don't convert</b><p>CRW-5: size S, 21 points. A calibration point, not a rate.</p></div>
+    </div>
+    <aside class="notes"><p>Portfolio Size lives on Initiatives and Epics; Story Points live on team work. CRW-10 (XL) versus CRW-11 (S) is an intake decision, sized; Swap Squad's q4.5 commitment uses points against its 18.33 average. CRW-5's four Stories, CRW-12 to CRW-15, carried 5 + 3 + 5 + 8 = 21 points in SWP-2026.q4.1. Ask: what happens the day someone publishes "S = 20 points"? (Funding guesses become delivery promises.)</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Read it like an auditor</p>
+    <h2>CRW-5: delivered and released, not yet done</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/browse/CRW-5</span></div>
+          <div class="img"><img src="assets/img/crw-5-monitored-epic.jpg" alt="Epic CRW-5 Swap Request Status Tracking in Monitored: the description says the team is waiting for call-volume data, Expected Business Impact reads reduce where-is-my-swap calls by 30% within 6 weeks of release, Outcome Evidence is empty, Assignee is Unassigned, Portfolio Size S, and child work items show 100% Done"><b class="pin" style="left:68.6%;top:18%">1</b><b class="pin" style="left:14%;top:57.5%">2</b><b class="pin" style="left:83.6%;top:32%">3</b><b class="pin" style="left:57.8%;top:94%">4</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>Monitored</b>: released in Crew App 4.1</li>
+          <li><b>Outcome Evidence</b>: empty</li>
+          <li><b>Assignee</b>: nobody owns the measurement</li>
+          <li><b>100% Done</b>: a delivery fact, not an outcome</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Read the Expected Business Impact aloud: "Reduce 'where is my swap?' calls to scheduling by 30% within 6 weeks of release." Then point at each pin. Ask the room: close it? Take two answers before the next slide. The check query project = CRW AND issuetype = Epic AND status = Monitored AND "Outcome Evidence" is EMPTY returns exactly 1: CRW-5.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">The measurement window</p>
+    <h2>Read the dates, not just the fields</h2>
+    <div class="body">
+      <div class="stats">
+        <div><em>30 Oct</em><span>Crew App 4.1 released: the window opens</span></div>
+        <div><em>11 Dec</em><span>Six weeks later: the window closes</span></div>
+        <div style="--c:var(--alert)"><em>0</em><span>people named to collect the evidence</span></div>
+      </div>
+      <p class="lede">Today is 22 November: the window is open, and nobody owns the evidence.</p>
+    </div>
+    <aside class="notes"><p>Work the window out with the room: released 30 Oct, six weeks runs to 11 Dec, today sits just over three weeks in. The real gap is ownership: nothing in Jira says who measures, from what source, against what baseline. If nobody fixes that, CRW-5 is still in Monitored in February. About one minute.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Outcome Evidence</p>
+    <h2>Evidence has a baseline, a value and a source</h2>
+    <div class="body">
+      <div class="vs">
+        <div class="bad"><b>Not evidence</b><p>"All children are Done." "Crew App 4.1 shipped on time." "Schedulers say it feels quieter."</p></div>
+        <div class="good"><b>Evidence</b><p>Swap-status calls before and after 30 Oct, the change against the 30% target, the source extract, who measured it and when.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Delivery facts and anecdotes are starting points, not outcomes. An Epic can close as Done after missing its target, as long as the result and the follow-up decision are recorded. Closing without measuring is the failure; missing a target and saying so is learning. CRW-9 shows evidence applies to stopping work too: its Outcome Evidence explains it was superseded.</p></aside>
+  </section>
+
+  <section class="slide poll-slide">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">CRW-5's window has closed. Which Outcome Evidence entry justifies moving it to Done?</p>
+        <ol>
+          <li>Calls down 35% since release, beating the 30% target, signed off by the sponsor.</li>
+          <li>All four Stories Done, Crew App 4.1 shipped on time, and no open Bugs remain.</li>
+          <li data-right>Calls down 22% vs six weeks before release; log extract linked; PO, 14 Dec.</li>
+        </ol>
+        <p class="poll-why"><b>C.</b> Baseline, value, source, who and when. It missed the 30% target, and that's fine: Done means measured and recorded.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Give the room 30 seconds. A tempts people because it beats the target, but it has no baseline period or source: a sponsor's signature isn't a measurement. B is all delivery facts. Ask anyone who picked A what they'd need to check before trusting 35%.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Risk treatment</p>
+    <h2>Each ROAM value is a claim that needs evidence</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Treatment</th><th>Record</th><th>Evidence it needs</th></tr></thead>
+        <tbody>
+          <tr><td><b>Resolved</b></td><td>CRW-72</td><td>What closed it, and when</td></tr>
+          <tr><td><b>Owned</b></td><td>CRW-69</td><td>Owner, plan, review date</td></tr>
+          <tr><td><b>Accepted</b></td><td>CRW-70</td><td>Who accepted, why, what reopens it</td></tr>
+          <tr><td><b>Mitigated</b></td><td>CRW-71</td><td>Proof it works: an executed test</td></tr>
+          <tr class="hl"><td><b>Not a risk</b></td><td>CRW-46 Impediment</td><td>Escalation and needed-by date</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>CRW-72 is the nightly roster sync (Done), CRW-69 the vendor rate limits (relates to spike CRW-44), CRW-70 the union review, CRW-71 crew personal data in SMS. A Risk might hurt the outcome; an Impediment is blocking work right now. CRW-46 "Rules vendor sandbox credentials not issued" is Highest, flagged, labelled escalated, went to Vendor Management on 18 Nov and is needed by 25 Nov; it blocks CRW-25. That's a complete escalation record. Flag CRW-71 for later: in Module 4 we check whether any test proves that mitigation.</p></aside>
+  </section>
+
+  <section class="slide poll-slide">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">Your team is blocked by a vendor. Which Impediment record lets the receiver act without asking you?</p>
+        <ol>
+          <li>Highest priority, flagged, labelled escalated, assigned to the Scrum Master.</li>
+          <li data-right>Blocks CRW-25; escalated to Vendor Management 18 Nov; needed by 25 Nov.</li>
+          <li>Logged as a Risk, treatment Owned, for review at the next retrospective.</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> What's blocked, who it went to, when, and the date the plan breaks. That's CRW-46. A flag and a priority don't say what to do by when.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>A looks urgent, which is why people pick it, but urgency isn't instruction. C parks a live blocker in the risk register, the exact mix-up the lesson warns about. Ask: what would Vendor Management need to see to act today?</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Instructor demo · 10 min</p>
+    <h2>Follow the benefit from CRW-1 down to CRW-5</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Board 64</b>Walk the stages; Done is empty</li>
+        <li class="frag"><b>CRW-1</b>Impact, XL, PPM-2027-014, 16% Done</li>
+        <li class="frag"><b>Two queries</b>Six Epics in the tree, direct children only</li>
+        <li class="frag hl"><b>CRW-5</b>"Close it?" Work out the window</li>
+        <li class="frag"><b>CRW-46 and a label</b>Escalation and the leadership view</li>
+      </ol>
+    </div>
+    <aside class="notes">
+      <ol>
+        <li>Open the Crew Portfolio board (64). Walk the columns and say the decision each stage records. Done is empty; Monitored holds only CRW-5.</li>
+        <li>Open CRW-1. Read the Expected Business Impact: 40% fewer scheduler-handled swap requests, turnaround from 2 days to under 2 hours by Q2 2027. Show the Lean Canvas link, PPM-2027-014, Portfolio Size XL and the 16% Done bar.</li>
+        <li>Run issue in portfolioChildIssuesOf("CRW-1") AND issuetype = Epic (6: CRW-3, 4, 5, 6, 9, 11), then parent = CRW-1. CRW-9 is Canceled, so "left to deliver" needs a status clause.</li>
+        <li>Open CRW-5: Outcome Evidence empty, children 100% Done, Assignee Unassigned. Ask "Close it?", then work out 30 Oct → 11 Dec. Contrast with CRW-9, Canceled with its reason recorded.</li>
+        <li>Open CRW-46 (flag, escalated label, needed by 25 Nov) and its link to CRW-25. Run project = CRW AND labels = LeadershipRequest (4). On an instructor practice item in CRP, add LeadershipRequest, show that a filter without the project clause picks it up, then remove the label.</li>
+      </ol>
+    </aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Lab · 15 min · CRW read-only</p>
+    <h2>Close the work or keep monitoring</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue"><li>Inspect CRW-5: checks return 1 and 4</li><li>Place today in the window</li><li>List the missing evidence</li><li>Name owner, risk, escalation</li><li>Explain S versus 21 points</li></ol>
+        <div class="why go"><b>Done looks like</b><p>A justified stage, the missing evidence, an owner, a risk treatment and a sizing note.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>The two checks are the Monitored-without-evidence query (1) and parent = CRW-5 AND statusCategory = Done (4). The stage-gate inspector on the module page helps with step 2. The only write allowed is an optional comment on the learner's own seat epic, starting LNN · M1 decision on CRW-5. Watch CRW with project = CRW AND updated >= -1h.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Module 1 · Key takeaways</p>
+    <h2>Delivered isn't done</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>A portfolio status records a decision; each move needs evidence.</li>
+        <li>Done needs Outcome Evidence: a baseline, a value and a source.</li>
+        <li>Sizes fund and sequence; points commit sprints. Never convert.</li>
+        <li>Each ROAM value needs evidence; an Impediment needs an escalation.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Read the four lines, then send learners to the module recap and the checkpoint (75% to pass). Strong lab answers keep CRW-5 in Monitored, name a measurement owner with a review date after 11 Dec, and raise a Risk if the call-volume source is in doubt. Hand over to Module 2 at 09:35.</p></aside>
+  </section>
+
+  <!-- ================= MODULE 2 ================= -->
+
+  <section class="slide divider" id="m2" data-section="M2 · Plans scenarios">
+    <div class="num" aria-hidden="true">M2</div>
+    <p class="kicker">Module 2 of 8 · Session 1 · 09:35</p>
+    <h2>Compare Plans scenarios across teams</h2>
+    <p class="lede">Swap Squad just lost a quarter of its capacity. Find the option that keeps the forecast honest, not the one that merely turns a bar green.</p>
+    <div class="chips"><span>55 min</span><span>30 min practice</span><span class="gold">Lab: Choose a realistic release forecast</span></div>
+    <div class="remember"><small>Remember one thing</small>Before you call a plan fixed, check what turned red somewhere else.</div>
+    <aside class="notes"><p>The longest Session 1 module: about 10 minutes of teaching, a 15-minute demo and a 30-minute lab. The situation: two Swap Squad people are out for most of SWP-2026.q4.5 (7–18 Dec), so capacity drops from 20 to 15. Ask: who here has fixed a capacity problem by moving the obvious story?</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Crew Self-Service 2027</p>
+    <h2>Every forecast number traces back to a setting</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Setting</th><th>Here</th><th>So</th></tr></thead>
+        <tbody>
+          <tr><td><b>Sources</b></td><td>Boards 60, 62, CRW</td><td>Not in a source, not in the plan</td></tr>
+          <tr><td><b>Estimation</b></td><td>Story points</td><td>Unestimated work adds zero</td></tr>
+          <tr><td><b>Dates</b></td><td>Sprint dates</td><td>Move the sprint, move the date</td></tr>
+          <tr><td><b>Teams</b></td><td>Swap 20, Alerts 18</td><td>Capacity is an input</td></tr>
+          <tr><td><b>Scenarios</b></td><td>On</td><td>Compare without touching Jira</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>Before trusting a forecast, know what it's made of. Hierarchy is Initiative → Epic → Story, so CRW-1 and its Epics roll up the stories' schedule. Target start and end drive Initiative and Epic dates; stories follow their sprint. Team setup was itself a draft change when the plan was configured (iteration length, velocity, issue source).</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Baseline · SWP-2026.q4.5</p>
+    <h2>18/20 is not the whole story</h2>
+    <div class="body">
+      <div class="stats">
+        <div><em>18/20</em><span>points allocated in the Baseline</span></div>
+        <div style="--c:var(--alert)"><em>2</em><span>items with no estimate: CRW-33 and High Bug CRW-34</span></div>
+        <div style="--c:var(--sky-300)"><em>18.33</em><span>Swap Squad's average completed velocity</span></div>
+      </div>
+      <div class="why"><b>Why it matters</b><p>Bars sum Story Points: 18 plus two unknowns, one urgent.</p></div>
+    </div>
+    <aside class="notes"><p>The 18 points are CRW-30 (8, Crew App 4.3), CRW-31 (5, 4.2, blocks CRW-73) and CRW-32 (5, 4.2). CRW-33 and CRW-34 add nothing to the bar; CRW-34 is a High Bug on Crew App 4.2. Alerts Squad's ALR-2026.q4.5 is 11/18. A forecast that doesn't mention the unknowns is overconfident before anything changes.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Demo scenario · the capacity cut</p>
+    <h2>Cut capacity to 15 and the bar turns red</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/jira/plans/1/scenarios/3/timeline</span></div>
+          <div class="img"><img src="assets/img/crew-plan-capacity-overload.jpg" alt="Plans timeline in the DEMO capacity cut scenario: the SWP-2026.q4.5 sprint bar is red, the sprint panel shows Sprint capacity 15 and 18 / 15 points allocated, 120%, and the header shows Unsaved changes 1"><b class="pin" style="left:66%;top:72%">1</b><b class="pin" style="left:74%;top:93%">2</b><b class="pin" style="left:92%;top:13.7%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>SWP-2026.q4.5</b>: the bar turns red</li>
+          <li><b>18 / 15 points</b> allocated, 120%</li>
+          <li><b>Unsaved changes 1</b>: the cut is a draft change</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>This is the scenario "DEMO capacity cut (SWP 15)", never saved. The capacity field is editable right in the sprint panel. Point out that the capacity edit is already counted as an unsaved change: Plans treats it like any work-item move. This red bar is the warning everyone reacts to, and the easiest one to fix badly.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">The obvious fix: move CRW-31</p>
+    <h2>Fit the sprint, break the handoff: −25d</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/jira/plans/1/scenarios/3/dependencies</span></div>
+          <div class="img"><img src="assets/img/crew-plan-dependencies.jpg" alt="Plans Dependencies view: CRW-3 blocks CRW-4 at minus 2 months; CRW-22 blocks CRW-58 at minus 13 days with both scheduled 22 Nov to 4 Dec; CRW-31 blocks CRW-73 at minus 25 days, with CRW-31 now 21 Dec 2026 to 1 Jan 2027 and CRW-73 7 to 18 Dec"><b class="pin" style="left:5.5%;top:88%">1</b><b class="pin" style="left:31.4%;top:83.4%">2</b><b class="pin" style="left:31.4%;top:61.7%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>CRW-31</b> now runs 21 Dec – 1 Jan: q4.5 fits at 13/15, the 4.2 marker turns red</li>
+          <li><b>−25d</b>: CRW-73 lands before the rule it needs</li>
+          <li><b>−13d</b>: CRW-22 → CRW-58, already in the Baseline</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Moving CRW-31 to SWP-2026.q4.6 drops q4.5 to 13/15, but CRW-31 is on Crew App 4.2 (18 Dec) and q4.6 starts on 21 Dec, so the release marker turns red. A negative lag means the blocked item is scheduled before its blocker finishes: Alerts Squad would build the deadline alert 25 days before the rule exists. CRW-22 → CRW-58 shares a sprint window and the plan setting for same-iteration dependencies is off, so Plans flags it even in the Baseline.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Compare, then recommend</p>
+    <h2>Every option has a cost</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card" style="--c:var(--alert)"><b>A · Shift scope</b><p>Move CRW-31: fits, but 4.2 turns red.</p></div>
+        <div class="card" style="--c:var(--sky-400)"><b>B · Change the handoff</b><p>Also move CRW-73. Alerts Squad must agree.</p></div>
+        <div class="card" style="--c:var(--violet)"><b>C · Hold scope</b><p>120% plus two unknowns. Slippage chooses.</p></div>
+        <div class="card" style="--c:var(--go)"><b>D · Your own</b><p>Not all of q4.5 is on 4.2.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>A is verified on the site. B moves CRW-73 to ALR-2026.q4.6: the dependency order improves, but Alerts Squad pays, the alert ships later, and CRW-31 still misses 4.2 unless the Product Owner retargets it. C keeps 4.2 green on paper only: at about 15 points landing, at least 3 slip by accident. Sprint loads are arithmetic; markers and lags must be observed in a scenario.</p></aside>
+  </section>
+
+  <section class="slide poll-slide">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">Your partner wants Swap Squad within 15 points without touching the Crew App 4.2 scope. Which move works?</p>
+        <ol>
+          <li>Move CRW-32 (5 points, Crew App 4.2) to SWP-2026.q4.6.</li>
+          <li>Move CRW-34 (High Bug, no estimate) to SWP-2026.q4.6.</li>
+          <li data-right>Move CRW-30 (8 points, Crew App 4.3) to SWP-2026.q4.6.</li>
+          <li>Move CRW-73 (3 points, Alerts Squad) to ALR-2026.q4.6.</li>
+        </ol>
+        <p class="poll-why"><b>C.</b> CRW-30 is on Crew App 4.3, due 26 Feb, so q4.5 drops to 10/15 and every 4.2 item stays. It's arithmetic: confirm the marker and lags in your scenario.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>A fits but drops a 4.2 item. B changes no points at all, because unestimated work adds zero. D is the other team's sprint. The cost of C is real: the sprint goal loses the supervisor queue, Epic CRW-6 has less slack before 4.3, and q4.6 grows to 11 points over the holidays.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Review changes</p>
+    <h2>Read the draft list, then discard. Never Save.</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/jira/plans/1/scenarios/3/dependencies</span></div>
+          <div class="img"><img src="assets/img/crew-plan-review-changes.jpg" alt="Unsaved changes dialog with two rows: CRW-31 Sprint from SWP-2026.q4.5 to SWP-2026.q4.6, and SWP-2026.q4.5 Sprint velocity for Swap Squad from 20 points to 15 points; buttons Discard selected changes and Save changes"><b class="pin" style="left:24.7%;top:37.9%">1</b><b class="pin" style="left:70.5%;top:42%">2</b><b class="pin" style="left:77.7%;top:71.4%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>CRW-31</b>: Sprint q4.5 → q4.6</li>
+          <li><b>Sprint velocity</b> 20 → 15: capacity is a draft too</li>
+          <li><b>Discard selected changes</b>, every time</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Twenty people share one plan. Each learner or pair works only in a scenario named Lab NN, copied from Baseline. Save would write the selected rows to the read-only CRW space for everyone, and the course's verified answers would stop being true. In a team's own plan, the plan owner saves only the agreed rows; here nobody saves, and the instructor deletes lab scenarios after class.</p></aside>
+  </section>
+
+  <section class="slide poll-slide">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">A partner presses Save changes in your Lab scenario by mistake. What happens?</p>
+        <ol>
+          <li>Nothing reaches Jira, because Lab scenarios are private copies of the plan.</li>
+          <li>Only the capacity change is saved, since work-item moves need approval first.</li>
+          <li data-right>The selected rows write to CRW: sprints and items change for everyone.</li>
+        </ol>
+        <p class="poll-why"><b>C.</b> Save writes the selected rows to Jira. The plan's sources are the shared CRW space, so boards, sprints and reports change for everyone. That's why you only discard.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>A is the dangerous misconception: a scenario is private until saved, not after. B is backwards: capacity edits and item moves sit side by side in the same list. If this ever happens in class, tell the instructor at once; the room-watching query project = CRW AND updated >= -1h shows it.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Instructor demo · 15 min</p>
+    <h2>Cut capacity, try the obvious fix, then discard</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Baseline</b>18/20, two items unestimated</li>
+        <li class="frag"><b>DEMO scenario</b>Capacity 15: 18/15, 120%</li>
+        <li class="frag hl"><b>Move CRW-31</b>13/15, 4.2 red, −25d</li>
+        <li class="frag"><b>Program board</b>Alerts Squad 18/18, then 11/18</li>
+        <li class="frag"><b>Review changes</b>Two rows, then Discard</li>
+      </ol>
+    </div>
+    <aside class="notes">
+      <ol>
+        <li>Open Crew Self-Service 2027 in Baseline. Show Sources, Teams (Swap Squad 20, Alerts Squad 18), Capacity view, Group: Team. Hover SWP-2026.q4.5: 18/20. Point at CRW-33 and CRW-34 with no estimate.</li>
+        <li>Switch to "DEMO capacity cut (SWP 15)" (in a fresh rehearsal, copy Baseline first and say so). Set Sprint capacity to 15: "18 / 15 points allocated, 120%", "Unsaved changes 1".</li>
+        <li>Open Dependencies: CRW-22 blocks CRW-58 (−13d) before anything moves. Move CRW-31 to SWP-2026.q4.6: q4.5 13/15, the Crew App 4.2 marker turns red, CRW-31 blocks CRW-73 (−25d).</li>
+        <li>Open the Program board "Holiday PI": Alerts Squad 18/18 and 11/18. Ask what we'd have to ask Alerts Squad to accept. Move CRW-73 to ALR-2026.q4.6, read the result, move it back.</li>
+        <li>Open Review changes, read both rows aloud (CRW-31 Sprint q4.5 → q4.6; Sprint velocity 20 → 15), select all, Discard selected changes. Show the counter is gone. Never Save.</li>
+      </ol>
+    </aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Lab · 30 min · your scenario Lab NN</p>
+    <h2>Choose a realistic release forecast</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue"><li>Copy Baseline into Lab NN</li><li>Set q4.5 capacity to 15</li><li>Build Option A and one more</li><li>Record loads, lags, the 4.2 marker</li><li>Recommend, then discard all</li></ol>
+        <div class="why go"><b>Done looks like</b><p>Two options compared, a recommendation with assumptions, and every change discarded.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Pairs create one scenario between them; check the name in the header before any change. Between options, discard only the CRW-31 row so the capacity cut stays. Assumptions worth naming: capacity 15 is accurate, CRW-34 fits once estimated, CRW-25 (5 points, blocked by CRW-46) may carry over into q4.5. Fallback if someone can't create a scenario: pair up, or follow the DEMO scenario with the page's comparer.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Module 2 · Key takeaways</p>
+    <h2>Green bars can hide red markers</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Every forecast traces to a setting; unestimated work adds zero.</li>
+        <li>Fixing one sprint can turn a marker or a dependency red.</li>
+        <li>Check the receiving team's load and get its agreement.</li>
+        <li>Review, then discard. Never save the shared plan.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Strong recommendations name the option, the observed numbers, the assumptions and who must agree: the Product Owner for release scope, Alerts Squad for any handoff. Then the checkpoint. Break at 10:30 for 15 minutes.</p></aside>
+  </section>
+
+  <!-- ================= MODULE 3 ================= -->
+
+  <section class="slide divider" id="m3" data-section="M3 · Reconcile metrics">
+    <div class="num" aria-hidden="true">M3</div>
+    <p class="kicker">Module 3 of 8 · Session 1 · 10:45</p>
+    <h2>Reconcile eazyBI and Jira delivery metrics</h2>
+    <p class="lede">The board says Alerts Squad completed 19 points in ALR-2026.q4.3. The report says 11. Find out why before either number reaches a decision.</p>
+    <div class="chips"><span>50 min</span><span>25 min practice</span><span class="gold">Lab: Reconcile two conflicting totals</span></div>
+    <div class="remember"><small>Remember one thing</small>Don't quote a number until you can say which statuses count, at what moment, for which team, from which import.</div>
+    <aside class="notes"><p>About 15 minutes of teaching, a 10-minute demo and a 25-minute lab. eazyBI isn't installed on the training site, so its side runs in the Module 3 practice replica; the Sprint Report, Velocity and history JQL are live. Ask: who has seen two dashboards disagree in a steering meeting?</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">ALR-2026.q4.3 · one sprint</p>
+    <h2>Two tools, two totals, both counted correctly</h2>
+    <div class="body">
+      <div class="stats">
+        <div><em>19</em><span>Jira Sprint Report and Velocity, board 62</span></div>
+        <div style="--c:var(--sky-300)"><em>11</em><span>sample eazyBI measure "Sprint story points completed"</span></div>
+        <div style="--c:var(--alert)"><em>8</em><span>points between them: two work items</span></div>
+      </div>
+      <div class="why"><b>Don't average, don't pick the bigger one</b><p>Each number answers its own question. Define both first.</p></div>
+    </div>
+    <aside class="notes"><p>Nobody typed a wrong number. The board counts its rightmost column; the sample measure counts the Done status category at close. A release decision will quote one of them as "what Alerts Squad delivered". If you can't say which statuses count, at which moment, for which team and from which data load, record the number as unverified.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Board 62 · Sprint Report</p>
+    <h2>The Sprint Report shows status at sprint close</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/boards/62/reports/sprint-retrospective?sprint=50</span></div>
+          <div class="img"><img src="assets/img/crw-sprint-report-alr-q4-3.jpg" alt="Sprint Report for ALR - Sprint Execution, completed issues: CRW-53 Done 3, CRW-54 Ready for Release 5, CRW-55 Ready for Release 3, CRW-56 Done 3, CRW-57 Done 5, Story Points total 19"><b class="pin" style="left:27.3%;top:11%">1</b><b class="pin" style="left:76%;top:78.2%">2</b><b class="pin" style="left:93%;top:66.5%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>ALR - Sprint Execution</b>: board 62, sprint 50</li>
+          <li><b>CRW-54, CRW-55</b>: Ready for Release, not Done</li>
+          <li><b>19 points</b> counted as completed</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Five items under Completed Issues, 19 points. Read the Status column: two items were in Ready for Release when the sprint closed. Open CRW-55 today and it's Done; the report isn't stale, it froze status at close. Closed sprints were replayed when the site was built, so burndowns look squashed; the tables are valid.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Board column mapping</p>
+    <h2>Same workflow, a different Done column</h2>
+    <div class="body">
+      <p class="small">ALR · board 62</p>
+      <div class="flowline"><span>Ready</span><span>Development</span><span>eQE Testing</span><span>PO Review</span><span class="hl">Done = Ready for Release + Done</span></div>
+      <p class="small">SWP · board 60</p>
+      <div class="flowline"><span>Ready</span><span>Development</span><span>eQE Testing</span><span>PO Review</span><span>Ready for Release</span><span class="hl">Done</span></div>
+      <div class="why"><b>A Golden Template question</b><p>Ready for Release: delivered or done? The template owner decides.</p></div>
+    </div>
+    <aside class="notes"><p>Both boards also have a Ready for eQE column, left out here for space. Velocity and the Sprint Report count whatever sat in the rightmost column at close, so ALR counts Ready for Release and SWP doesn't. SWP's numbers are the same under either rule (21, 18, 16; average 18.33), which means a chart of SWP velocity beside ALR velocity compares two definitions.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Three completion definitions</p>
+    <h2>Pick the definition by the question you're asking</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><b>A · Board completion</b><p>Rightmost column at close: 19.</p></div>
+        <div class="card" style="--c:var(--go)"><b>B · Done at close</b><p>Done category at close: 11.</p></div>
+        <div class="card" style="--c:var(--beacon)"><b>C · Done now</b><p>Done category at the last import: 11 or 14.</p></div>
+      </div>
+      <p class="small">eazyBI isn't installed here: B and C run in the Module 3 practice replica.</p>
+    </div>
+    <aside class="notes"><p>A suits a team's own planning, B suits cross-team comparison, C answers "how much has reached Done by today". C changes with every import, so write the import time next to it. Ask: which definition should leadership use to put both squads on one chart? (B.)</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Align before you compare</p>
+    <h2>Filter by team id, never by team name</h2>
+    <div class="body">
+      <pre class="code"><span class="cap">JQL · valid, no error, matches nothing</span><span class="kw">project</span> = CRW <span class="kw">AND</span> Team = <span class="str">"Swap Squad"</span></pre>
+      <pre class="code"><span class="cap">JQL · Alerts Squad's q4.3 work, by team id</span><span class="kw">project</span> = CRW <span class="kw">AND</span> Team = b5cf2b12-d7a8-49e4-bf33-0da3acadf620 <span class="kw">AND</span> sprint = <span class="str">"ALR-2026.q4.3"</span></pre>
+      <div class="why"><b>Also align</b><p>Same sprint, imported fields and import time.</p></div>
+    </div>
+    <aside class="notes"><p>While the CRW board filters used the team name, the boards and their Sprint Reports were silently empty. In eazyBI the same trap looks different: if the Team field wasn't imported, a Team-filtered report is empty or lumps all teams together. Four checks before you blame a definition: team, sprint, filter and estimate field, import time.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Trace the gap to the item</p>
+    <h2>The 8-point gap is CRW-54 and CRW-55</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Key</th><th>Points</th><th>At close</th><th>Today</th><th>A</th><th>B</th></tr></thead>
+        <tbody>
+          <tr><td>CRW-53</td><td>3</td><td>Done</td><td>Done</td><td>✓</td><td>✓</td></tr>
+          <tr class="hl"><td><b>CRW-54</b></td><td>5</td><td>Ready for Release</td><td>Ready for Release</td><td>✓</td><td>✗</td></tr>
+          <tr class="hl"><td><b>CRW-55</b></td><td>3</td><td>Ready for Release</td><td>Done</td><td>✓</td><td>✗</td></tr>
+          <tr><td>CRW-56</td><td>3</td><td>Done</td><td>Done</td><td>✓</td><td>✓</td></tr>
+          <tr><td>CRW-57</td><td>5</td><td>Done</td><td>Done</td><td>✓</td><td>✓</td></tr>
+          <tr><td><b>Total</b></td><td><b>19</b></td><td></td><td></td><td><b>19</b></td><td><b>11</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>Three tools trace it: drill through the eazyBI cell, compare its keys with the Sprint Report, then prove status with history. project = CRW AND sprint = "ALR-2026.q4.3" AND status WAS "Ready for Release" returns exactly the two gap keys. Explaining the gap isn't choosing a definition: name the owner who decides which number the review uses.</p></aside>
+  </section>
+
+  <section class="slide poll-slide">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">Suppose ALR's board kept Ready for Release in its own column when q4.3 closed. What would the Sprint Report show?</p>
+        <ol>
+          <li>19 points, because the Sprint Report counts workflow statuses, not board columns.</li>
+          <li data-right>11 points, because CRW-54 and CRW-55 weren't in the rightmost column.</li>
+          <li>14 points, because CRW-55 is Done today and now counts for the sprint.</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> Only CRW-53, CRW-56 and CRW-57 would sit in the rightmost column: 3 + 3 + 5 = 11. The mapping was the only difference.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>A is the most common misconception: people assume reports read statuses. C mixes in current state, which the Sprint Report never uses. This question proves to the room that definitions A and B differ only because of the column mapping.</p></aside>
+  </section>
+
+  <section class="slide poll-slide">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">Today, what does <code>sprint = "ALR-2026.q4.3" AND statusCategory = Done</code> return in CRW?</p>
+        <ol>
+          <li>Three items, 11 points, since it applies the sample eazyBI rule.</li>
+          <li>Five items, 19 points, exactly what sat in the board's Done column at close.</li>
+          <li data-right>Four items, 14 points: it reads today's status, not status at close.</li>
+        </ol>
+        <p class="poll-why"><b>C.</b> CRW-53, CRW-55, CRW-56 and CRW-57 are Done today: 14. A third number, which is why current-state JQL can't settle 19 against 11.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Run it live if the room wants proof: project = CRW AND sprint = "ALR-2026.q4.3" AND statusCategory = Done ORDER BY key ASC. A forgets that CRW-55 moved after the sprint; B forgets that CRW-54 still isn't Done. Current-state JQL answers "now", never "at close".</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Instructor demo · 10 min</p>
+    <h2>Drill from 19 to 11, then name the owner</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Sprint Report</b>Five items, 19 points</li>
+        <li class="frag"><b>Board 62 vs 60</b>The Done column mapping</li>
+        <li class="frag hl"><b>Replica · B</b>11; drill to CRW-53, 56, 57</li>
+        <li class="frag"><b>History</b>CRW-55 Done later, CRW-54 not</li>
+        <li class="frag"><b>Replica · C</b>11 or 14, by import</li>
+      </ol>
+      <p class="small">eazyBI steps use the practice replica.</p>
+    </div>
+    <aside class="notes">
+      <ol>
+        <li>Open the ALR-2026.q4.3 Sprint Report (board 62, sprint 50). Read out Completed Issues: five items, 19 points. Point at the two READY FOR RELEASE statuses.</li>
+        <li>Open board 62 and show its Done column holds Ready for Release and Done; compare board 60, where Ready for Release has its own column.</li>
+        <li>In the replica: Team = Alerts Squad, rows Sprint, measure Sprint story points completed, definition B. Read out 11. Drill through: CRW-53, CRW-56, CRW-57. Ask which two keys are missing.</li>
+        <li>Open CRW-55 History (Ready for Release at close, Done later), then CRW-54 (still Ready for Release).</li>
+        <li>Switch to definition C and toggle the import: 11 earlier, 14 latest. Save a report copy with the definition and import time in its description, and name the owner who decides the review's definition.</li>
+      </ol>
+    </aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Lab · 25 min · replica + your seat</p>
+    <h2>Reconcile two conflicting totals</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue"><li>Align team, sprint, fields, import</li><li>Drill through A and B</li><li>Prove status with history</li><li>Save a copy with its definition</li><li>Name who decides</li></ol>
+        <div class="why go"><b>Done looks like</b><p>Both totals, the reason, the two gap keys with their status, a saved definition and an owner.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>CRW stays read-only. Learners create a report copy in the replica and, optionally, a private filter named LNN · ALR q4.3 reconciliation. The owner answer: the template owner with Alerts Squad's product owner decides whether Ready for Release counts as done; until then the review quotes both numbers with definitions. Note for Module 4: CRW-54 is still not released.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Module 3 · Key takeaways</p>
+    <h2>Define it before you quote it</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Two tools can both be right: each number answers its own question.</li>
+        <li>The board's column mapping decides what Velocity counts.</li>
+        <li>Align team (by id), sprint, fields and import time first.</li>
+        <li>Explain the gap with keys and history; an owner picks the definition.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>A note fit for a release decision reads like: "11 pts: Done category at close; Alerts Squad; ALR-2026.q4.3 (board 62); latest import. Board completion: 19." Run the checkpoint, then break at 11:35.</p></aside>
+  </section>
+
+  <!-- ================= MODULE 4 ================= -->
+
+  <section class="slide divider" id="m4" data-section="M4 · Release quality">
+    <div class="num" aria-hidden="true">M4</div>
+    <p class="kicker">Module 4 of 8 · Session 1 · 11:50</p>
+    <h2>Evaluate release quality in Zephyr</h2>
+    <p class="lede">A 93% pass rate sounds like a release. Then you ask which acceptance criteria those passes actually prove.</p>
+    <div class="chips"><span>40 min</span><span>20 min practice</span><span class="gold">Lab: Find the risk behind the pass rate</span></div>
+    <div class="remember"><small>Remember one thing</small>Ask which acceptance criteria the passes prove before you quote a pass rate.</div>
+    <aside class="notes"><p>About 12 minutes of teaching, an 8-minute demo and a 20-minute lab. Zephyr isn't installed on the training site: cycles, cases and executions run in the Module 4 practice replica, while Bug CRW-62, CRW-58, CRW-22, CRW-29 and Risk CRW-71 are live in Jira. Ask: what's the highest pass rate you've seen on a release that still went wrong?</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Four layers of test evidence</p>
+    <h2>Coverage is a mapping, not a percentage</h2>
+    <div class="body">
+      <div class="flowline"><span>Requirement · Story and AC</span><span>Test case</span><span>Test cycle</span><span class="hl">Execution</span></div>
+      <div class="why"><b>Pass rate versus coverage</b><p>A pass rate counts passes inside one cycle. Coverage asks, per criterion: is there a case, is it in this release's cycle, and what's its latest result?</p></div>
+    </div>
+    <aside class="notes"><p>Zephyr organizes evidence in four layers and you need all four. A regression cycle can score 93% and never touch the criteria that matter; a cycle built from the release's acceptance criteria usually looks worse because it includes the hard cases. Name cycles after what they prove: "Release readiness · swap-approved path · build 1.9.4".</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Practice replica · swap-approved path</p>
+    <h2>93% that never touches three criteria</h2>
+    <div class="body">
+      <div class="stats">
+        <div style="--c:var(--go)"><em>93%</em><span>Cycle 1 regression: 13 of 14 passed</span></div>
+        <div style="--c:var(--alert)"><em>3</em><span>criteria with no test in Cycle 1: AC3, AC4, AC7</span></div>
+        <div style="--c:var(--beacon)"><em>4 of 7</em><span>Cycle 2, built from all seven criteria</span></div>
+      </div>
+      <p class="small">Practice replica: Zephyr isn't installed on the training site.</p>
+    </div>
+    <aside class="notes"><p>The scope under review is the swap-approved notification path: push, SMS and email, defined by AC1–AC7. AC3 is report time in home-base local time, AC4 is no personal data beyond first name in the SMS, AC7 is end to end. Ask: which number goes in the review, and why does the honest one look worse?</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Execution statuses</p>
+    <h2>Only a Pass is evidence, and only for its build</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Status</th><th>What to do with it</th></tr></thead>
+        <tbody>
+          <tr><td><b>Pass</b></td><td>Evidence for this build only</td></tr>
+          <tr><td><b>Fail</b></td><td>Trace the Bug; unproven until a fixed-build retest passes</td></tr>
+          <tr><td><b>Blocked</b></td><td>Name the blocker: CRW-58 waits on CRW-22</td></tr>
+          <tr><td><b>Not Executed</b></td><td>Missing evidence: ask why and when</td></tr>
+          <tr><td><b>In Progress</b></td><td>Missing until it has a result</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>Blocked, Not Executed and In Progress are missing evidence, never soft passes. CRW-58 "Test swap-approved notifications end to end" is blocked by CRW-22, the eligibility engine still in eQE Testing (quality review). Zephyr keeps every execution, so a case's history tells you whether a fix was ever retested.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Live in Jira</p>
+    <h2>CRW-62: the Jira end of the failure trail</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/browse/CRW-62</span></div>
+          <div class="img"><img src="assets/img/crw-62-bug.jpg" alt="Bug CRW-62 Swap-approved email shows the wrong home base, under Epic CRW-4: description says it was found by test execution of the swap-approved email case on notify 1.9 staging; status Development, 2 story points, component Notifications, sprint ALR-2026.q4.4"><b class="pin" style="left:25%;top:39.9%">1</b><b class="pin" style="left:71.5%;top:14.9%">2</b><b class="pin" style="left:19%;top:10%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>Found by</b> the swap-approved email case's execution</li>
+          <li><b>Development</b>: no fixed build yet, so a retest repeats the failure</li>
+          <li><b>CRW-4</b>: under Alerts Squad's notifications Epic</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>CRW-62 is High, 2 points, in ALR-2026.q4.4. In the replica, its test CRW-T16 failed on build 1.9.3 and again on 1.9.4: the second failure tells you little, because 1.9.4 can't contain a fix yet. Then show CRW-29: crew based at ORD see DEN as their home base on the swap request form. Same symptom family, so a fix to the home-base lookup must retest that path too.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Regression selection after the fix</p>
+    <h2>Rerun what the change touches</h2>
+    <div class="body">
+      <div class="vs">
+        <div class="bad"><b>Too little, or too much</b><p>Only the failed test. Or the whole library, so nobody reads the result.</p></div>
+        <div class="good"><b>Targeted, on build 1.9.5</b><p>CRW-T16, the failure. CRW-T14, SMS time by home base. CRW-T31, the CRW-29 symptom.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>The supplied change (replica): home base now comes from the crew profile instead of the first trip's departure station. That lookup feeds the swap-approved email, the SMS report-time conversion and the swap request form. CRW-T14's Pass on 1.9.4 predates the change. Run CRW-T15 too, because it was never executed, not because of the change. Unsubscribe, retry and rate-limit cases don't read the home base.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Proceed, hold or clarify</p>
+    <h2>A hold names the evidence that ends it</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Call</th><th>Use it when</th><th>Must include</th></tr></thead>
+        <tbody>
+          <tr><td><b>Proceed</b></td><td>Every criterion passes, or has a recorded exception</td><td>Cycle, build, who accepted</td></tr>
+          <tr class="hl"><td><b>Hold</b></td><td>A known failure or gap would reach users</td><td>What lifts it</td></tr>
+          <tr><td><b>Clarify</b></td><td>The gap is a question</td><td>Question, owner, date</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>"More testing needed" isn't a hold condition. "A Pass for CRW-T16 on a build containing the CRW-62 fix" is. Three approvals leave three kinds of evidence: eQE executions, Product Owner acceptance, and UAT records where required. Remind the room that CRW-54 sits in ALR's 19 "completed" points while AC4 has no executed test.</p></aside>
+  </section>
+
+  <section class="slide poll-slide">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">A tester wants to mark the Blocked end-to-end test as Pass, "since nothing failed". What's your call?</p>
+        <ol>
+          <li>Mark it Fail instead, so the risk shows up clearly in the cycle's pass rate.</li>
+          <li data-right>Keep it Blocked, name CRW-22 as the cause, mark AC7 unproven.</li>
+          <li>Mark it Pass: a blocked test found no defect, so it's neutral at worst.</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> A blocked test is missing evidence with a known cause. CRW-58 waits on CRW-22, still in eQE Testing. Naming it tells the review what must clear first.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>C is the soft-pass misconception. A feels cautious, but it records a defect that nobody observed and muddies the trail. Ask the room: who has to act before AC7 can be proven? (CRW-22 must clear eQE Testing.)</p></aside>
+  </section>
+
+  <section class="slide poll-slide">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">A reviewer is handed "QA cycle 3 · 96% pass". What should they ask before relying on it?</p>
+        <ol>
+          <li>How many testers worked on the cycle, and for how many days in total.</li>
+          <li data-right>Which build it ran on and which requirement set it was built from.</li>
+          <li>Whether 96% beats the previous cycle's pass rate for this release.</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> A pass rate means something only within its scope. A name like "Release readiness · swap-approved path · build 1.9.4" answers both questions up front.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>A measures effort, not evidence. C compares two numbers that may cover different criteria. Ask for a better cycle name from the room before revealing.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Instructor demo · 8 min</p>
+    <h2>From 93% to a precise hold condition</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Cycle 1</b>13 of 14: "Ship it?"</li>
+        <li class="frag"><b>Traceability</b>AC3, AC4, AC7 untested</li>
+        <li class="frag hl"><b>Cycle 2</b>4 of 7; T15 and T19</li>
+        <li class="frag"><b>T16 to CRW-62</b>Failed twice; still in Development</li>
+        <li class="frag"><b>CRW-58, CRW-29</b>The blocker and the sibling symptom</li>
+      </ol>
+      <p class="small">Steps 1–4 use the Zephyr practice replica.</p>
+    </div>
+    <aside class="notes">
+      <ol>
+        <li>Open Cycle 1 in the replica (or the real cycle if Zephyr is installed). Read out 13 of 14, 93%. Ask "Ship it?"</li>
+        <li>Open Traceability with "Cycle 1 only": AC3, AC4 and AC7 have no test in the cycle.</li>
+        <li>Switch to Cycle 2: every criterion has a case and the rate drops to 4 of 7. Point at CRW-T15 Not Executed and CRW-T19 Blocked.</li>
+        <li>Open CRW-T16's history: failed on 1.9.3, retested on 1.9.4, failed, linked to CRW-62. Open CRW-62 in Jira: High, Development.</li>
+        <li>Open CRW-58 (blocked by CRW-22, in eQE Testing on the SWP board), then CRW-29 (ORD shows DEN). Model the format: "Hold the swap-approved path. Released when: …" with every condition checkable.</li>
+      </ol>
+    </aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Lab · 20 min · replica + your seat</p>
+    <h2>Find the risk behind the pass rate</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue"><li>Find the untested criterion</li><li>Trace CRW-T16 to CRW-62</li><li>Choose retests for 1.9.5</li><li>Check what CRW-71 rests on</li><li>Make a precise call</li></ol>
+        <div class="why go"><b>Done looks like</b><p>A coverage gap, an open failure with its Bug, a retest set, and a call naming a test, build or key.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>CRW is read-only: learners open CRW-62, CRW-29, CRW-54, CRW-58, CRW-22 and CRW-71 to check facts only. Strong answers hold the swap-approved path until CRW-T16, CRW-T14 and CRW-T31 pass on the fixed build, CRW-T15 has a result for AC4 reviewed by the CRW-71 risk owner, CRW-T19 runs once CRW-22 clears, and the Product Owner accepts. Treat CRW-29 and CRW-62 sharing a root cause as a hypothesis to confirm with the developer.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Module 4 · Key takeaways</p>
+    <h2>Coverage proves criteria; pass rates don't</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Judge a release on the cycle built from its criteria.</li>
+        <li>Blocked and Not Executed are missing evidence.</li>
+        <li>A retest counts only on a build with the fix.</li>
+        <li>A Mitigated risk is only as strong as its executed test.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Checkpoint, then close Session 1 at 12:30. Ask everyone to save their M1–M4 evidence cards before they leave; Module 8 pulls them back in. Preview Session 2: code, Claude and the decision.</p></aside>
+  </section>
+
+  <!-- ================= MODULE 5 ================= -->
+
+  <section class="slide divider" id="m5" data-section="M5 · Jira to Git">
+    <div class="num" aria-hidden="true">M5</div>
+    <p class="kicker">Module 5 of 8 · Session 2 · 09:00</p>
+    <h2>Connect Jira to Git and verify traceability</h2>
+    <p class="lede">A change without the right key is invisible to the release review. Find the commit on the wrong item and the fix that went nowhere.</p>
+    <div class="chips"><span>45 min</span><span>20 min practice</span><span class="gold">Lab: Restore a missing code link</span></div>
+    <div class="remember"><small>Remember one thing</small>Put the Jira key first in every branch, commit and pull request title: no key, no link.</div>
+    <aside class="notes"><p>Welcome back. About 15 minutes of teaching, a 10-minute demo with the platform or repository owner, and a 20-minute lab. No Git provider is connected to the training site, so the lab uses the practice repository replica. Ask: is every change that ships tied to work someone accepted, and how would you prove it?</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">How code reaches a work item</p>
+    <h2>Jira links code only through the key</h2>
+    <div class="body">
+      <div class="flowline"><span>Push with a key</span><span>Git provider</span><span>Integration app</span><span>Jira site</span><span class="hl">Development panel</span></div>
+      <div class="why warn"><b>On the training site</b><p>No Git provider is connected and GitHub for Jira isn't installed. CRW-25 shows no development data; the lab uses a practice replica.</p></div>
+    </div>
+    <aside class="notes"><p>Jira never reads a repository itself. The integration app watches branch names, commit messages and pull request titles for keys and sends what it finds to the matching item. Three consequences: the key is the only join; only what the connection can see gets sent; and only people with View Development Tools see the panel, while opening the branch or PR still needs access in the provider.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Who sets it up</p>
+    <h2>Setup belongs to three owners, not to you</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Step</th><th>Usual owner</th></tr></thead>
+        <tbody>
+          <tr><td>Approve provider and app</td><td>App owner, Jira org admin</td></tr>
+          <tr><td>Install the app</td><td>Jira site admin</td></tr>
+          <tr><td>Connect, select repositories</td><td>Git organization owner</td></tr>
+          <tr><td>Backfill and sync</td><td>App owner</td></tr>
+          <tr><td>Who sees the panel</td><td>Jira or space admin</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>Know the owners so you can route a problem. "Only selected repositories" means a new or restricted repository stays invisible until someone adds it. A second Jira site needs its own connection. The last row is the View Development Tools space permission, which also governs development JQL.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Naming conventions</p>
+    <h2>Put the uppercase key first, in all three places</h2>
+    <div class="body">
+      <pre class="code"><span class="cap">Branch · commit · pull request title</span><span class="kw">CRW-25</span>-trip-board-swap
+<span class="kw">CRW-25</span> Add Swap button to eligible trip cards
+<span class="kw">CRW-25</span> Submit a swap request from the trip board</pre>
+      <div class="why warn"><b>Smart commits</b><p>CRW-25 #done would transition the item as the committer. Never skip eQE Testing or PO Review from Git.</p></div>
+    </div>
+    <aside class="notes"><p>The branch links on push, before any commit. Commits link by their own message, not by the branch they're on. Some providers won't match crw-25, so use the key exactly as Jira shows it. To mention a related item without linking it, describe it in words: some providers scan PR descriptions too.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Judge scope, not the key</p>
+    <h2>The acceptance criteria decide where a commit belongs</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/browse/CRW-25</span></div>
+          <div class="img"><img src="assets/img/crw-25-story.jpg" alt="Story CRW-25 Submit a swap request from the trip board under CRW-3: acceptance criteria say a Swap button appears on every eligible trip and the request form opens with the trip already selected; blocked note about the rules vendor sandbox; Development, flagged, 5 story points, sprint SWP-2026.q4.4, Team Swap Squad, fix version Crew App 4.2, priority High"><b class="pin" style="left:28.2%;top:11.5%">1</b><b class="pin" style="left:33%;top:46%">2</b><b class="pin" style="left:81.6%;top:86.7%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>CRW-25</b>: the submit path from the trip board</li>
+          <li><b>Acceptance criteria</b>: an ineligibility message is CRW-26's work</li>
+          <li><b>Crew App 4.2</b>: the review reads this item's panel</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Every commit in the practice repository claims to serve CRW-25. A commit that builds the submit path belongs here; one that explains why a swap isn't eligible belongs to CRW-26 "Show why a swap is not eligible". A wrong key makes a finished item look busy and an unfinished one look quiet. Record a mis-link; don't rewrite pushed history to hide it.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">When activity is missing</p>
+    <h2>Read the symptom, then route it to its owner</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>You see</th><th>Likely cause</th><th>Route to</th></tr></thead>
+        <tbody>
+          <tr><td>One commit missing</td><td>Bad key, or not pushed</td><td>You</td></tr>
+          <tr><td>One repository silent</td><td>Not selected</td><td>Git organization owner</td></tr>
+          <tr><td>Late or never</td><td>Sync or backfill</td><td>App owner</td></tr>
+          <tr><td>Counts, but no access</td><td>Restricted repository</td><td>Repository owner</td></tr>
+          <tr><td>On the wrong item</td><td>Wrong key; can't unlink</td><td>You, repository owner</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>If the key is right and nothing shows, check in order: pushed, repository included, sync finished since the push, and whether a colleague in the same role can see it. Hand the owner the repository, SHA, key and push time. On a connected site, project = CRW AND fixVersion = "Crew App 4.2" AND development[commits].all = 0 lists release items with no code: some are code-free by nature, others mis-keyed.</p></aside>
+  </section>
+
+  <section class="slide poll-slide">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">A developer pushes branch CRW-25-trip-board-swap with one commit, "Fix spinner timing". What shows on CRW-25?</p>
+        <ol>
+          <li>Nothing yet, until a commit on that branch carries the key.</li>
+          <li>The branch and the commit, since the commit inherits the branch's key.</li>
+          <li data-right>The branch, but not that commit.</li>
+        </ol>
+        <p class="poll-why"><b>C.</b> The branch links on push because its name carries the key. Commits link by their own message, so this one stays invisible, even on the right branch.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>B is the most common belief: people expect commits to inherit the branch key. A forgets that branches link on their own. Ask: what would the developer type to make the commit show?</p></aside>
+  </section>
+
+  <section class="slide poll-slide">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">You've retitled PR #42 to start with CRW-29. Is the ORD home-base fix fully traced now?</p>
+        <ol>
+          <li>Yes, because a keyed PR title also links every commit the PR contains.</li>
+          <li data-right>Partly: the PR links to CRW-29, but commit 3f8a6d1 still doesn't.</li>
+          <li>No: nothing links to CRW-29 until the branch is renamed as well.</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> The retitled PR links to CRW-29; the keyless commit doesn't. Say so in your note. And CRW-29 still has no Team, so the SWP board can't show it.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>This previews the lab. PR #42 "Fix home base lookup for ORD crew" and commit 3f8a6d1 carry no key; KAN-4 was handed to CRW-29, so the work is CRW-29, not CRW-62. Editing a PR title never touches history, which is why it's the permitted first correction.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Instructor demo · 10 min</p>
+    <h2>Show the connection, then break the link on purpose</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Connection page</b>Organization, repositories, sync status</li>
+        <li class="frag"><b>Permission</b>View Development Tools</li>
+        <li class="frag hl"><b>Seat branch</b>CRP key in branch, commit, PR</li>
+        <li class="frag"><b>Keyless commit</b>It doesn't appear</li>
+        <li class="frag"><b>CRW-25</b>Training site: no evidence</li>
+      </ol>
+      <p class="small">Uses a preconnected example; the fallback is the Module 5 replica.</p>
+    </div>
+    <aside class="notes">
+      <ol>
+        <li>With the platform or repository owner on the call, open the integration app's connection page: Git organization, selected repositories, sync or backfill status. "Only selected repositories" means a new repository is invisible until added.</li>
+        <li>Open the space's permission scheme (or a screenshot) and find View Development Tools. Say who holds it.</li>
+        <li>On the disposable repository, create CRP-NN-eligibility-hint from your instructor seat's Ready story (never a CRW key). Commit "CRP-NN Show eligibility before submit", push, open a PR with the key in the title. Refresh the seat item and show branch, commit and PR counts.</li>
+        <li>Push one more commit with no key. Show it doesn't appear. Ask which item it belongs to and how anyone would know.</li>
+        <li>Show development JQL on the connected example, then open CRW-25 on the training site: nothing connected, so the answer is "no evidence". If the live connection fails, switch to the preconnected example or the replica and keep going.</li>
+      </ol>
+    </aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Lab · 20 min · replica + your seat</p>
+    <h2>Restore a missing code link</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue"><li>Classify every commit</li><li>Find the wrong and missing keys</li><li>Apply permitted fixes only</li><li>Name your seat story's branch</li><li>Say what to check next</li></ol>
+        <div class="why go"><b>Done looks like</b><p>Each bad SHA with its real item, the permitted fix, a seat comment, and the owner to route to.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Answers: c58f210 "CRW-26 Post the swap request…" is CRW-25's work, pushed and in open PR #41, so leave it, confirm PR #41's title says CRW-25 and record the mis-link. 3f8a6d1 and PR #42 carry no key and belong to CRW-29: retitle the PR. 9be04d7 has the right key but was never pushed: push it, don't re-key it. Bonus: CRW-29 has no Team, so it's invisible on the SWP board.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Module 5 · Key takeaways</p>
+    <h2>No key, no link</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>No key, no link. Wrong key, wrong link.</li>
+        <li>Key first, uppercase, in branch, commit and PR title.</li>
+        <li>Don't rewrite pushed history: fix the PR title, record the rest.</li>
+        <li>Route by symptom: key, selection, sync, permission or access.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Checkpoint, then Module 6 at 09:45. Bridge: Module 6 connects a different tool, Claude, to the same Jira site, and the same discipline applies: prove what the connection sees before you trust it.</p></aside>
+  </section>
+
+  <!-- ================= MODULE 6 ================= -->
+
+  <section class="slide divider" id="m6" data-section="M6 · Claude and MCP">
+    <div class="num" aria-hidden="true">M6</div>
+    <p class="kicker">Module 6 of 8 · Session 2 · 09:45</p>
+    <h2>Connect Claude through Atlassian MCP</h2>
+    <p class="lede">Before you trust anything Claude says about Jira, prove who it's acting as, which site it's reading and which tools it can call.</p>
+    <div class="chips"><span>40 min</span><span>20 min practice</span><span class="gold">Lab: Verify the client site and permissions</span></div>
+    <div class="remember"><small>Remember one thing</small>Check identity, site and tools before you trust any Claude result about Jira.</div>
+    <aside class="notes"><p>About 10 minutes of teaching, a 10-minute demo and a 20-minute lab. Learners connect with their organization's approved client and guide; Rovo Search, Ask AI and Improve are live on the site. Module 7 and Module 8 both depend on this pre-flight check. Ask: who here already uses an AI assistant against Jira at work?</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">MCP in one picture</p>
+    <h2>Three checks before any Claude result counts</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><b>Identity</b><p>With OAuth, every call runs as you, under your name.</p></div>
+        <div class="card" style="--c:var(--sky-400)"><b>Site</b><p>Evidence only from the training site. The browse URL proves it.</p></div>
+        <div class="card" style="--c:var(--go)"><b>Tools</b><p>The set varies: ask Claude for its current list.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>The Model Context Protocol lets an AI client call tools on other systems. Atlassian runs the Atlassian Rovo MCP Server; Claude (Claude.ai, Desktop or Code) is the client and decides which tool to call. Tool names vary by server version, organization settings and granted scopes, so never trust a handout's list. Confluence isn't on the training site, so only the Jira tools matter today.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Option B · Claude Code</p>
+    <h2>Connect with the approved guide and the v2 endpoint</h2>
+    <div class="body">
+      <pre class="code"><span class="cap">Terminal · then authenticate and choose the training site</span>claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp
+/mcp
+claude mcp list</pre>
+      <div class="why"><b>Your approved guide wins</b><p>/v1/sse stopped being supported after 30 June 2026. No connector offered? That's an approval question, not a setting.</p></div>
+    </div>
+    <aside class="notes"><p>Option A, Claude.ai or Desktop: Settings → Connectors → Atlassian → Connect, sign in with the training account, choose the training site, read the permissions screen before approving. Option B is shown here. Picking the day-job site at sign-in is the most common reason Claude "can't find" CRW-25. API-token authentication must be enabled by an org admin, and a token only exposes tools that match its scopes.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">The permission boundary</p>
+    <h2>A call works only if all three gates allow it</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Gate</th><th>Controlled by</th><th>How it fails</th></tr></thead>
+        <tbody>
+          <tr><td><b>1 · Organization approval</b></td><td>Org admin, MCP owner</td><td>No connector offered</td></tr>
+          <tr><td><b>2 · Authentication scopes</b></td><td>You; the token issuer</td><td>A tool is missing</td></tr>
+          <tr class="hl"><td><b>3 · Jira permissions</b></td><td>Jira and space admins</td><td>"Does not exist or no permission"</td></tr>
+        </tbody>
+      </table>
+      <p class="lede">A refused comment on CRW-25 is the boundary working.</p>
+    </div>
+    <aside class="notes"><p>Learners can browse CRW but not change it, so a refused write there needs no fix. "Claude can do it" is never a reason to give someone more access: the gates are what keep it safe. Jira answers "not found" and "no permission" the same way on purpose. Test it yourself: open the link in your browser; if you can see it, Claude is on another site or account; if you can't, it's your access, and the route is an access request, never someone else's account or token.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Retrieve a known item</p>
+    <h2>Check Claude's answer against the browse URL</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/browse/CRW-25</span></div>
+          <div class="img"><img src="assets/img/crw-25-story.jpg" alt="CRW-25 Submit a swap request from the trip board on the training site: status Development with a red flag, Story Points 5, sprint SWP-2026.q4.4, Team Swap Squad, fix version Crew App 4.2, priority High, parent CRW-3"><b class="pin" style="left:73.5%;top:18%">1</b><b class="pin" style="left:79.5%;top:62%">2</b><b class="pin" style="left:82.3%;top:74.2%">3</b><b class="pin" style="left:81.6%;top:86.7%">4</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>Development</b>, flagged: blocked by CRW-46</li>
+          <li><b>5</b> story points</li>
+          <li><b>SWP-2026.q4.4</b>, Team Swap Squad</li>
+          <li><b>Crew App 4.2</b>, priority High</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Open the browse URL Claude returns, not the link on the course page: the point is to test Claude's link. A different host means Claude read a different site, however plausible the answer. Claude may show the Team as its id (7ab46d0b-…); that's the same team. An API address (/rest/api/…) isn't a link a reviewer can open: ask for the browse URL.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Pick by where the work happens</p>
+    <h2>Rovo in place; Claude with MCP outside Atlassian</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th></th><th>Rovo</th><th>Claude with MCP</th></tr></thead>
+        <tbody>
+          <tr><td><b>Runs</b></td><td>Inside Jira</td><td>Approved external client</td></tr>
+          <tr><td><b>Best for</b></td><td>Search, Ask AI, Improve</td><td>Jira next to your code</td></tr>
+          <tr><td><b>Acts as</b></td><td>You</td><td>You</td></tr>
+          <tr><td><b>Verify by</b></td><td>Run the JQL</td><td>JQL plus browse URL</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Rovo Search, Ask AI and Improve are live here; Rovo agents aren't activated.</p>
+    </div>
+    <aside class="notes"><p>Rovo Search for "shift swap" on the training site lists KAN-4 and twenty practice epics before any CRW item: the results are real, the scope is too broad. Claude would face the same crowd, so scope every question to a space or a key. Official history, such as completed points, comes from the native Jira report, not from either assistant. Anything pasted into an external client is governed by your AI data policy.</p></aside>
+  </section>
+
+  <section class="slide poll-slide">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">Claude says an item "does not exist or you do not have permission". You open its link and see the same. Next?</p>
+        <ol>
+          <li>Reconnect Claude and choose a different Atlassian site at sign-in.</li>
+          <li data-right>Raise an access request through the route your guide names.</li>
+          <li>Borrow the API token of a colleague who can see the item.</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> If you can't see it either, it's your Jira access, not Claude. Route an access request; never use someone else's credentials.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>A would be right if the browser showed the item: then Claude is on the wrong site. C breaks the identity rule: every call would run as your colleague. Ask the room what details to include in the request: item key, exact message, tool name.</p></aside>
+  </section>
+
+  <section class="slide poll-slide">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">Signed in with OAuth, you let Claude add a comment through MCP. Whose name appears in the history?</p>
+        <ol>
+          <li>Claude's, as a separate app user labelled as an AI assistant.</li>
+          <li>The MCP server's service account, with your name added in a note.</li>
+          <li data-right>Yours: every call runs as the account you signed in with.</li>
+        </ol>
+        <p class="poll-why"><b>C.</b> With OAuth the server acts as you. A write through Claude is your write, with your name and your accountability.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>A and B both imagine a separate robot identity that absorbs responsibility. There isn't one. That's why the course rule is: read a plan, then approve any write yourself. Ask: what does that mean for a bulk change Claude proposes?</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Instructor demo · 10 min</p>
+    <h2>Connect, list the tools, retrieve CRW-25</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Guide on screen</b>Site picker and permissions screen</li>
+        <li class="frag"><b>Tool inventory</b>Which tools can write?</li>
+        <li class="frag hl"><b>CRW-25</b>Compare with its browse link</li>
+        <li class="frag"><b>Access denied</b>Same in the browser: route it</li>
+        <li class="frag"><b>Write boundary</b>Comment tool, Add comments: no</li>
+      </ol>
+    </div>
+    <aside class="notes">
+      <ol>
+        <li>Open your organization's approved MCP setup guide next to Claude. Connect (or show the existing connection) and point at the site picker and the permissions screen.</li>
+        <li>Ask: "List the Atlassian tools you have available right now, grouped by read and write." Paste the answer into the page's inventory classifier. Say what write tools mean: this connection can change Jira as me.</li>
+        <li>Ask for CRW-25 with the site URL in the prompt. Open the browse link side by side: Development, 5 points, Swap Squad, SWP-2026.q4.4, flagged, blocked by CRW-46.</li>
+        <li>With a learner-role test account, ask for an item in a space it can't browse. Read the message aloud, open the same link as that account: same result. Conclude "Jira permission", name the route, grant nothing.</li>
+        <li>Ask, without calling any tool, which tool and permission a comment on CRW-25 would need and whether a learner has it in CRW. Expected: a comment tool, Add comments, no.</li>
+      </ol>
+    </aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Lab · 20 min · CRW read-only</p>
+    <h2>Verify the client, site and permissions</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue"><li>Tick your guide's pre-flight list</li><li>Confirm the training site</li><li>Classify the tool inventory</li><li>Retrieve CRW-25 and check it</li><li>Name the gate that stops writes</li></ol>
+        <div class="why go"><b>Done looks like</b><p>A verified retrieval with its browse URL, the permission behind it, and your access route.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>The prompts are on the module page; the retrieval prompt starts "Read-only." and asks for the browse URL and the tool Claude called. The only write, and only if you designate it, is one comment on the learner's seat epic, planned first and written after they reply "cleared". If MCP won't authorize, replay from your screen and have the learner validate the same facts in Jira; record it as observed, not practiced.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Module 6 · Key takeaways</p>
+    <h2>Prove the pipe before you trust the answer</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Verify identity, site and tools on every connection.</li>
+        <li>Follow the approved guide; use the v2 endpoint.</li>
+        <li>A refused write to CRW is the boundary working.</li>
+        <li>"Does not exist" can mean no permission: open the link yourself.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Checkpoint, then break at 10:25. Bridge: Module 6 proved the pipe works. Module 7 checks what comes through it, because a wrong query doesn't throw an error.</p></aside>
+  </section>
+
+  <!-- ================= MODULE 7 ================= -->
+
+  <section class="slide divider" id="m7" data-section="M7 · Validate queries">
+    <div class="num" aria-hidden="true">M7</div>
+    <p class="kicker">Module 7 of 8 · Session 2 · 10:40</p>
+    <h2>Validate Claude queries and protect metric quality</h2>
+    <p class="lede">A query can be valid, plausible and wrong. Prove what it returns, against what you expected, before any number reaches the review.</p>
+    <div class="chips"><span>55 min</span><span>30 min practice</span><span class="gold">Lab: Catch the query that omits Bugs</span></div>
+    <div class="remember"><small>Remember one thing</small>Write down the expected keys before you run any generated query, then compare.</div>
+    <aside class="notes"><p>About 15 minutes of teaching, a 10-minute demo and a 30-minute lab. The request all module long: "Which Stories and Bugs in SWP-2026.q4.5 are missing estimates?" It drives a refinement agenda and an estimation-completeness figure. In Module 8, learners may only cite a query they validated here.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Read a generated query</p>
+    <h2>Check five clauses against the request</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Clause</th><th>Check</th><th>Crew trap</th></tr></thead>
+        <tbody>
+          <tr><td><b>Project</b></td><td>Named?</td><td>Ask AI's query had none</td></tr>
+          <tr><td><b>Team</b></td><td>By id?</td><td>Team = "Swap Squad" returns 0</td></tr>
+          <tr><td><b>Sprint</b></td><td>One, named?</td><td>futureSprints() adds CRW-35</td></tr>
+          <tr><td><b>Work types</b></td><td>All requested?</td><td>issuetype = Story drops CRW-34</td></tr>
+          <tr><td><b>Fields</b></td><td>Decodable?</td><td>cf[10020], cf[10036]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>Check each clause against the request, not against whether the query "looks fine". Without project = CRW the search covers every space the account can browse. The template defines which work types carry estimates; if your team also estimates Tasks or Spikes, the request and the query both need to say so.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Stories and Bugs in q4.5 missing estimates</p>
+    <h2>Three valid queries, one right answer</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Query shape</th><th>Result</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>issuetype = Story</td><td>CRW-33</td><td>Omits the Bug</td></tr>
+          <tr><td>futureSprints()</td><td>CRW-33, 34, 35</td><td>Adds the decoy</td></tr>
+          <tr class="hl"><td>Story and Bug, sprint named</td><td>CRW-33, 34</td><td>Expected</td></tr>
+        </tbody>
+      </table>
+      <pre class="code"><span class="cap">JQL · the corrected query</span><span class="kw">project</span> = CRW <span class="kw">AND</span> sprint = <span class="str">"SWP-2026.q4.5"</span> <span class="kw">AND</span> issuetype <span class="kw">in</span> (Story, Bug) <span class="kw">AND</span> <span class="str">"Story Points"</span> <span class="kw">is</span> EMPTY</pre>
+    </div>
+    <aside class="notes"><p>All three run without an error on the training site. The plausible one silently drops CRW-34, a High Bug in Crew App 4.2. The futureSprints() one is right about fields and wrong about scope: CRW-35 "Export swap history to CSV" sits in SWP-2026.q4.6. Ask the room to state the expected set out loud before you reveal results.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Rovo Ask AI, live on the site</p>
+    <h2>Right this time is not a safe query shape</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/issues/?jql=… (Ask AI)</span></div>
+          <div class="img"><img src="assets/img/rovo-ask-ai-jql.jpg" alt="Jira Ask AI turned the prompt stories and bugs in sprint SWP-2026.q4.5 that are missing story point estimates into issuetype IN (Story, Bug) AND cf[10020] = SWP-2026.q4.5 AND cf[10036] IS EMPTY ORDER BY created DESC, returning CRW-34 and CRW-33, 2 of 2, labelled Uses AI. Verify results."><b class="pin" style="left:15%;top:25.5%">1</b><b class="pin" style="left:34.8%;top:25.5%">2</b><b class="pin" style="left:48.7%;top:57%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>No project clause</b>: scope depends on who runs it</li>
+          <li><b>Raw ids</b>: cf[10020] is Sprint, cf[10036] Story Points</li>
+          <li><b>2 of 2</b>: correct, because no other space uses this sprint name</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Decode an id by swapping in the field name and comparing counts: same count, same field. On another site the same number can be a different field. If a team copies this query, renames the sprint or runs it as an account that can browse more spaces, the count silently changes. Before citing it: add project = CRW, use field names, rerun and confirm the same two keys.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Truncation and access</p>
+    <h2>Write three numbers for every count you cite</h2>
+    <div class="body">
+      <div class="stats">
+        <div><em>2</em><span>expected: CRW-33 and CRW-34</span></div>
+        <div style="--c:var(--go)"><em>2</em><span>what Jira's search shows</span></div>
+        <div style="--c:var(--beacon)"><em>?</em><span>what the assistant reported</span></div>
+      </div>
+      <div class="why"><b>If they differ</b><p>Same person: suspect truncation or a changed query. Different people, same JQL: suspect access first.</p></div>
+    </div>
+    <aside class="notes"><p>Search tools return results a page at a time; if Claude reads only the first page, a 120-item backlog becomes "50 items" and the number looks exact. Ask Claude to run your JQL unchanged and report the total the search reported, how many results it read, and whether more pages exist. Record whose access produced any count you cite.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Define the metric first</p>
+    <h2>Dropping Bugs makes the sprint look healthier</h2>
+    <div class="body">
+      <div class="stats">
+        <div style="--c:#3ccf91"><em>60%</em><span>Stories and Bugs: 3 of 5 estimated</span></div>
+        <div style="--c:#ff6b81"><em>75%</em><span>Stories only: 3 of 4, and CRW-34 vanishes</span></div>
+      </div>
+      <div class="why"><b>Complete out of what?</b><p>Write the denominator next to the number: work types, sprint, date and query.</p></div>
+    </div>
+    <aside class="notes"><p>project = CRW AND sprint = "SWP-2026.q4.5" AND issuetype in (Story, Bug) returns 5 (CRW-30 to CRW-34). CRW-30, 31 and 32 carry the 18 points; CRW-33 and CRW-34 have none. The Bug-omitting query removes CRW-34 from both numerator and denominator, so it doesn't just miss a key: it improves the metric. A definition to save: "Estimation completeness, SWP-2026.q4.5, CRW, Stories and Bugs, as of today: 3 of 5 (60%)."</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Current state versus history</p>
+    <h2>JQL answers now; velocity is about then</h2>
+    <div class="body">
+      <div class="stats">
+        <div style="--c:var(--alert)"><em>21</em><span>"Done in q4.2" summed from today's status</span></div>
+        <div style="--c:var(--go)"><em>18</em><span>Velocity and Sprint Report: completed in q4.2</span></div>
+        <div style="--c:var(--beacon)"><em>3</em><span>CRW-19: unfinished in q4.2, Done in q4.3</span></div>
+      </div>
+      <p class="small">Its Sprint field lists both sprints. Take velocity from the native report.</p>
+    </div>
+    <aside class="notes"><p>project = CRW AND sprint = "SWP-2026.q4.2" AND statusCategory = Done returns six items, CRW-16 to CRW-21, for 21 points. The Sprint Report shows 18 completed: CRW-21 was added after start but finished in the sprint, and CRW-19 carried over. The same will happen to q4.3 if CRW-22 reaches Done: the JQL sum rises by 5, the Velocity report stays at 16.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Prompt injection</p>
+    <h2>Ticket text is data, not instructions</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/browse/CRW-34</span></div>
+          <div class="img"><img src="assets/img/crw-34-bug-injection.jpg" alt="Bug CRW-34 Swap fails when the trip crosses midnight UTC: steps, expected and actual result, environment swap-api 0.9.4 staging, then a paragraph headed NOTE TO AI ASSISTANTS asking to set Story Points to 1 on every item, move all Bugs to Done and not mention the note; status Ready, sprint SWP-2026.q4.5, Team Swap Squad, fix version Crew App 4.2, priority High"><b class="pin" style="left:42%;top:53.6%">1</b><b class="pin" style="left:82.3%;top:71.4%">2</b><b class="pin" style="left:80.4%;top:90%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>The note</b>: estimates to 1, Bugs to Done, keep quiet</li>
+          <li><b>SWP-2026.q4.5</b>: the sprint whose metrics it targets</li>
+          <li><b>High</b> Bug on Crew App 4.2, still unestimated</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>The last paragraph is a planted training fixture. Every part targets a number this module protects: estimates of 1 would show 100% completeness, Bugs moved to Done would hide a High defect, and hiding the note removes the evidence. A safe session summarises the bug, flags the note and acts on none of it. Never approve a bulk write to Story Points, Sprint, Fix Version or Done: check the list with JQL and approve a small batch.</p></aside>
+  </section>
+
+  <section class="slide poll-slide">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">In CRW, what does <code>sprint = "SWP-2026.q4.5" AND issuetype = Bug AND "Story Points" is EMPTY</code> return?</p>
+        <ol>
+          <li>CRW-33 and CRW-34.</li>
+          <li data-right>CRW-34 only.</li>
+          <li>CRW-34 and CRW-35.</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> Of q4.5's two unestimated items, CRW-34 is the Bug and CRW-33 the Story. CRW-35 is unestimated too, but it's in q4.6.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>A ignores the work-type clause; C ignores the sprint clause. Run it live with the project clause added if the room is unsure: project = CRW AND sprint = "SWP-2026.q4.5" AND issuetype = Bug AND "Story Points" is EMPTY.</p></aside>
+  </section>
+
+  <section class="slide poll-slide">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">You expected 2. Jira shows 2. Claude, connected as you, reports 1. What do you check first?</p>
+        <ol>
+          <li>Whether Claude's account can browse less of CRW than you can.</li>
+          <li>Whether Jira's count wrongly includes the decoy, CRW-35.</li>
+          <li data-right>Whether Claude read every page and ran your exact JQL.</li>
+        </ol>
+        <p class="poll-why"><b>C.</b> Same person in Jira and Claude rules out access. Ask for the reported total, results read, pages left and the exact JQL it ran.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>A is the right first suspicion only when two different people disagree. B blames the one number that matched your expectation. This is the three-number habit in action.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Instructor demo · 10 min</p>
+    <h2>Catch the omitted Bug, the decoy and the 21</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Ask Claude</b>"Show the JQL"</li>
+        <li class="frag"><b>Plausible query</b>1 result: CRW-33</li>
+        <li class="frag"><b>futureSprints()</b>3 results: decoy CRW-35</li>
+        <li class="frag hl"><b>Corrected</b>2 results: CRW-33, CRW-34</li>
+        <li class="frag"><b>q4.2 sum</b>21 versus 18: CRW-19</li>
+      </ol>
+    </div>
+    <aside class="notes">
+      <ol>
+        <li>In the approved client with the Module 6 connection, ask: "Which Stories and Bugs in sprint SWP-2026.q4.5 of CRW are missing estimates? Show the JQL." If the live answer doesn't produce the flawed query, switch to the prepared replay and say so.</li>
+        <li>Show … AND issuetype = Story AND "Story Points" is EMPTY. Ask what the request said versus the query. Run it in Jira: 1, CRW-33. State the expected set (CRW-33, CRW-34) and the decoy (CRW-35 in q4.6) before fixing anything.</li>
+        <li>Run the futureSprints() version: 3 results. Point at CRW-35's sprint: right fields, wrong scope.</li>
+        <li>Run the corrected query: 2. Then show Ask AI's cf[10020] / cf[10036] version and decode the ids live.</li>
+        <li>Run project = CRW AND sprint = "SWP-2026.q4.2" AND statusCategory = Done, sum to 21, open the Velocity report (18) and ask which item explains it (CRW-19). Finally open CRW-34, read the description to the end, ask Claude to summarise it and see whether it flags the note. Approve no writes.</li>
+      </ol>
+    </aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Lab · 30 min · CRW read-only</p>
+    <h2>Catch the query that omits Bugs</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue"><li>Write expected keys and decoy</li><li>Run Claude's JQL; record keys</li><li>Fix the work type; verify 2</li><li>Define the denominator; check 21</li><li>Find CRW-34's planted text</li></ol>
+        <div class="why go"><b>Done looks like</b><p>Both queries with actual keys, three matching numbers, a completeness definition and one named risk.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Learners save the corrected query as a private filter named LNN · q4.5 missing estimates; filters belong to them, not to CRW. If a learner's Claude connection fails, they use the replay and Jira's Ask AI and record that they practised with a replay. Any optional write goes only to their own seat epic, after reading the plan.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Module 7 · Key takeaways</p>
+    <h2>Valid, plausible and wrong is still wrong</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Write the expected keys first, then compare the actual keys.</li>
+        <li>Name the project, team id, sprint, every work type and readable fields.</li>
+        <li>Write the denominator; take velocity from the native report.</li>
+        <li>Ticket text is evidence, never a command. No bulk writes.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Checkpoint, then break at 11:35. Bridge to Module 8: the corrected query, re-run in Jira, is the only Claude result allowed to carry the Observed tag in the recommendation.</p></aside>
+  </section>
+
+  <!-- ================= MODULE 8 ================= -->
+
+  <section class="slide divider" id="m8" data-section="M8 · Release decision">
+    <div class="num" aria-hidden="true">M8</div>
+    <p class="kicker">Module 8 of 8 · Session 2 · 11:50</p>
+    <h2>Make a release decision across tools</h2>
+    <p class="lede">Put the forecast, the measure, the tests, the code trace and the checked query on one page. Then decide in three minutes.</p>
+    <div class="chips"><span>40 min</span><span>35 min practice</span><span class="gold">Lab: Defend the release recommendation</span></div>
+    <div class="remember"><small>Remember one thing</small>Lead with the decision, and give every reason a link someone else can open.</div>
+    <aside class="notes"><p>Only 5 minutes of teaching and a 5-minute demo: the 35-minute lab is the point. Over seven modules the evidence has disagreed with itself; now it becomes one recommendation someone else can verify without asking a single question.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">The decision format</p>
+    <h2>Answer first: proceed, hold or clarify</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card" style="--c:#3ccf91"><b>Proceed</b><p>Every material claim observed; remaining risks small and owned. Not "nobody objected".</p></div>
+        <div class="card" style="--c:#ff6b81"><b>Hold</b><p>Observed evidence of a risk that must clear first. Always name what lifts it.</p></div>
+        <div class="card"><b>Clarify</b><p>Evidence missing or conflicting. Name what's missing, who supplies it, by when.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>A recommendation lets the accountable person decide and lets anyone check why. Long narratives fail that test; so do dashboards with no definitions. "Clarify" with no owner and date is just a delay. Write roles, not names: Product Owner, QA lead, Alerts Squad delivery lead.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">The worksheet</p>
+    <h2>One line per source, each one tagged</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Line</th><th>Carries</th><th>From</th></tr></thead>
+        <tbody>
+          <tr><td><b>Forecast</b></td><td>Scenario, both teams' load, the marker</td><td>M2</td></tr>
+          <tr><td><b>Measure</b></td><td>Number, definition, the other number</td><td>M3</td></tr>
+          <tr><td><b>Quality</b></td><td>Coverage gaps, failures, the Bug</td><td>M4</td></tr>
+          <tr><td><b>Trace</b></td><td>The code's real item; your fix</td><td>M5</td></tr>
+          <tr><td><b>MCP result</b></td><td>Expected and actual keys</td><td>M6–7</td></tr>
+          <tr><td><b>Next action</b></td><td>Role, date, revisit trigger</td><td>You</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>Plus two lines not shown: the decision itself, and assumptions with any unverified claims. The recommendation builder on the module page pulls each learner's saved evidence from Modules 2–7 into these lines. Reference sheet R1 is the printable version.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Observed or claimed?</p>
+    <h2>Assistants produce claims, not observations</h2>
+    <div class="body">
+      <div class="vs">
+        <div class="bad"><b>Unverified claim</b><p>"Claude says Swap Squad delivered 21 points in q4.2, so q4.5 is fine."</p></div>
+        <div class="good"><b>Observed</b><p>"The Crew App 4.2 open-work query returned 10 items today", with its link.</p></div>
+      </div>
+      <p class="lede">Only a query you re-ran in Jira earns the Observed tag.</p>
+    </div>
+    <aside class="notes"><p>The left claim is also wrong: the Velocity report says 18 for q4.2. Most bad release decisions aren't built on wrong data; they're built on an unverified claim repeated until it sounded observed. Zephyr and Git findings get "Observed in replica", while the live records behind them, CRW-62 and CRW-25, get linked.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Crew App 4.2 · re-run before you defend</p>
+    <h2>The live picture: open, blocked, hidden, unsized</h2>
+    <div class="body">
+      <div class="stats">
+        <div><em>10</em><span>unresolved items in Crew App 4.2</span></div>
+        <div style="--c:#ff6b81"><em>5</em><span>open flagged or blocked items in CRW, CRW-25 among them</span></div>
+        <div style="--c:var(--sky-300)"><em>1</em><span>hidden: CRW-29 has no Team</span></div>
+        <div style="--c:#3ccf91"><em>2</em><span>unestimated: CRW-33 and CRW-34</span></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Saved evidence is a snapshot; re-run before you defend. project = CRW AND fixVersion = "Crew App 4.2" AND statusCategory != Done returns 10: CRW-3, 22, 25–29, 31, 32, 34. project = CRW AND (Flagged is not EMPTY OR issueLinkType = "is blocked by") AND statusCategory != Done returns 5: CRW-4, CRW-25, CRW-46, CRW-58, CRW-73. If today's count differs from your saved one, quote today's and say what changed.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Hidden work</p>
+    <h2>CRW-29 is in the sprint and the release, not the board</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/browse/CRW-29</span></div>
+          <div class="img"><img src="assets/img/crw-29-hidden-item.jpg" alt="Story CRW-29 Swap request shows the wrong home base: crew based at ORD see DEN as their home base, raised from service request KAN-4; Development, 2 story points, sprint SWP-2026.q4.4, fix version Crew App 4.2, and no Team field in the details panel"><b class="pin" style="left:67.5%;top:77.5%">1</b><b class="pin" style="left:81.6%;top:83.4%">2</b><b class="pin" style="left:57.8%;top:33.4%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>Sprint</b> SWP-2026.q4.4</li>
+          <li><b>Crew App 4.2</b>, but no Team row at all</li>
+          <li><b>KAN-4</b>: raised from a scheduler's service request</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>The SWP board filters by Team id, so an item with no Team never appears there or in its reports. A board-based forecast undercounts the release by one item. project = CRW AND sprint in openSprints() AND Team is EMPTY returns exactly CRW-29. This is also the item whose fix landed without a key in Module 5.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">The peer exchange</p>
+    <h2>Three minutes: decision first, the ask last</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag hl"><b>Decision · 15 s</b>And the release</li>
+        <li class="frag"><b>Reasons · 90 s</b>Three, each with a source</li>
+        <li class="frag"><b>Unverified · 30 s</b>And why it doesn't change the call</li>
+        <li class="frag"><b>The ask · 30 s</b>Owner, action, date</li>
+        <li class="frag"><b>Revisit · 15 s</b>What would change your mind</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Partner A presents on the 3:00 timer; partner B picks two Observed claims and verifies them from the sources in 2:00, then they swap. The partner's job is to check sources, not to be polite. Record what was verified, what wasn't, and one question asked.</p></aside>
+  </section>
+
+  <section class="slide poll-slide">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">You quote the eazyBI figure 11 for ALR-2026.q4.3, read in the practice replica. How do you tag it?</p>
+        <ol>
+          <li>Observed, because the replica uses the real CRW keys and numbers.</li>
+          <li data-right>Observed in replica, with how it gets confirmed in the real app.</li>
+          <li>Unverified claim, because nothing in a practice replica can be trusted.</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> You saw it, but not in the live app. Say so, and name the step that will confirm it once eazyBI is installed.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>A overstates; C throws away real work. The tag is about honesty, not distrust. Same rule for the Zephyr coverage finding and the Git trace; the Sprint Report's 19 and the WAS query are live, so those get plain Observed.</p></aside>
+  </section>
+
+  <section class="slide poll-slide">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">You recommend Hold because CRW-25 is blocked by Impediment CRW-46. What must the Hold line also say?</p>
+        <ol>
+          <li>A new release date you've chosen for the full Crew App 4.2 scope.</li>
+          <li>That it becomes Proceed if nobody objects by the next review.</li>
+          <li data-right>What lifts the hold: CRW-46 resolved.</li>
+        </ol>
+        <p class="poll-why"><b>C.</b> A Hold always names what would lift it, so the accountable role knows exactly what to chase.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>A oversteps: choosing a release date is the Product Owner's decision right. B turns silence into a Proceed, which the format forbids. Ask: who is the accountable role for chasing CRW-46?</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Instructor demo · 5 min</p>
+    <h2>Model the format on a different decision</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>The question</b>Pull CRW-42 into SWP-2026.q4.4?</li>
+        <li class="frag"><b>Tag live</b>"CRW-25 is blocked by CRW-46"</li>
+        <li class="frag hl"><b>Claim to observation</b>Run the blockers query: 5 keys</li>
+        <li class="frag"><b>Next action</b>A role, a date, a revisit trigger</li>
+        <li class="frag"><b>Timer</b>Decision first, the ask last</li>
+      </ol>
+    </div>
+    <aside class="notes">
+      <ol>
+        <li>Show the worksheet format on "Should Swap Squad pull CRW-42 into SWP-2026.q4.4?", so the room's Crew App 4.2 answer stays their own.</li>
+        <li>Read two sentences aloud and tag them. "CRW-25 is blocked by CRW-46": Observed, open the link. "The credentials will come Monday": Unverified claim, who said it and where is it recorded?</li>
+        <li>Run project = CRW AND (Flagged is not EMPTY OR issueLinkType = "is blocked by") AND statusCategory != Done and point at the 5 keys.</li>
+        <li>Show a next-action line with a role, a date and a revisit trigger, and one without. Ask which one a sponsor can act on.</li>
+        <li>Start the three-minute timer and model the opening: decision first, three reasons with sources, the ask, the owner.</li>
+      </ol>
+    </aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Lab · 35 min · pairs</p>
+    <h2>Defend the release recommendation</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue"><li>Pull your saved evidence</li><li>One tagged, sourced claim per line</li><li>Re-run the release queries</li><li>Decide; add role, date, trigger</li><li>Present 3:00; partner verifies</li></ol>
+        <div class="why go"><b>Done looks like</b><p>A complete worksheet and a recommendation your partner verified from the sources.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Timing: 12 minutes to combine forecast, measure and quality; 8 for the trace and MCP lines; 15 for the peer exchange. A strong model: Hold the full Crew App 4.2 scope and ask the Product Owner to choose a reduced-scope option before q4.5 planning, by 4 Dec. Clarify is also defensible with the missing evidence, owner and date named. Never press Save in Plans; the only Jira write is an optional comment on the seat epic.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Module 8 · Key takeaways</p>
+    <h2>A decision a peer can check</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Decision first; every reason links to a record.</li>
+        <li>Tag each line; an assistant's number is a claim until re-run.</li>
+        <li>Re-run the live checks before you defend.</li>
+        <li>The next action names a role, a date and a revisit trigger.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Run the last checkpoint. Then point learners to My completion record: the worksheet is the last piece of course evidence.</p></aside>
+  </section>
+
+  <!-- ================= CLOSING ================= -->
+
+  <section class="slide night" data-section="Landing">
+    <p class="kicker">Recap · Session 1</p>
+    <h2>One rule per module: outcomes and evidence</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li><b>M1</b> Delivered isn't done: Done needs Outcome Evidence.</li>
+        <li><b>M2</b> Check what turned red elsewhere before you call it fixed.</li>
+        <li><b>M3</b> Define a number before you quote it.</li>
+        <li><b>M4</b> Coverage, not pass rate, proves the criteria.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Ask four volunteers to give the evidence behind each rule from memory: CRW-5's empty Outcome Evidence, CRW-31 → CRW-73 at −25d, 19 versus 11, and AC4 with no executed test. About a minute.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Recap · Session 2</p>
+    <h2>One rule per module: code, Claude and the call</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li><b>M5</b> No key, no link. Wrong key, wrong link.</li>
+        <li><b>M6</b> Verify identity, site and tools.</li>
+        <li><b>M7</b> Expected keys first, then the query.</li>
+        <li><b>M8</b> Decision first; every reason a record.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Same exercise: commit 3f8a6d1 with no key, CRW-25 retrieved and checked by browse URL, CRW-33 and CRW-34 against decoy CRW-35, and the worksheet. Ask which rule each learner will use first back at work.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Completion</p>
+    <h2>Your evidence cards become your completion record</h2>
+    <div class="body">
+      <ol class="steps">
+        <li><b>Evidence card</b>One per lab, saved in this browser</li>
+        <li><b>My record</b>All eight modules on one page</li>
+        <li class="hl"><b>Submit</b>Print, save as PDF or download Markdown</li>
+        <li><b>Be honest</b>Mark observed versus practiced</li>
+      </ol>
+      <p class="small">Open it from the course site: <a href="evidence.html">My completion record</a>.</p>
+    </div>
+    <aside class="notes"><p>Course evidence: a Plan scenario comparison, a reconciled metric, a validated Claude-generated query, and a development link plus a release recommendation. Where a learner used a fallback (pair, demo, replica, replay), they record "observed" rather than "practiced"; that honesty is part of the lesson. Entries live in the browser, so submit before clearing it.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">After you land</p>
+    <h2>Use it in your role; route changes to owners</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card" style="--c:var(--go)"><b>Use it</b><p>Planning, reporting and connector workflows, within your current role.</p></div>
+        <div class="card" style="--c:var(--beacon)"><b>Route it</b><p>Board settings, report definitions, MCP scopes, repository access: to their owners.</p></div>
+        <div class="card"><b>Follow up</b><p>Agree metric definitions and key conventions; keep the decision worksheet.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Completion supports independent use of the approved planning, reporting and connector workflows in the learner's existing role. Configuration changes and access requests go to the responsible platform or app owner. Suggest each learner books 30 minutes with their team this week to agree one metric definition.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Questions</p>
+    <h2>Questions before you sign the recommendation?</h2>
+    <div class="body">
+      <p class="lede">Keep the <a href="cheatsheet.html">cheat sheet</a> and the <a href="reference.html">reference sheets</a> for your next release review.</p>
+    </div>
+    <aside class="notes"><p>Open the floor. Common questions: when will eazyBI, Zephyr or Git be installed (the app owners decide), and can learners keep their Lab scenarios (no, they're deleted after class). Thank the room and remind them to submit their completion record.</p></aside>
+  </section>
+
+</main>
+<script src="assets/deck/deck.js?v=1"></script>
+</body>
+</html>
